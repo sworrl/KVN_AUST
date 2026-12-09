@@ -13,11 +13,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_FORMATS-427-e74c3c?style=flat-square&labelColor=1a1a2e" alt="438 Total Formats">
-  <img src="https://img.shields.io/badge/Search_Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="159 Search Keyphrases">
+  <img src="https://img.shields.io/badge/TOTAL_FORMATS-463-e74c3c?style=flat-square&labelColor=1a1a2e" alt="475 Playable Spinner Formats (463 core section entries + Discord table)">
+  <img src="https://img.shields.io/badge/Search_Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="150 Search Keyphrases">
   <img src="https://img.shields.io/badge/File_Extensions-20-9b59b6?style=flat-square&labelColor=1a1a2e" alt="20 File Extensions">
-  <img src="https://img.shields.io/badge/Numbered_Formats-170-2ecc71?style=flat-square&labelColor=1a1a2e" alt="171 Numbered Formats">
-  <img src="https://img.shields.io/badge/Date--Based-45-e67e22?style=flat-square&labelColor=1a1a2e" alt="47 Date-Based Formats">
+  <img src="https://img.shields.io/badge/Numbered_Formats-200-2ecc71?style=flat-square&labelColor=1a1a2e" alt="200 Numbered Formats">
+  <img src="https://img.shields.io/badge/Date--Based-51-e67e22?style=flat-square&labelColor=1a1a2e" alt="51 Date-Based Formats">
   <img src="https://img.shields.io/badge/Ancient_YouTube-42-f39c12?style=flat-square&labelColor=1a1a2e" alt="42 Ancient YouTube Formats">
 </p>
 
@@ -108,7 +108,7 @@ The only way to access these videos is to search for the **keyphrase** associate
 
 **Highlights:** the EA Sports console-DVR capture IDs (`501A0001`, `NHL14XBX`, `741A0001`, …), a wave of international default titles (Portuguese, Polish, Thai, Korean, Japanese, Chinese, Czech, Hungarian, Indonesian, Dutch), the `Magisto` / `Wondershare` / `WeVideo` editor families, AI-slop keyphrases (`"PixVerse * Image Text *"`, `"Generated File"`, `"vidu video"`), doorbell/security-camera formats (`"RingVideo"`, `CH000000000000XX`), and the VHS-rip wildcard searches (`"VCD" * "0"`).
 
-**Parser note:** single-variable patterns like `"Screencast X"` and odd date orders like `ScreenRecording MM DD YYYY` are listed in the **manual substitution** bullet lists (not tables) so the spinner never ships a half-substituted search.
+**Parser note:** Single-variable, multi-variable (e.g. `P1XX0XXX`, `MOVXXX.MOD`, `SXXX00XX`, `(A-D)E(A-G)0XXX`), and all date/localized patterns (`VDD MM YY`, `YYYY년 M월 D일`, `YYYY年M月D日`, `"My Movie (MM DD, 2013)"`, `"Project of DD Mth 2011 PDT"`) are promoted into tables and auto-loaded into the spinner (`kvn_fmt_v22`). Only the 6 NSFW playlist-filter terms below stay manual-only on purpose.
 
 ---
 
@@ -118,9 +118,9 @@ The only way to access these videos is to search for the **keyphrase** associate
 
 **~50 new numbered formats** (mostly long-tail camera/trail-cam/action-cam patterns), **17 new date-based formats** spanning game-capture, screen-recorder, and webcam eras, and **a dozen new keyphrases** including the `"копия видео"` Russian Photo Story duplicates, the `"Moviemakeronline com"` family, and the `Clips4Sale` / `XXXp` playlist-filter set.
 
-**Multi-variable patterns** (`P1XX0XXX`, `PAXX0XXX`, `PBXX0XXX`, `VXX0XXX`, `PCXX00XX`, `"Sequence XX X"`) are documented in this map for human reference, but the spinner only auto-parses single-range entries — those need manual substitution at search time.
+**All Map 4.0 & 5.0 single-var and multi-var camera patterns** (`P1XX0XXX`, `PAXX0XXX`, `PBXX0XXX`, `VXX0XXX`, `PCXX00XX`, `"Sequence XX X"`, `10X XXXX`, `L10X0XXX`, `MOVXXX.MOD`, `SXXX00XX`) are now in the `## Numbered Formats` table and auto-substituted by the spinner (`v7.22.0`).
 
-**NSFW filter-playlist keyphrases** (`240p 400k`, `480p 600k`, `480p 2000k`, `720p 1500k`, `720p 4000k`, `Clips4Sale`) are listed for completeness but should be searched with care and the **Filter: Playlist** option active.
+**NSFW filter-playlist keyphrases** (`240p 400k`, `480p 600k`, `480p 2000k`, `720p 1500k`, `720p 4000k`, `Clips4Sale`) are listed for completeness but stay out of the wheel on purpose; search them with care and the **Filter: Playlist** option active.
 
 ---
 
@@ -486,10 +486,40 @@ Device-specific filename patterns with numeric ranges. Best for finding old, for
 | `"TVideo_000XX"` | 01-50 | Webcam | [@fujifilms5800](https://youtube.com/@fujifilms5800) |
 | `DV000XX` | 01-30 | Camera | [@plug1707](https://youtube.com/@plug1707) |
 | `CH000000000000XX` | 01-16 | Security Camera | DVR channel dumps |
+| `"My Project X"` | 0-50 | Video Editor | [@Coletale](https://youtube.com/@Coletale) |
+| `"Il mio filmato X"` | 1-100 | Misc | Italy |
+| `"X.mpg"` | 1-1000 | Misc | [@AymonAdren](https://youtube.com/@AymonAdren) |
+| `(X).mpg` | 1-500 | Camera | [@yura32tv](https://youtube.com/@yura32tv) |
+| `"Produce X"` | 1-300 | Misc | [@RikkityRikkus](https://youtube.com/@RikkityRikkus) |
+| `"Screencast X"` | 1-200 | Screen Recorder | [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke) |
+| `"Untitled Project X"` | 1-150 | Misc | [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke) |
+| `"X.webm"` | 0-100 | Misc | [@NImportant4u](https://youtube.com/@NImportant4u) |
+| `"My Video HD X"` | 1-100 | Video Editor | [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke) |
+| `(X).m2ts` | 1-100 | Camera | [@yura32tv](https://youtube.com/@yura32tv) |
+| `X.rmvb` | 1-100 | Misc | [@NImportant4u](https://youtube.com/@NImportant4u) |
+| `X.divx` | 1-100 | Misc | [@NImportant4u](https://youtube.com/@NImportant4u) |
+| `"X.ogv"` | 0-50 | Misc | [@NImportant4u](https://youtube.com/@NImportant4u) |
+| `TITLE01 X` | 1-50 | DVD | [@lezyv3104](https://youtube.com/@lezyv3104) |
+| `"(X).mkv"` | 1-45 | Misc | YouTube intros. [@alephnullify](https://youtube.com/@alephnullify) |
+| `XVR CHX` | 1-30 | Security Camera | [@funni_man23](https://youtube.com/@funni_man23) |
+| `"X FLV VIDEO"` | 0-9 | Game Capture | |
+| `NovXX` | 01-30 | Camera | razvimax (Discord) |
+| `P1XX0XXX` | 01-35, 001-999 | Camera | Multi-variable |
+| `PAXX0XXX` | 00-30, 001-499 | Camera | Multi-variable |
+| `PBXX0XXX` | 00-30, 001-499 | Camera | Multi-variable |
+| `VXX0XXX` | 00-50, 101-300 | Camera | Multi-variable. [@AymonAdren](https://x.com/AdrenAymon) |
+| `PCXX00XX` | 00-30, 01-99 | Camera | Multi-variable. [@Mackhill8851](https://youtube.com/@Mackhill8851) |
+| `"Sequence XX X"` | 01-99, 1-3 | Video Editor | Multi-variable |
+| `10X XXXX` | 3-9, 0001-2000 | Camera | Multi-variable |
+| `L10X0XXX` | 0-9, 001-120 | Camera | Multi-variable. [@magaz](https://youtube.com/@magaz) |
+| `MOVXXX.MOD` | 0-9, 00-99/AA-FF | Camera | Multi-variable (e.g. `MOV4AA.MOD`) |
+| `SXXX00XX` | 1-8, 00-99, 01-99 | Camera | Multi-variable (e.g. `S1230011`). [@fatalreligion](https://youtube.com/@fatalreligion) |
+| `"Clip (X) Clip (X).3gp"` | 1-9, 1-9 | Phone | Multi-variable. LitoHito (Discord) |
+| `(A-D)E(A-G)0XXX` | 000-999 | Phone | Multi-variable (e.g. `AEG0050`). veloytp (Discord) |
 
 ### Game-Capture IDs (console DVR exports)
 
-Fixed capture IDs from EA Sports-era console game DVRs — search them verbatim.
+Fixed capture IDs from EA Sports-era console game DVRs (search them verbatim).
 
 | Keyphrase | Game |
 |:----------|:-----|
@@ -501,40 +531,6 @@ Fixed capture IDs from EA Sports-era console game DVRs — search them verbatim.
 | `491A0001` | FIFA 12 |
 | `521A0001` | Madden 11 |
 | `NCA14XBX` | NCAA Football 14 |
-
-### Multi-Variable Patterns (manual substitution required)
-
-These need two values to construct a search and aren't auto-loaded into the spinner — they're listed here for human reference and manual searching. Substitute the X-blocks yourself in YouTube's search bar.
-
-> **Note for tool maintainers:** these intentionally use bullets, not table rows, because the spinner's parser would otherwise pick up the first variable block and produce a half-substituted search string.
-
-- **P1XX0XXX** — variable 1: `01–35`, variable 2: `001–999` — Camera
-- **PAXX0XXX** — variable 1: `00–30`, variable 2: `001–499` — Camera
-- **PBXX0XXX** — variable 1: `00–30`, variable 2: `001–499` — Camera
-- **VXX0XXX** — variable 1: `00–50`, variable 2: `101–300` — Camera — [@AymonAdren](https://x.com/AdrenAymon)
-- **PCXX00XX** — variable 1: `00–30`, variable 2: `01–99` — Camera — [@Mackhill8851](https://youtube.com/@Mackhill8851)
-- **"Sequence XX X"** — variable 1: `01–99`, variable 2: `1–3` — Video Editor
-- **"My Project X"** — single variable: `0–50` — Video Editor — [@Coletale](https://youtube.com/@Coletale)
-- **"Il mio filmato X"** — single variable: `1–100` — Misc (Italy)
-- **10X XXXX** — variable 1: `3–9`, variable 2: `0001–2000` — Camera
-- **L10X0XXX** — variable 1: `0–9`, variable 2: `001–120` — Camera — [@magaz](https://youtube.com/@magaz)
-- **MOVXXX.MOD** — variable 1: `0–9`, variable 2: `00–99` / `AA–FF` (e.g. `MOV4AA.MOD`) — Camera
-- **SXXX00XX** — variable 1: `1–8`, variable 2: `00–99`, variable 3: `01–99` (e.g. `S1230011`) — Camera — [@fatalreligion](https://youtube.com/@fatalreligion)
-- **"X.mpg"** — single variable: `1–1000` — Misc — [@AymonAdren](https://youtube.com/@AymonAdren)
-- **(X).mpg** — single variable: `1–500` — Camera — [@yura32tv](https://youtube.com/@yura32tv)
-- **"Produce X"** — single variable: `1–300` — Misc — [@RikkityRikkus](https://youtube.com/@RikkityRikkus)
-- **"Screencast X"** — single variable: `1–200` — Screen Recorder — [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke)
-- **"Untitled Project X"** — single variable: `1–150` — Misc — [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke)
-- **"X.webm"** — single variable: `0–100` — Misc — [@NImportant4u](https://youtube.com/@NImportant4u)
-- **"My Video HD X"** — single variable: `1–100` — Video Editor — [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke)
-- **(X).m2ts** — single variable: `1–100` — Camera — [@yura32tv](https://youtube.com/@yura32tv)
-- **X.rmvb** — single variable: `1–100` — Misc — [@NImportant4u](https://youtube.com/@NImportant4u)
-- **X.divx** — single variable: `1–100` — Misc — [@NImportant4u](https://youtube.com/@NImportant4u)
-- **"X.ogv"** — single variable: `0–50` — Misc — [@NImportant4u](https://youtube.com/@NImportant4u)
-- **TITLE01 X** — single variable: `1–50` — DVD — [@lezyv3104](https://youtube.com/@lezyv3104)
-- **"(X).mkv"** — single variable: `1–45` — Misc (YouTube intros) — [@alephnullify](https://youtube.com/@alephnullify)
-- **XVR CHX** — single variable: `1–30` — Security Camera — [@funni_man23](https://youtube.com/@funni_man23)
-- **"X FLV VIDEO"** — single variable: `0–9` — Game Capture
 
 ---
 
@@ -589,16 +585,12 @@ These need two values to construct a search and aren't auto-loaded into the spin
 | `obs YYYY-MM-DD` | >2018 | Screen Recorder (OBS) | [@olus_owo_uwu](https://youtube.com/@olus_owo_uwu) |
 | `Videoshop YYYY MM` | >2019 | Camera | [@roamingbovine](https://youtube.com/@roamingbovine) |
 | `ScreenRecording MM DD YYYY` | >2017 | Screen Recorder | [@mentallystablegaming](https://youtube.com/@mentallystablegaming) |
-
-### Manual date patterns (not auto-loaded)
-
-These use date orders or localized date words the spinner can't auto-substitute — construct the search yourself.
-
-- **VDD MM YY** / **VDDMMYY** — `V` + 2-digit day/month/year, `2008–2017` — Camera
-- **YYYY년 M월 D일** — South Korean date titles, `>2010` — [@crashbender6490](https://youtube.com/@crashbender6490)
-- **YYYY年M月D日** — Japanese date titles, `>2010` — [@crashbender6490](https://youtube.com/@crashbender6490)
-- **"My Movie (MM DD, 2013)"** — Camera — [@AymonAdren](https://youtube.com/@AymonAdren)
-- **"Project of DD Mth 2011 PDT"** — `DD Mth` = day + abbreviated month, 2011 only — Video Editor — [@Machine___angel](https://x.com/machine___angel)
+| `VDD MM YY` | 2008-2017 | Camera | V + 2-digit day/month/year |
+| `VDDMMYY` | 2008-2017 | Camera | V + compact DDMMYY |
+| `YYYY년 M월 D일` | >2010 | Misc | South Korean date titles. [@crashbender6490](https://youtube.com/@crashbender6490) |
+| `YYYY年M月D日` | >2010 | Misc | Japanese date titles. [@crashbender6490](https://youtube.com/@crashbender6490) |
+| `"My Movie (MM DD, 2013)"` | 2013-2013 | Camera | [@AymonAdren](https://youtube.com/@AymonAdren) |
+| `"Project of DD Mth 2011 PDT"` | 2011-2011 | Video Editor | [@Machine___angel](https://x.com/machine___angel) |
 
 ---
 
@@ -684,11 +676,40 @@ The deepest layer of the Recycle Bin. These keyphrases surface videos from the f
 | `"Sent from my HTC on the Now Network from Sprint!"` | - | Phone | LitoHito (Discord) |
 | `"Neues Video Mittel"` | - | Misc (German) | LitoHito (Discord) |
 
-### Manual Discord Patterns (not auto-loaded)
+> All 3 Sep-Dec Discord multi-var/single-var leads (`"Clip (X) Clip (X).3gp"`, `NovXX`, `(A-D)E(A-G)0XXX`) are promoted to `## Numbered Formats` above and auto-loaded in the spinner.
 
-- `"Clip (X) Clip (X).3gp"` (digits 1-9, mobile phone clips) - LitoHito (Discord)
-- `NovXX` (date/camera prefix) - razvimax (Discord)
-- `(A-D)E(A-G)0XXX` (multi-variable prefix, e.g. `AEG0050`) - veloytp (Discord)
+---
+
+## Community Tools (Map 5.0)
+
+> Tools from KVN AUST's Map 5.0 Google Doc (for finding zero-view videos and keyphrases).
+
+### KVN AUST's Tool
+- **Non-biased Video Searcher for YouTube** (KVN AUST, open source): Search YouTube without bias from the algorithm or watch history. Sort by relevance, upload date, view count, and view duration, with Google Dork filters.
+  - Web: [kvnaust.github.io/YouTube-NonBiasedVideoSearcher](https://kvnaust.github.io/YouTube-NonBiasedVideoSearcher) | Mirror: [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/)
+  - GitHub: [github.com/kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher)
+
+### Community-Made Tools
+- **@Chegnus (`sworrl`) | Sonder**: Free GPL-3.0 tool for KVN AUST's YouTube Recycle Bin. Full Map 5.0 + Discord auto-loaded format spinner, Group & solo bingo with Lose-a-Space penalty and Blackout mode, 30 auto-rotating spinner themes, Deep Dive mode, achievements, video gallery, and community leaderboard.
+  - Live: [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) | GitHub: [github.com/sworrl/KVN_AUST](https://github.com/sworrl/KVN_AUST)
+- **@juulian97 | Abysstube**: Randomly searches obscure YouTube videos using default file naming conventions to uncover content buried by the algorithm.
+  - [youtuube.neocities.org/abysstube](https://youtuube.neocities.org/abysstube) | [youtuube.neocities.org/youtube_abyss](https://youtuube.neocities.org/youtube_abyss)
+- **NoViewTube**: Uncover hidden, unwatched, and strange videos tucked away in YouTube's forgotten corners.
+  - [noviewtube.com](https://www.noviewtube.com/)
+- **@TheArmagan | YouTube Recycle Bin Explorer**: Discover hidden videos, hidden gems finder, video graveyard explorer.
+  - [thearmagan.github.io/youtube-recycle-bin](https://thearmagan.github.io/youtube-recycle-bin/)
+- **@bryanthaboi | YouTube Recycle Bin Bingo Helper**: Click a button to get a random 0-view search string.
+  - [github.com/bryanthaboi](https://github.com/bryanthaboi/)
+- **YouTube Recycle Bin**: Find low-view videos on YouTube that never appear in normal search.
+  - [youtuberecyclebin.com](https://www.youtuberecyclebin.com/)
+- **@TheRaineMusic | Random 0-View YouTube Finder**: Pick a random video, fill out the bingo card. Free, no data collection.
+  - [youtube0viewfinder.com](https://youtube0viewfinder.com/)
+- **@frodoomsday | VideoLandia**: Simple tool to pull obscure YouTube videos with a distinct energy.
+  - [videolandia.neocities.org](https://videolandia.neocities.org/)
+- **@smackaay | The YouTube Recycle Bin**: Select prefix and type of random term, generate a search string, and open it on YouTube.
+  - [smackaay.com/2024/08/05/the-youtube-recycle-bin](https://www.smackaay.com/2024/08/05/the-youtube-recycle-bin/)
+- **@techyarchivuma | YouTube Recycle Bin**: Generate a random search term and watch videos based on it.
+  - [youtuberecyclebin.hu](https://youtuberecyclebin.hu/)
 
 ---
 

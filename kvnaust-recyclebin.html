@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Sonder: a free game tool for KVN AUST's YouTube Recycle Bin. 438 format spinner (KVN Map 5.0 + Discord leads), bingo card with Lose-a-Space penalty, Deep Dive mode, achievements, video gallery, and community leaderboard. Find zero-view YouTube videos. GPL-3.0, no ads.">
+<meta name="description" content="Sonder: a free game tool for KVN AUST's YouTube Recycle Bin. 475 format spinner (KVN Map 5.0 + Discord leads), bingo card with Lose-a-Space penalty, Deep Dive mode, achievements, video gallery, and community leaderboard. Find zero-view YouTube videos. GPL-3.0, no ads.">
 <meta name="keywords" content="KVN AUST, YouTube Recycle Bin, zero view videos, YouTube hidden videos, recycle bin map, format map, default filename search, KVNAUST, MingKasterMK, bingo, spinner, deep dive, achievements, leaderboard, zero view finder">
 <meta name="author" content="Justin / @Chegnus / FalconTechnix">
 <meta name="robots" content="index, follow">
@@ -22,14 +22,14 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sonder (for KVN AUST's YouTube Recycle Bin)">
-<meta property="og:description" content="A tool for the videos no one ever watched. 438 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard. Free, GPL-3.0, no ads.">
+<meta property="og:description" content="A tool for the videos no one ever watched. 475 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard. Free, GPL-3.0, no ads.">
 <meta property="og:url" content="https://kvnaust.falcontechnix.com/">
 <meta property="og:site_name" content="FalconTechnix">
 <meta property="og:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sonder (for KVN AUST's YouTube Recycle Bin)">
-<meta name="twitter:description" content="A tool for the videos no one ever watched. 438 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard.">
+<meta name="twitter:description" content="A tool for the videos no one ever watched. 475 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard.">
 <meta name="twitter:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png">
 <meta name="twitter:creator" content="@Chegnus">
 <!-- JSON-LD Structured Data -->
@@ -39,7 +39,7 @@
   "@type": "WebApplication",
   "name": "Sonder (for KVN AUST's YouTube Recycle Bin)",
   "alternateName": "Sonder",
-  "description": "Sonder: a tool for the videos no one ever watched. 438 format spinner (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, community leaderboard, and video gallery. Find zero-view YouTube videos.",
+  "description": "Sonder: a tool for the videos no one ever watched. 475 format spinner (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, community leaderboard, and video gallery. Find zero-view YouTube videos.",
   "url": "https://kvnaust.falcontechnix.com/",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
@@ -1222,7 +1222,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 .gb-player{background:#1d1d30;border:1px solid #323250;border-radius:999px;padding:3px 10px;font-size:.68rem;display:inline-flex;align-items:center;gap:5px}
 .gb-player.won{border-color:#ffd700;color:#ffd700;font-weight:800}
 </style>
-<script type="application/json" id="app-version-data">{"version":"7.21.1","build":"2026-12-09T14:00:00"}</script>
+<script type="application/json" id="app-version-data">{"version":"7.22.0","build":"2026-12-09T16:00:00"}</script>
 </head>
 <body>
 
@@ -2783,7 +2783,7 @@ function checkResumeGame(){
       chosenNumber=saved.chosenNumber;
       // Reconstruct finalString if not saved (e.g. reloaded on format/number screen before showResult ran)
       finalString=saved.finalString||(saved.chosenNumber!=null
-        ?(chosenFormat.sp==='static'?chosenFormat.tpl:chosenFormat.tpl.replace('{V}',saved.chosenNumber))
+        ?(chosenFormat.sp==='multi'?String(saved.chosenNumber):chosenFormat.sp==='static'?chosenFormat.tpl:chosenFormat.tpl.replace('{V}',saved.chosenNumber))
         :'');
       maxReachedIdx=4;
       renderResultPill();updateEraChip();
@@ -2951,9 +2951,9 @@ function closeBingoFlash(){
 // browser worldwide to drop its cached parse on next page load
 // and refetch from GitHub. Same trick anytime the parser logic
 // or FORMAT-MAP.md schema changes shape — bump the version.
-const DOC_CACHE_KEY='kvn_fmt_v21';
-const DOC_CACHE_TS_KEY='kvn_fmt_ts_v21';
-const KVN_MAP_VER_KEY='kvn_fmt_map_ver_v21';
+const DOC_CACHE_KEY='kvn_fmt_v22';
+const DOC_CACHE_TS_KEY='kvn_fmt_ts_v22';
+const KVN_MAP_VER_KEY='kvn_fmt_map_ver_v22';
 let kvnMapVersion=(()=>{try{return localStorage.getItem(KVN_MAP_VER_KEY)||'Map 5.0'}catch{return'Map 5.0'}})();
 window.__KVN_MAP_VERSION__=kvnMapVersion;
 function setFmtSyncDot(isLive,count){
@@ -3034,27 +3034,40 @@ async function fetchDocFormats(){
           else curSection='numbered';
           continue;
         }
-        // Numbered formats: | `KEYPHRASEXXXX` | 0000-9999 | ...
-        // Also matches digit-start like `4XXX`, `0XXXX.MTS`, `100 XXXX`
-        // X{1,5}: single-X formats with a range column (MUSIC0X.DAT | 1-9) are real variables too.
-        // Date-token labels are excluded — a leading literal X (XRecorder DDMMYYYY) plus a
-        // years column would otherwise read as a numbered format and eat the X.
-        const m=line.match(/\|\s*`((?:[^`X]|X(?!X))*)(X{1,5})([^`]*?)`\s*\|\s*(\d+)-(\d+)/);
-        if(m&&!/YYYY|YYMMDD/.test(m[1]+m[2]+m[3])){
-          const suffix=m[3]||''; // e.g. '.MTS', 'A', ''
-          // Reject multi-variable formats: if the suffix still contains X's, the format
-          // has more than one variable block (e.g. P1XX0XXX) and we can't auto-substitute.
-          if(/X/.test(suffix))continue;
-          const lbl=m[1]+m[2]+suffix;
-          const hasSpace=m[1].endsWith(' ');
-          const tpl=hasSpace?m[1].trimEnd()+' {V}'+suffix:m[1]+'{V}'+suffix;
-          const lo=parseInt(m[4]),hi=parseInt(m[5]);
-          if(lo<=hi){
-            const fmt={label:lbl,tpl:tpl,min:lo,max:hi,pad:m[2].length,sec:curSection==='numbered'?'numbered':curSection};
+        // Multi-variable formats: comma-separated ranges (e.g. `P1XX0XXX` | 01-35, 001-999)
+        // or alpha ranges (e.g. `(A-D)E(A-G)0XXX` | 000-999)
+        const mm=line.match(/\|\s*`([^`]+)`\s*\|\s*([^|]+?)\s*\|/);
+        if(mm&&!/YYYY|YYMMDD|DD Mth|MM DD|Month/.test(mm[1])){
+          const lbl=mm[1].trim(),rc=mm[2].trim();
+          const hasAlpha=/\([A-Z]-[A-Z]\)/i.test(lbl);
+          const hasComma=/,/.test(rc)&&/(?:\d+-\d+|[A-F]+-[A-F]+)/i.test(rc);
+          if(hasAlpha||hasComma){
+            const specs=rc.split(',').map(s=>s.trim()).filter(Boolean);
+            const fmt={label:lbl,tpl:lbl,sp:'multi',specs:specs,sec:curSection==='numbered'?'numbered':curSection};
             fetched.push(fmt);
             if(!existing.has(lbl)){ALL_FORMATS.push(fmt);existing.add(lbl);newCount++}
+            continue;
           }
-          continue;
+        }
+        // Numbered formats: | `KEYPHRASEXXXX` | 0000-9999 | ...
+        // Uses the final X-block so literal X prefixes like `XVR CHX` stay intact.
+        const m=line.match(/\|\s*`([^`]+)`\s*\|\s*(\d+)-(\d+)/);
+        if(m&&!/YYYY|YYMMDD|DD Mth|MM DD|Month/.test(m[1])){
+          const lbl=m[1];
+          const xMatches=[...lbl.matchAll(/X+/g)];
+          const lastX=xMatches.length?xMatches[xMatches.length-1]:null;
+          if(lastX&&lastX[0].length<=5){
+            const prefix=lbl.slice(0,lastX.index),xblk=lastX[0],suffix=lbl.slice(lastX.index+xblk.length);
+            const hasSpace=prefix.endsWith(' ');
+            const tpl=hasSpace?prefix.trimEnd()+' {V}'+suffix:prefix+'{V}'+suffix;
+            const lo=parseInt(m[2]),hi=parseInt(m[3]);
+            if(lo<=hi){
+              const fmt={label:lbl,tpl:tpl,min:lo,max:hi,pad:xblk.length,sec:curSection==='numbered'?'numbered':curSection};
+              fetched.push(fmt);
+              if(!existing.has(lbl)){ALL_FORMATS.push(fmt);existing.add(lbl);newCount++}
+            }
+            continue;
+          }
         }
         // Hex/alpha-range numbered formats: | `4XXX` | AAA-FFF, 000-999 |
         // | `MOL0XX` | A-F, 0-9 |  — each X is a hex digit (0-9 or A-F).
@@ -3118,22 +3131,41 @@ async function fetchDocFormats(){
           }
           continue;
         }
-        // Date-based formats: | `PREFIX YYYYMMDD` | >YYYY | ... OR just has YYYY in label
+        // Special era date tokens without YYYY or Month: `Project of DD Mth 2011 PDT`, `My Movie (MM DD, 2013)`, `VDD MM YY`, `VDDMMYY`
+        const sdSpec=line.match(/\|\s*`([^`]*(?:DD Mth 2011|MM DD, 2013|DD MM YY|DDMMYY)[^`]*)`\s*\|/);
+        if(sdSpec){
+          const lbl=sdSpec[1];
+          const[minY,maxY]=yearClamp();
+          if(!existing.has(lbl)){
+            let style='dmy6',tpl=lbl;
+            if(lbl.includes('DD Mth 2011')){style='dmth_2011';tpl=lbl.replace('DD Mth 2011','{V}');}
+            else if(lbl.includes('MM DD, 2013')){style='md_2013';tpl=lbl.replace('MM DD, 2013','{V}');}
+            else if(lbl.includes('DD MM YY')){style='dmy6_sp';tpl=lbl.replace('DD MM YY','{V}');}
+            else{style='dmy6';tpl=lbl.replace('DDMMYY','{V}');}
+            const fmt={label:lbl,tpl:tpl,sp:'date',style:style,minY:minY,maxY:maxY,sec:'date'};
+            ALL_FORMATS.push(fmt);fetched.push(fmt);
+            existing.add(lbl);newCount++;
+          }
+          continue;
+        }
+        // Date-based formats: | `PREFIX YYYYMMDD` | >YYYY | ... OR localized YYYY년 M월 D일 / YYYY年M月D日
         const dm=line.match(/\|\s*`([^`]*YYYY[^`]*)`\s*\|/);
         if(dm){
           const lbl=dm[1];
           const[minY,maxY,hadClamp]=yearClamp();
           if(!existing.has(lbl)){
             // Detect how the date token is written so randDate emits the same shape
-            let style='ymd8';
-            if(lbl.includes('YYYYMMDD'))style='ymd8';
-            else if(lbl.includes('DDMMYYYY'))style='dmy8';
-            else if(lbl.includes('YYYY MM DD'))style='ymd_sp';
-            else if(lbl.includes('YYYY-MM-DD'))style='ymd_dash';
-            else if(lbl.includes('MM DD YYYY'))style='mdy_sp';
-            else if(lbl.includes('YYYY MM'))style='ym_sp';
-            else style='y';
-            const tpl=lbl.replace('YYYYMMDD','{V}').replace('DDMMYYYY','{V}').replace('YYYY MM DD','{V}').replace('MM DD YYYY','{V}').replace('YYYY-MM-DD','{V}').replace('YYYY MM','{V}').replace('YYYY','{V}');
+            let style='ymd8',tpl='';
+            if(lbl.includes('YYYY년')){style='ymd_kr';tpl=lbl.replace(/YYYY년\s*M월\s*D일/,'{V}');}
+            else if(lbl.includes('YYYY年')){style='ymd_jp';tpl=lbl.replace(/YYYY年M月D日/,'{V}');}
+            else if(lbl.includes('YYYYMMDD')){style='ymd8';}
+            else if(lbl.includes('DDMMYYYY')){style='dmy8';}
+            else if(lbl.includes('YYYY MM DD')){style='ymd_sp';}
+            else if(lbl.includes('YYYY-MM-DD')){style='ymd_dash';}
+            else if(lbl.includes('MM DD YYYY')){style='mdy_sp';}
+            else if(lbl.includes('YYYY MM')){style='ym_sp';}
+            else{style='y';}
+            if(!tpl)tpl=lbl.replace('YYYYMMDD','{V}').replace('DDMMYYYY','{V}').replace('YYYY MM DD','{V}').replace('MM DD YYYY','{V}').replace('YYYY-MM-DD','{V}').replace('YYYY MM','{V}').replace('YYYY','{V}');
             const fmt={label:lbl,tpl:tpl,sp:'date',style:style,minY:minY,maxY:maxY,sec:'date'};
             ALL_FORMATS.push(fmt);fetched.push(fmt);
             existing.add(lbl);newCount++;
@@ -3630,6 +3662,7 @@ function showFormatReveal(){
   else if(f.sp==='shortdate'){const pre=f.tpl.replace('{V}','');finalHtml=(pre?`<span>${esc(pre)}</span>`:'')+`<span class="vp">${f.yr4?'MM/DD/YYYY':'MM/DD/YY'}</span><span class="rng"> (random date)</span>`;}
   else if(f.sp==='monthdate')finalHtml=`<span>${esc(f.label)}</span><span class="rng"> (random)</span>`;
   else if(f.sp==='hex4'||f.sp==='hexN')finalHtml=`<span>${esc(f.label)}</span><span class="rng"> (hex)</span>`;
+  else if(f.sp==='multi')finalHtml=`<span>${esc(f.label)}</span><span class="rng"> (multi-var)</span>`;
   else if(f.sp==='time')finalHtml=`<span>${esc(f.label)}</span><span class="rng"> (time of day)</span>`;
   else{const p=f.pad||4;finalHtml=`${f.tpl.replace('{V}',`<span class="vp">${'X'.repeat(p)}</span>`)}<span class="rng">(${String(f.min).padStart(p,'0')}-${String(f.max).padStart(p,'0')})</span>`}
   // Rainbow text shuffle for 1.5s then reveal
@@ -3667,6 +3700,7 @@ function setupNumberScreen(){
   else if(f.sp==='monthdate'){mn.textContent='2007';mx.textContent='2013';nm.textContent='--- --, ----'}
   else if(f.sp==='hex4'){mn.textContent='0000';mx.textContent='FFFF';nm.textContent='----'}
   else if(f.sp==='hexN'){const p=f.pad||3;mn.textContent='0'.repeat(p);mx.textContent='F'.repeat(p);nm.textContent='-'.repeat(p)}
+  else if(f.sp==='multi'){mn.textContent='multi';mx.textContent='rand';nm.textContent='-'.repeat(Math.min(8,f.label.length))}
   else if(f.sp==='time'){mn.textContent='000000';mx.textContent='235959';nm.textContent='------'}
   else{const p=f.pad||4;mn.textContent=String(f.min).padStart(p,'0');mx.textContent=String(f.max).padStart(p,'0');nm.textContent='0'.repeat(p)}
 }
@@ -3737,8 +3771,35 @@ function randDate(minY,maxY,style){
     case'dmy8':return`${DD}${MM}${y}`;                 // XRecorder DDMMYYYY
     case'mdy_sp':return`${MM} ${DD} ${y}`;             // ScreenRecording MM DD YYYY
     case'ymd6':return`${String(y).slice(-2)}${MM}${DD}`; // 720p YYMMDD
+    case'dmy6_sp':return`${DD} ${MM} ${String(y).slice(-2)}`; // VDD MM YY
+    case'dmy6':return`${DD}${MM}${String(y).slice(-2)}`;      // VDDMMYY
+    case'ymd_kr':return`${y}년 ${m}월 ${d}일`;                  // YYYY년 M월 D일
+    case'ymd_jp':return`${y}年${m}月${d}日`;                    // YYYY年M月D日
+    case'md_2013':return`${MM} ${DD}, 2013`;                   // My Movie (MM DD, 2013)
+    case'dmth_2011':{const mths=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return`${DD} ${mths[m-1]} 2011`;}
     default:return`${y}${MM}${DD}`;                    // YYYYMMDD
   }
+}
+function genMultiSpec(spec){
+  if(spec.includes('/')){const parts=spec.split('/').map(s=>s.trim());spec=parts[Math.floor(Math.random()*parts.length)];}
+  const hm=spec.match(/^([A-F]+)-([A-F]+)$/i);
+  if(hm)return randHex(hm[1].length);
+  const nm=spec.match(/^(\d+)-(\d+)$/);
+  if(nm){const lo=parseInt(nm[1]),hi=parseInt(nm[2]),pad=nm[1].length;return String(Math.floor(Math.random()*(hi-lo+1))+lo).padStart(pad,'0');}
+  return spec;
+}
+function genMultiValue(f){
+  const s=f.tpl.replace(/\(([A-Z])-([A-Z])\)/gi,(_,a,b)=>{
+    const c0=a.toUpperCase().charCodeAt(0),c1=b.toUpperCase().charCodeAt(0);
+    return String.fromCharCode(c0+Math.floor(Math.random()*(c1-c0+1)));
+  });
+  const specs=[...(f.specs||[])];let si=0;
+  return s.replace(/X+/g,tok=>{
+    let out='';
+    while(out.length<tok.length&&si<specs.length){out+=genMultiSpec(specs[si++]);}
+    if(!out&&specs.length)out=genMultiSpec(specs[0]);
+    return out||tok;
+  });
 }
 function randMonthDate(minY,maxY,monthOnly){const ms=['January','February','March','April','May','June','July','August','September','October','November','December'];const lo=minY||2007,hi=maxY||2013;const y=lo+Math.floor(Math.random()*(hi-lo+1));const mon=ms[Math.floor(Math.random()*12)];return monthOnly?`${mon} ${y}`:`${mon} ${String(1+Math.floor(Math.random()*28)).padStart(2,'0')}, ${y}`}
 function randShortDate(minY,maxY,yr4){const lo=minY||2006,hi=maxY||2026;const y=lo+Math.floor(Math.random()*(hi-lo+1)),m=1+Math.floor(Math.random()*12),d=1+Math.floor(Math.random()*28);const yy=yr4?String(y):String(y).slice(-2);return`${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}/${yy}`}
@@ -4099,7 +4160,7 @@ function psRenderResults(){
 
 function ytSearchUrl(q){return'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=CAI%253D'}
 function showResult(){
-  finalString=chosenFormat.sp==='static'?chosenFormat.tpl:chosenFormat.tpl.replace('{V}',chosenNumber);
+  finalString=buildFinalString(chosenNumber);
   resultDork=0;updateDorkChips();
   renderResultPill();updateEraChip();
   resetTracker();
@@ -4460,6 +4521,7 @@ function generateFinalNumber(){
   if(f.sp==='monthdate')return randMonthDate(f.minY,f.maxY,f.mo);
   if(f.sp==='hex4')return randHex(4);
   if(f.sp==='hexN')return randHex(f.pad||3);
+  if(f.sp==='multi')return genMultiValue(f);
   if(f.sp==='time'){const h=Math.floor(Math.random()*24),m=Math.floor(Math.random()*60),s=Math.floor(Math.random()*60);return String(h).padStart(2,'0')+String(m).padStart(2,'0')+String(s).padStart(2,'0')}
   if(f.sp!=='static'){const p=f.pad||4;return String(Math.floor(Math.random()*(f.max-f.min+1))+f.min).padStart(p,'0')}
   return'';
@@ -4467,6 +4529,7 @@ function generateFinalNumber(){
 
 function buildFinalString(num){
   const f=chosenFormat;
+  if(f.sp==='multi')return String(num);
   return f.sp==='static'?f.tpl:f.tpl.replace('{V}',num);
 }
 
@@ -6545,6 +6608,7 @@ function updateEraChip(){
     if(m)year=parseInt(m[0]);
     else if(f.sp==='shortdate'&&/\/(\d{2})$/.test(num))year=2000+parseInt(num.slice(-2));
     else if(f.style==='ymd6'&&/^\d{6}$/.test(num))year=2000+parseInt(num.slice(0,2));
+    else if((f.style==='dmy6'||f.style==='dmy6_sp')&&/\d{2}$/.test(num))year=2000+parseInt(num.slice(-2));
   }
   if(!year&&deepDiveActive)year=DEEP_DIVE_YEAR-1;
   if(!year){wrap.style.display='none';return}
@@ -7281,9 +7345,9 @@ function shareSoloBingoPNG(){
 </div>
 <script type="application/json" id="app-manifest">
 {
-  "version": "7.21.1",
-  "build": "2026-12-09T14:00:00",
-  "changelog": "Weather-FX + FalconReach footer drawer with one-click recall, Justin-tone copy rewrite across UI and metadata, Map 5.0 438-format copy sync.",
+  "version": "7.22.0",
+  "build": "2026-12-09T16:00:00",
+  "changelog": "Full Map 5.0 + Discord ingestion (475 auto-loaded formats including multi-var, localized date, and Discord patterns), Map 5.0 Tools directory in FORMAT-MAP.md, kvn_fmt_v22 cache bump.",
   "repo": "https://github.com/sworrl/KVN_AUST",
   "live": "https://kvnaust.falcontechnix.com/kvnaust-recyclebin.html"
 }
