@@ -71,7 +71,7 @@
 /* Fonts loaded via <link> in <head> for performance */
 *{margin:0;padding:0;box-sizing:border-box}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:root{--hdr-h:clamp(92px,13vh,138px);--ftr-h:64px;--accent:#e74c3c;--accent2:#ff6b4a;--bg:#0d0d14;--card:#161625;--card2:#1e1e32;--text:#eee;--muted:#777;
+:root{--hdr-h:clamp(92px,13vh,138px);--ftr-h:92px;--accent:#e74c3c;--accent2:#ff6b4a;--bg:#0d0d14;--card:#161625;--card2:#1e1e32;--text:#eee;--muted:#777;
   --surface:#07070f;--border:#252540;--screen-inner:#1a1a30;
   --daub:rgba(76,175,80,.65);--trans:.45s;
   --g1:#e74c3c;--g2:#f39c12;--g3:#2ecc71;--g4:#3498db;--g5:#9b59b6}
@@ -1000,17 +1000,17 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 .cf-close{background:none;border:none;color:#444;font-size:.9rem;cursor:pointer;padding:2px 6px;margin-left:4px}.cf-close:hover{color:#aaa}
 .cf-sep{color:#777;font-size:.7rem}
 html.footer-hidden .main{bottom:0}
-.cf-recall{position:fixed;bottom:10px;left:16px;z-index:95;background:rgba(16,16,28,.9);border:1px solid rgba(255,255,255,.16);color:#ccd;font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .15s,color .15s;backdrop-filter:blur(6px)}
-.cf-recall.show{opacity:.88;pointer-events:auto;transform:translateY(0)}
-.cf-recall:hover{opacity:1;border-color:#e74c3c;color:#fff}
-@media(max-width:1100px){:root{--ftr-h:84px}.credit-footer{padding:8px 10px 6px;font-size:.7rem;gap:8px;row-gap:4px}.credit-footer img{width:24px;height:24px}}
+#footerRecallBtn.cf-recall{position:fixed;bottom:10px;left:16px;top:auto;z-index:170;background:rgba(16,16,28,.9);border:1px solid rgba(255,255,255,.16);color:#ccd;font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .15s,color .15s;backdrop-filter:blur(6px)}
+#footerRecallBtn.cf-recall.show{opacity:.88;pointer-events:auto;transform:translateY(0)}
+#footerRecallBtn.cf-recall:hover{opacity:1;border-color:#e74c3c;color:#fff}
+@media(max-width:1100px){:root{--ftr-h:108px}.credit-footer{padding:8px 10px 6px;font-size:.7rem;gap:8px;row-gap:4px}.credit-footer img{width:24px;height:24px}}
 @media(max-width:600px){
-  :root{--ftr-h:72px}
+  :root{--ftr-h:96px}
   .credit-footer{padding:8px 10px 6px;gap:6px;flex-wrap:wrap}
   .credit-footer .ft-wordmark{display:none}
   .cf-sep{display:none}
   #versionBadge{display:none!important}
-  .cf-recall{bottom:8px;left:10px;font-size:.62rem;padding:3px 9px}
+  #footerRecallBtn.cf-recall{bottom:8px;left:10px;font-size:.62rem;padding:3px 9px}
 }
 
 /* ── RECORDS TIMELINE MODAL ── */
@@ -1850,7 +1850,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 </div>
 
 <!-- FOOTER -->
-<div class="credit-footer" id="creditFooter">
+<footer class="credit-footer" id="creditFooter">
   <span style="color:#888;font-size:.7rem;font-weight:600">for</span>
   <div class="cf-group">
     <img id="footerKvnAvatar" alt="KVN AUST" style="border-color:#e74c3c">
@@ -1870,8 +1870,8 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
   <button class="hdr-btn" style="font-size:.55rem;padding:2px 8px" onclick="showCredits()">Credits</button>
   <span id="versionBadge" style="font-size:.55rem;color:#555;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.05);cursor:default"></span>
   <button class="cf-close" onclick="hideFooter()" title="Hide" aria-label="Hide footer">&times;</button>
-</div>
-<button class="cf-recall" id="footerRecallBtn" onclick="showFooter(true)" data-wfx-pill title="Show footer and visitor map" aria-label="Show footer">Show Footer</button>
+</footer>
+<button class="cf-recall" id="footerRecallBtn" onclick="showFooter(true)" data-wfx-ignore title="Show footer and visitor map" aria-label="Show footer">Show Footer</button>
 
 <script>
 // ═══════════════════════════════════
