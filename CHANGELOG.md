@@ -14,6 +14,23 @@
 
 ---
 
+## [7.21.0] - 2026-12-08
+
+### Added
+- **Group Bingo mode**: Co-op (shared card and daubs) and Race (independent boards on shared categories, first to Bingo wins) rooms via `/KVN_AUST/group_bingo.php` with live SSE updates and polling fallback.
+- **PNG bingo card export**: Render solo or Group Bingo cards to PNG on canvas for Save PNG, Copy PNG, Download PNG, or posting directly to `#bingo` on Discord.
+- **Blackout Bingo option**: Game Setup checkbox to require all 25 spaces instead of standard 5-in-a-row.
+- **KVN AUST Jul 14, 2026 video**: Added `LYkOPACEhwM` (*I mapped out 0-view YouTube and found a security cam operation*) to `KVN_RECYCLE_BIN_VIDEOS`.
+- **Community Discord leads (Sep-Dec 2026)**: Added 12 auto-loaded formats (`"converted by CLIPCHAMP.COM"`, `"Picture Mail from @pm.sprint.com (video)"`, `Roblox XXXZ`, `"Made with musical.ly"`, `"Uploaded from VivaVideo"`, `"VideoDJ%20"`, `"Clipped with metal.tv"`, `"Recreation of a dream I had"`, `Reklama Skit YYYYMMDD`, `Minecraft YYYY MM DD`, `"Sent from my HTC on the Now Network from Sprint!"`, `"Neues Video Mittel"`), updated `Picture XXXX` range to `0001-4000`, and documented manual multi-variable patterns (`"Clip (X) Clip (X).3gp"`, `NovXX`, `(A-D)E(A-G)0XXX`) in [FORMAT-MAP.md](FORMAT-MAP.md) (438 auto-loaded formats total).
+
+### Fixed
+- **Version parsing & update toast**: Moved `#app-version-data` into `<head>` so `getEmbeddedVersion()` resolves `7.21.0` before scripts execute (fixing the `0.0.0` false update toast), kept `#app-manifest` at EOF for server tail extraction, and updated `checkForUpdates()` lookup.
+- **Responsive layout**: Replaced fixed `220px` header and `overflow: hidden` `.main` clipping with `--hdr-h: clamp(92px, 13vh, 138px)` and scrollable screens (`justify-content: safe center`) so the start screen no longer collides with the header or footer.
+- **Bingo Flash reveal**: Added an always-visible `Skip -> Start Spinning` button, handled Reduced Motion and disabled Free Space without stalling, and auto-revealed `#bfContinue` on puzzle completion.
+- **Format sync indicator & panel UX**: Added `setFmtSyncDot()` synced to `kvn_fmt_ts_v21`, added `Escape` close support for `#kvnVideosPanel` and `#groupBingoOverlay`, and enlarged `.kvp-close` with `z-index: 5`.
+
+---
+
 ## [7.20.0] - 2026-07-16 - The QoL Drop
 
 ### ✨ Added

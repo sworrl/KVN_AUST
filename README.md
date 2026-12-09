@@ -24,16 +24,16 @@ KVN AUST said it best in the preface of his Recycle Bin Map: *"This feels like s
   <a href="https://x.com/MingKasterMK"><img src="https://img.shields.io/badge/X-@MingKasterMK-black?style=flat-square&logo=x" alt="KVN AUST on X Twitter"></a>
   <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/FORMAT_MAP-Every_Format_%26_Keyphrase-2ecc71?style=flat-square" alt="YouTube Recycle Bin Format Map"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_3.0-blue?style=flat-square" alt="GPL-3.0"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.20.0-1a1a2e?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.21.0-1a1a2e?style=flat-square" alt="Changelog"></a>
   <a href="CHANGELOG.md#700--2026-05-03--the-go-rewrite"><img src="https://img.shields.io/badge/Backend-Go_(rewritten_from_PHP)-00ADD8?style=flat-square&logo=go" alt="Go backend"></a>
 </p>
 
 <p align="center">
-  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-427-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
-  <a href="FORMAT-MAP.md#search-keyphrases"><img src="https://img.shields.io/badge/Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="Search Keyphrases"></a>
+  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-438-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
+  <img src="https://img.shields.io/badge/Search_Keyphrases-159-3498db?style=flat-square&labelColor=1a1a2e" alt="Search Keyphrases">
   <a href="FORMAT-MAP.md#file-extensions"><img src="https://img.shields.io/badge/Extensions-20-9b59b6?style=flat-square&labelColor=1a1a2e" alt="File Extensions"></a>
-  <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-170-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
-  <a href="FORMAT-MAP.md#date-based-formats"><img src="https://img.shields.io/badge/Date--Based-45-e67e22?style=flat-square&labelColor=1a1a2e" alt="Date-Based Formats"></a>
+  <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-171-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
+  <a href="FORMAT-MAP.md#date-based-formats"><img src="https://img.shields.io/badge/Date--Based-47-e67e22?style=flat-square&labelColor=1a1a2e" alt="Date-Based Formats"></a>
   <a href="FORMAT-MAP.md#ancient-youtube-2006-2008"><img src="https://img.shields.io/badge/Ancient_YT-42-f39c12?style=flat-square&labelColor=1a1a2e" alt="Ancient YouTube Formats"></a>
 </p>
 
@@ -43,17 +43,17 @@ YouTube hosts over **20 billion videos**. An estimated **6 billion** have fewer 
 
 KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of forgotten content. **Sonder** generates random search strings from those default filename patterns to help you discover zero-view YouTube videos yourself.
 
-> **[The Complete Recycle Bin Format Map](FORMAT-MAP.md)**: Every known default filename keyphrase, range, source device, and contributor credit. Community-maintained, 136 contributors. Synced with **KVN AUST's Map 5.0** (183 new leads; all 444 leads in KVN's doc audited against the live parser), [announcement post on X](https://x.com/MingKasterMK/status/2077144462589895067).
+> **[The Complete Recycle Bin Format Map](FORMAT-MAP.md)**: Every known default filename keyphrase, range, source device, and contributor credit. Community-maintained, 140 contributors. Synced with **KVN AUST's Map 5.0** (444 audited doc leads) plus 12 verified Discord `#new-leads` additions (438 auto-loaded formats), [announcement post on X](https://x.com/MingKasterMK/status/2077144462589895067).
 
 ### Versions at a glance
 
 | What | Version | Where it lives |
 |:-----|:--------|:---------------|
-| Sonder game HTML (this repo, GPL-3.0) | **7.20.0** "The QoL Drop" (2026-07-16) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
-| Sonder hosted wrapper (proprietary) | **7.15.6** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
+| Sonder game HTML (this repo, GPL-3.0) | **7.21.0** (2026-12-08) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
+| Sonder hosted wrapper (proprietary) | **7.16.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
 | NBVS upstream (KVN AUST, GPL-3.0) | commit `6824f25` (2026-07-15) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
 | NBVS Falcon Technix mirror wrapper | **2.7.1** (2026-09-24) | [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/), version shown in the page footer |
-| Format Map | KVN Map 5.0 sync | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
+| Format Map | KVN Map 5.0 + Discord sync | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
 
 The game version and the wrapper versions move independently. A change to the HTML bumps the game version; a change to hosting, proxying or the community layer bumps a wrapper version. The hosted pages print all of them in their footers so you can tell what you're running.
 
@@ -116,7 +116,7 @@ The game version and the wrapper versions move independently. A change to the HT
 <td align="center">✅ FT Mirror, 16 countries</td>
 </tr>
 <tr>
-<td><strong>Format spinner</strong> (426 auto-loaded formats)</td>
+<td><strong>Format spinner</strong> (438 auto-loaded formats)</td>
 <td align="center">✅</td>
 <td align="center">Format Finder panel at FT Mirror</td>
 </tr>
@@ -350,7 +350,7 @@ The FT mirror doesn't load those CDNs at all, and recomputes its own SRI hashes 
 | Step | Feature | Description |
 |:----:|:--------|:------------|
 | 1 | **Recycle Bin Bingo** | Randomized 5x5 bingo card with 101 video categories from KVN AUST's series. Slide-puzzle reveal animation. 50 unique SVG daub stamps per game. **Free Space** can be disabled in setup for a 25-category card. Right-click or long-press any cell to read it in full; **Undo Daub** for misclicks. |
-| 2 | **Format Spinner** | 3D-textured wheel loaded with 426 filename formats from the [Recycle Bin Format Map](FORMAT-MAP.md) (KVN Map 5.0). No-repeat spins with red dots marking used formats. **Lose-a-Space** penalty segment count is configurable in setup (0–10). Star formats as ★ favorites and load just those onto the wheel; formats added to the map in the last 14 days carry a **NEW** tag. Optional category-colored slices with a legend, and an optional fresh-first mode that remembers every format you've ever spun and serves unspun ones first. Wheel palette auto-rotates daily or every 2 saved games across 32 palettes (Carnival, Pastels, Primaries, Mono, Sunset, Ocean, Forest, Neon, Vaporwave, Cyberpunk, …). Deep Dive is the only manually-toggled theme. |
+| 2 | **Format Spinner** | 3D-textured wheel loaded with 438 filename formats from the [Recycle Bin Format Map](FORMAT-MAP.md) (KVN Map 5.0 + Discord community leads). No-repeat spins with red dots marking used formats. **Lose-a-Space** penalty segment count is configurable in setup (0–10). Star formats as ★ favorites and load just those onto the wheel; formats added to the map in the last 14 days carry a **NEW** tag. Optional category-colored slices with a legend, and an optional fresh-first mode that remembers every format you've ever spun and serves unspun ones first. Wheel palette auto-rotates daily or every 2 saved games across 32 palettes (Carnival, Pastels, Primaries, Mono, Sunset, Ocean, Forest, Neon, Vaporwave, Cyberpunk, …). Deep Dive is the only manually-toggled theme. |
 | 3 | **Rainbow Number Generator** | Character-by-character rainbow shuffle animation generates the random search number for your format. Every format generates a real search: dates come out in the shape the device actually writes (`Desktop 2014 03 17`, `vlc-record-2011-06-02`, `March 07, 2010`), single-X formats spin a real digit, and year ranges clamp to each format's active era. |
 | 4 | **Search & Rate** | Copy the search string, open in YouTube, or re-randomize. The rolled variable glows red in the result pill; date-based spins show the rolled year's era and how rare a 0-view find there would be (🏆 LEGENDARY → 🔵 COMMON). Year-filter chips add `before:2008/2012/2016/2020` to the search with one tap. **Hosted:** top 5 inline results load automatically, sorted by three tiers, **Tier 0** zero-view (rarest); **Tier 1** any views + uploaded before 2008; **Tier 2** everything else, oldest upload date wins tiebreaks within each tier. Cards show author, views, date + age, per-card star ratings, and Watch / Save / Record buttons. A "Top 5 of N found" header with a **View All →** button opens the full results modal. Rate each video on Entertainment, Weirdness, Gem Factor, and "I Just Liked It." Share via SVG card, a PNG spin card straight to the clipboard, or copy for Discord. |
 | 5 | **Found It Popup** | When a video is logged, the **Found It** overlay fires with a thumbnail, rarity tier (LEGENDARY · SUPER RARE · RARE · COMMON), view count, and four action buttons: **Watch**, **Discord** (copies a formatted find message with rarity emoji + link), **Copy Link**, and **Close**. Confetti fires on LEGENDARY or zero-view finds. |
@@ -386,7 +386,7 @@ The FT mirror doesn't load those CDNs at all, and recomputes its own SRI hashes 
 
 <p align="center">
   <img src="screenshots/05-spinner.png" width="720" alt="KVN AUST Recycle Bin - Format Spinner Wheel">
-  <br><sub>3D Format Spinner, 426 formats from the community map (KVN Map 5.0)</sub>
+  <br><sub>3D Format Spinner, 438 formats from the community map (KVN Map 5.0 + Discord leads)</sub>
 </p>
 
 <p align="center">
@@ -430,7 +430,7 @@ The FT mirror doesn't load those CDNs at all, and recomputes its own SRI hashes 
 - Single HTML file, no install, no build step, no dependencies
 - Works offline via service worker (full PWA)
 - Runs on Windows, Mac, Linux, Chromebook, mobile, any browser
-- 426 formats parsed from FORMAT-MAP.md (KVN Map 5.0), zero hardcoded
+- 438 formats parsed from FORMAT-MAP.md (KVN Map 5.0 + Discord leads), zero hardcoded
 - **Format category filter**, browse by type: Numbered · Keyphrases · Extensions · Date-Based · Ancient YT · Special; stacks with live text search and a ★ Favorites filter
 - **Era micro-timeline** on date formats: their active years on a 2005–2026 track
 - Embedded Web Audio (tick, retro, casino, nautical Deep Dive presets)
@@ -500,7 +500,7 @@ The game tool in this repo (`kvnaust-recyclebin.html` + `bingo-categories.json`)
 
 > **[Play YouTube's Recycle Bin at kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/)**, always up to date, cloud save, community leaderboard, and more.
 
-The hosted version (wrapper v7.15.6) wraps the same HTML (v7.20.0) from this repo with exclusive features:
+The hosted version (wrapper v7.16.0) wraps the same HTML (v7.21.0) from this repo with exclusive features:
 
 | Feature | Hosted | Standalone |
 |:--------|:------:|:----------:|
@@ -621,7 +621,7 @@ The hosted version serves a public API of community-discovered zero-view YouTube
 
 > **[VIEW THE COMPLETE FORMAT MAP](FORMAT-MAP.md)**
 
-The community-maintained database of every known default filename keyphrase that surfaces YouTube's hidden zero-view video graveyard. Organized by search keyphrases, file extensions, numbered device formats, date-based formats, and ancient YouTube (2006-2008) patterns. **432 map entries** (KVN AUST Map 5.0), **426 auto-loaded by the spinner**, the rest documented as manual-substitution patterns, **136 contributors**.
+The community-maintained database of every known default filename keyphrase that surfaces YouTube's hidden zero-view video graveyard. Organized by search keyphrases, file extensions, numbered device formats, date-based formats, and ancient YouTube (2006-2008) patterns. **438 auto-loaded formats** (KVN AUST Map 5.0 plus Sep-Dec 2026 Discord `#new-leads`), additional manual-substitution patterns documented in bullet lists, **140 contributors**.
 
 The spinner reads the map's tables directly, so a lead only needs to land in the right table shape to show up on the wheel within 30 minutes on the hosted version. Multi-variable patterns and exotic date orders stay in the bullet lists as manual-substitution leads.
 
