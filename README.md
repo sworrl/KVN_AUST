@@ -29,11 +29,11 @@ KVN AUST said it best in the preface of his Recycle Bin Map: *"This feels like s
 </p>
 
 <p align="center">
-  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-438-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
-  <img src="https://img.shields.io/badge/Search_Keyphrases-159-3498db?style=flat-square&labelColor=1a1a2e" alt="Search Keyphrases">
+  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-427-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
+  <img src="https://img.shields.io/badge/Search_Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="Search Keyphrases">
   <a href="FORMAT-MAP.md#file-extensions"><img src="https://img.shields.io/badge/Extensions-20-9b59b6?style=flat-square&labelColor=1a1a2e" alt="File Extensions"></a>
-  <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-171-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
-  <a href="FORMAT-MAP.md#date-based-formats"><img src="https://img.shields.io/badge/Date--Based-47-e67e22?style=flat-square&labelColor=1a1a2e" alt="Date-Based Formats"></a>
+  <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-170-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
+  <a href="FORMAT-MAP.md#date-based-formats"><img src="https://img.shields.io/badge/Date--Based-45-e67e22?style=flat-square&labelColor=1a1a2e" alt="Date-Based Formats"></a>
   <a href="FORMAT-MAP.md#ancient-youtube-2006-2008"><img src="https://img.shields.io/badge/Ancient_YT-42-f39c12?style=flat-square&labelColor=1a1a2e" alt="Ancient YouTube Formats"></a>
 </p>
 
