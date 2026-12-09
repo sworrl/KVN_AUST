@@ -3311,7 +3311,7 @@ function spinWheel(){
       const segColor=activeWheelColors[curSeg%activeWheelColors.length];
       if(ptr){
         ptr.style.setProperty('--pointer-glow',segColor);ptr.style.setProperty('--pointer-inner',segColor);
-        tickerVelocity+=dir*(1-p)*8;
+        tickerVelocity+=-dir*(1-p)*8;
       }
       const ptrFill=document.getElementById('ptrFill');
       if(ptrFill)ptrFill.setAttribute('stroke',segColor);
