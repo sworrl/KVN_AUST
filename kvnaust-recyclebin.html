@@ -944,7 +944,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .sr-inline-card.clicked{outline:2px solid var(--accent);outline-offset:-2px}
 .sr-inline-thumb-wrap{position:relative;width:100%;flex-shrink:0;line-height:0}
 .sr-inline-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;display:block;border-radius:0}
-.sr-inline-thumb-badge{position:absolute;top:6px;left:6px;font-size:.65rem;font-weight:900;letter-spacing:.07em;padding:2px 8px;border-radius:4px;line-height:1.5;pointer-events:none;text-transform:uppercase}
+.sr-inline-thumb-badge{position:absolute;top:6px;left:6px;font-size:.65rem;font-weight:900;letter-spacing:.07em;padding:2px 8px;border-radius:4px;line-height:1.5;pointer-events:none;text-transform:uppercase;backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sr-inline-age-badge{position:absolute;top:6px;right:6px;font-size:.65rem;font-weight:900;letter-spacing:.07em;padding:2px 8px;border-radius:4px;line-height:1.5;pointer-events:none;text-transform:uppercase;backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .sr-inline-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 9px 8px}
 .sr-inline-title{font-size:.82rem;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 .sr-inline-meta{font-size:.68rem;color:#888}
@@ -4269,7 +4270,7 @@ function renderInlineResults(){
       const ageMs=pubDate?Date.now()-pubDate.getTime():0;
       const ageYrs=Math.floor(ageMs/(365.25*24*3600*1e3));
       const ageMos=Math.floor(ageMs/(30.44*24*3600*1e3));
-      const ageStr=pubDate?(ageYrs>=1?ageYrs+'y ago':ageMos>=1?ageMos+'mo ago':'recent'):'';
+      const ageStr=pubDate?(ageYrs>=1?`${ageYrs}y old`:ageMos>=1?`${ageMos}mo old`:'recent'):'';
       const stars=(['entertainment','weirdness','gem','liked']).map(m=>
         `<div style="display:flex;align-items:center;gap:2px">
           <span style="font-size:.58rem;color:${METRIC_COLORS[m]};width:2.2em;flex-shrink:0;opacity:.9">${MN[m]}</span>
@@ -4289,20 +4290,35 @@ function renderInlineResults(){
       // Every card gets a unique tinted background; rarity cards get stronger glow
       const glowStr=isZeroViews?`.35`:isPre2008?`.22`:`.12`;
       const cardStyle=`style="background:linear-gradient(175deg,hsl(${hue},30%,10%) 0%,hsl(${hue},18%,7%) 100%);border-color:hsl(${hue},52%,32%);box-shadow:0 0 16px hsla(${hue},65%,45%,${glowStr})"`;
-      // Overlay badge on every card: year + age (tier-coloured)
-      const badgeLabel=isZeroViews
-        ?(year?`0 VIEWS · ${year}`:'0 VIEWS')
-        :isPre2008
-          ?(year?`${year} · VINTAGE`:'VINTAGE')
-          :(year&&ageStr?`${year} · ${ageStr}`:year?String(year):ageStr||'');
-      const badgeHtml=badgeLabel
-        ?`<div class="sr-inline-thumb-badge" style="background:hsla(${hue},80%,18%,.92);color:hsl(${hue},90%,70%);border:1px solid hsl(${hue},65%,38%)">${badgeLabel}</div>`
-        :'';
-      const metaHtml=`<span style="color:#7ec0e8">${esc(v.author)}</span>${dur?` <span style="color:#444">·</span> <span style="color:#667">${dur}</span>`:''} <span style="color:#444">·</span> <span style="color:#c9934a">${views} views</span>`;
+      // Top-left view-tier badge (0 views, 1 view, <=10 views)
+      let viewBadgeHtml='';
+      if(isZeroViews){
+        viewBadgeHtml=`<div class="sr-inline-thumb-badge" style="background:rgba(88,16,66,.92);color:#ff8ae2;border:1px solid rgba(232,74,185,.65)">0 VIEWS</div>`;
+      }else if(v.viewCount===1){
+        viewBadgeHtml=`<div class="sr-inline-thumb-badge" style="background:rgba(92,16,32,.92);color:#ff8fa3;border:1px solid rgba(244,63,94,.65)">1 VIEW</div>`;
+      }else if(v.viewCount>1&&v.viewCount<=10){
+        viewBadgeHtml=`<div class="sr-inline-thumb-badge" style="background:hsla(${hue},80%,18%,.92);color:hsl(${hue},90%,72%);border:1px solid hsl(${hue},65%,38%)">${v.viewCount} VIEWS</div>`;
+      }
+      // Top-right years-old badge on every card with a known upload date
+      let ageBadgeHtml='';
+      if(pubDate){
+        const ageBadgeLabel=ageYrs>=1
+          ?`${ageYrs} ${ageYrs===1?'YR':'YRS'} OLD`
+          :ageMos>=1
+            ?`${ageMos} ${ageMos===1?'MO':'MOS'} OLD`
+            :'NEW';
+        const ageStyle=(isPre2008||ageYrs>=15)
+          ?'background:rgba(46,30,6,.92);color:#ffd166;border:1px solid rgba(243,156,18,.65)'
+          :ageYrs>=5
+            ?'background:rgba(10,32,46,.92);color:#7fe0ff;border:1px solid rgba(56,189,248,.5)'
+            :'background:rgba(20,22,36,.9);color:#cbd5e1;border:1px solid rgba(148,163,184,.4)';
+        ageBadgeHtml=`<div class="sr-inline-age-badge" style="${ageStyle}">${ageBadgeLabel}</div>`;
+      }
+      const metaHtml=`<span style="color:#7ec0e8">${esc(v.author)}</span>${dur?` <span style="color:#444">·</span> <span style="color:#667">${dur}</span>`:''} <span style="color:#444">·</span> <span style="color:#c9934a">${views} ${v.viewCount===1?'view':'views'}</span>`;
       return`<div class="sr-inline-card${v.clicked?' clicked':''}" id="sri-${i}" ${cardStyle}>
         <div class="sr-inline-thumb-wrap">
           <img class="sr-inline-thumb" src="${v.thumbnail||''}" alt="" onerror="this.src='https://img.youtube.com/vi/${v.videoId}/mqdefault.jpg'" loading="lazy">
-          ${badgeHtml}
+          ${viewBadgeHtml}${ageBadgeHtml}
         </div>
         <div class="sr-inline-body">
           <div class="sr-inline-title" style="color:hsl(${hue},55%,80%)">${esc(v.title)}</div>
@@ -4380,6 +4396,12 @@ function renderSearchResults(){
   list.innerHTML=currentSearchVideos.map((v,i)=>{
     const views=v.viewCount<1000?v.viewCount:(v.viewCount/1000).toFixed(1)+'K';
     const dur=v.lengthSeconds?`${Math.floor(v.lengthSeconds/60)}:${String(v.lengthSeconds%60).padStart(2,'0')}`:'';
+    const pubDate=v.published>0?new Date(v.published*1000):null;
+    const dateStr=pubDate?pubDate.toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
+    const ageMs=pubDate?Date.now()-pubDate.getTime():0;
+    const ageYrs=Math.floor(ageMs/(365.25*24*3600*1e3));
+    const ageMos=Math.floor(ageMs/(30.44*24*3600*1e3));
+    const ageStr=pubDate?(ageYrs>=1?`${ageYrs}y old`:ageMos>=1?`${ageMos}mo old`:'recent'):'';
     const badge=v.rating&&avgMetric(v.rating)>0?'<span class="sr-badge saved">rated</span>':v.clicked?'<span class="sr-badge viewed">viewed</span>':'';
     return`<div class="sr-card${v.clicked?' clicked':''}${avgMetric(v.rating)>0?' rated':''}" id="sr-${i}">
       ${badge}
@@ -4387,7 +4409,7 @@ function renderSearchResults(){
       <div class="sr-body">
         <div class="sr-title">${esc(v.title)}</div>
         <div class="sr-channel">${esc(v.author)}${dur?' &middot; '+dur:''}</div>
-        <div class="sr-views">${views} views</div>
+        <div class="sr-views">${views} ${v.viewCount===1?'view':'views'}${dateStr?` &middot; ${dateStr} (${ageStr})`:''}</div>
         <div class="sr-actions">
           <button class="vt-btn" style="background:var(--accent)" onclick="watchVideo(${i})">Watch</button>
           <button class="vt-btn" style="background:var(--card2)" onclick="saveVideoFromSearch(${i})">Save to Round</button>
@@ -5805,7 +5827,7 @@ async function addCurrentToRecords(){
   showRecords();
   showToast('Added to Records!');
   showFoundIt(vid,_vtTitle||'',views,isoDate);
-  huntCheckFind(views,isoDate);
+  if(typeof huntCheckFind==='function')huntCheckFind(views,isoDate);else if(typeof checkAchievements==='function')checkAchievements();
 }
 
 function addRecord(){
