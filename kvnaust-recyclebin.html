@@ -71,7 +71,7 @@
 /* Fonts loaded via <link> in <head> for performance */
 *{margin:0;padding:0;box-sizing:border-box}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:root{--hdr-h:clamp(92px,13vh,138px);--accent:#e74c3c;--accent2:#ff6b4a;--bg:#0d0d14;--card:#161625;--card2:#1e1e32;--text:#eee;--muted:#777;
+:root{--hdr-h:clamp(92px,13vh,138px);--ftr-h:64px;--accent:#e74c3c;--accent2:#ff6b4a;--bg:#0d0d14;--card:#161625;--card2:#1e1e32;--text:#eee;--muted:#777;
   --surface:#07070f;--border:#252540;--screen-inner:#1a1a30;
   --daub:rgba(76,175,80,.65);--trans:.45s;
   --g1:#e74c3c;--g2:#f39c12;--g3:#2ecc71;--g4:#3498db;--g5:#9b59b6}
@@ -185,7 +185,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif}
   .header-title{font-size:.85rem}.header-subtitle{font-size:.55rem}
   .yt-avatar{width:28px;height:28px}
   .header-right{gap:2px;flex-wrap:wrap;max-width:60%}.hdr-btn{font-size:.55rem;padding:2px 5px}
-  .main{top:var(--hdr-h);bottom:58px}.bingo-overlay,.format-panel,.history-panel,.kvn-videos-panel,.search-results,.bingo-setup{top:var(--hdr-h)}
+  .main{top:var(--hdr-h);bottom:var(--ftr-h)}.bingo-overlay,.format-panel,.history-panel,.kvn-videos-panel,.search-results,.bingo-setup{top:var(--hdr-h)}
   .wheel-container{width:min(85vw,85vh)!important;height:min(85vw,85vh)!important}
   .spin-btn{width:90px!important;height:90px!important}
   .spin-label{width:76px!important;height:76px!important}.sdi{font-size:1.9rem!important}
@@ -391,7 +391,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
 .sound-pick select{background:var(--card2);border:1px solid #3a3a55;color:#ccc;padding:2px 6px;border-radius:4px;font-size:.65rem;cursor:pointer}
 
 /* ── MAIN ── */
-.main{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:54px;overflow:hidden}
+.main{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:var(--ftr-h);overflow:hidden}
 
 /* ── SCREENS ── */
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;padding:12px 16px 18px;
@@ -413,8 +413,8 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
 
 /* ── START ── */
 #start-screen{background:radial-gradient(ellipse at 50% 40%,var(--screen-inner),var(--bg))}
-#start-screen .logo-area{display:flex;flex-direction:column;align-items:center;gap:10px;animation:floatIn .8s ease;margin:auto 0}
-.big-avatar{width:clamp(84px,13vh,132px);height:clamp(84px,13vh,132px);border-radius:50%;border:3px solid var(--accent);object-fit:cover;
+#start-screen .logo-area{display:flex;flex-direction:column;align-items:center;gap:6px;animation:floatIn .8s ease;margin:auto 0}
+.big-avatar{width:clamp(68px,10vh,104px);height:clamp(68px,10vh,104px);border-radius:50%;border:3px solid var(--accent);object-fit:cover;
   box-shadow:0 0 40px rgba(231,76,60,.25),0 0 80px rgba(231,76,60,.08);animation:avatarBreathe 4s ease-in-out infinite}
 @keyframes avatarBreathe{0%,100%{transform:scale(1) translateY(0);box-shadow:0 0 30px rgba(231,76,60,.2)}
   30%{transform:scale(1.04) translateY(-3px);box-shadow:0 0 50px rgba(231,76,60,.35)}
@@ -427,7 +427,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
 @keyframes titleGradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 #start-screen .tagline{color:#999;font-size:.86rem;margin-bottom:4px;text-align:center;letter-spacing:1px;
   text-shadow:0 0 12px rgba(255,255,255,.06)}
-.start-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:13px 44px;font-size:1.02rem;font-weight:900;border-radius:12px;cursor:pointer;letter-spacing:2px;transition:transform .15s,box-shadow .3s;
+.start-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:10px 36px;font-size:.95rem;font-weight:900;border-radius:12px;cursor:pointer;letter-spacing:2px;transition:transform .15s,box-shadow .3s;
   box-shadow:0 4px 25px rgba(231,76,60,.35),0 0 0 1px rgba(255,255,255,.06) inset;position:relative;overflow:hidden;
   border:1px solid rgba(255,255,255,.08)}
 .start-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,transparent 50%);pointer-events:none;border-radius:12px}
@@ -762,7 +762,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 
 /* ── FREE/GPL TAGLINE GLOW ── */
 .free-glow{
-  font-size:.74rem;font-weight:600;line-height:1.55;text-align:center;max-width:420px;margin-top:10px;letter-spacing:.01em;
+  font-size:.68rem;font-weight:600;line-height:1.4;text-align:center;max-width:480px;margin-top:4px;letter-spacing:.01em;
   background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffd93d,#2ecc71,#1fc7ff,#a855f7,#ff3bd0,#ff3b3b);
   background-size:300% 100%;
   -webkit-background-clip:text;background-clip:text;
@@ -987,7 +987,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 
 /* ── FOOTER ── */
 .credit-footer{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.7) 60%,transparent);
-  padding:22px 20px 10px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:90;transition:opacity .4s,transform .4s;flex-wrap:wrap;
+  padding:10px 14px 8px;display:flex;align-items:center;justify-content:center;gap:12px;row-gap:4px;z-index:90;transition:opacity .4s,transform .4s;flex-wrap:wrap;
   border-top:1px solid rgba(255,255,255,.03)}
 .credit-footer.hidden{opacity:0;pointer-events:none;transform:translateY(20px)}
 .credit-footer .cf-group{display:flex;align-items:center;gap:8px}
@@ -999,8 +999,10 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 .credit-footer .ft-wordmark{width:auto;height:22px;border:none;border-radius:0;object-fit:contain}
 .cf-close{background:none;border:none;color:#444;font-size:.9rem;cursor:pointer;padding:2px 6px;margin-left:4px}.cf-close:hover{color:#aaa}
 .cf-sep{color:#777;font-size:.7rem}
+@media(max-width:1100px){:root{--ftr-h:84px}.credit-footer{padding:8px 10px 6px;font-size:.7rem;gap:8px;row-gap:4px}.credit-footer img{width:24px;height:24px}}
 @media(max-width:600px){
-  .credit-footer{padding:16px 12px 8px;gap:8px;flex-wrap:wrap}
+  :root{--ftr-h:72px}
+  .credit-footer{padding:8px 10px 6px;gap:6px;flex-wrap:wrap}
   .credit-footer .ft-wordmark{display:none}
   .cf-sep{display:none}
   #versionBadge{display:none!important}
@@ -1276,12 +1278,12 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       <h1 title="Click for the Koenig passage that named this tool" onclick="showSonderModal()" style="cursor:help">Sonder</h1>
       <div class="tagline" style="font-style:italic">for <a href="https://www.youtube.com/@KVNAUST" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">KVN AUST</a>'s YouTube Recycle Bin</div>
       <button class="start-btn ng-pulse" onclick="startGame()">&#x25B6; NEW GAME</button>
-      <button class="start-btn" id="lbRainbowBtn" onclick="showRecords()" style="background:linear-gradient(135deg,#e74c3c,#f39c12);animation:rainbowShift 2s linear infinite;color:#fff;font-size:.8rem;padding:8px 24px;margin-top:8px;text-shadow:0 1px 3px rgba(0,0,0,.5)">&#x1F3C6; Community Leaderboard</button>
+      <button class="start-btn" id="lbRainbowBtn" onclick="showRecords()" style="background:linear-gradient(135deg,#e74c3c,#f39c12);animation:rainbowShift 2s linear infinite;color:#fff;font-size:.8rem;padding:7px 20px;margin-top:2px;text-shadow:0 1px 3px rgba(0,0,0,.5)">&#x1F3C6; Community Leaderboard</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px">
         <button class="start-btn" id="groupBingoStartBtn" onclick="openGroupBingo()" style="background:linear-gradient(135deg,#2ecc71,#1e8449);color:#fff;font-size:.78rem;padding:8px 18px">Group Bingo</button>
         <button class="start-btn" id="kvnVideosBtn" onclick="toggleKvnVideos()" style="background:linear-gradient(135deg,#c4302b,#8b1a1a);color:#fff;font-size:.78rem;padding:8px 18px;position:relative">KVN's Recycle Bin Videos<span id="kvnVideosNewDot" style="display:none;position:absolute;top:-4px;right:-4px;background:#fff;color:#c0392b;font-size:.55rem;font-weight:900;letter-spacing:.04em;padding:2px 6px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.4)">NEW</span></button>
       </div>
-      <div class="game-setup" id="gameSetup" style="margin-top:6px;padding:9px 13px;border:1px solid #2a2a3e;border-radius:8px;background:rgba(20,20,32,.55);max-width:380px;width:100%;display:flex;flex-direction:column;gap:6px;font-size:.7rem;color:#aab">
+      <div class="game-setup" id="gameSetup" style="margin-top:4px;padding:7px 12px;border:1px solid #2a2a3e;border-radius:8px;background:rgba(20,20,32,.55);max-width:380px;width:100%;display:flex;flex-direction:column;gap:4px;font-size:.7rem;color:#aab">
         <div style="font-weight:700;letter-spacing:.04em;color:#ccd;text-align:center;font-size:.65rem;text-transform:uppercase;opacity:.7">Game Setup</div>
         <label style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span title="Penalty segments on the spinner. Set to 0 to disable.">Lose-a-Space slots</span><input type="number" id="setupLoseSlots" min="0" max="10" value="2" style="width:54px;background:#0e0e18;border:1px solid #2a2a40;color:#ddd;padding:3px 6px;border-radius:4px;font-size:.7rem" onchange="saveGameSetup()"></label>
         <label style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span title="If off, all 25 cells are real categories">Free Space (center cell)</span><input type="checkbox" id="setupFreeSpace" checked onchange="saveGameSetup()"></label>
