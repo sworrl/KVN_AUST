@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TOTAL_FORMATS-427-e74c3c?style=flat-square&labelColor=1a1a2e" alt="432 Total Formats">
-  <img src="https://img.shields.io/badge/Search_Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="151 Search Keyphrases">
+  <img src="https://img.shields.io/badge/TOTAL_FORMATS-438-e74c3c?style=flat-square&labelColor=1a1a2e" alt="438 Total Formats">
+  <img src="https://img.shields.io/badge/Search_Keyphrases-159-3498db?style=flat-square&labelColor=1a1a2e" alt="159 Search Keyphrases">
   <img src="https://img.shields.io/badge/File_Extensions-20-9b59b6?style=flat-square&labelColor=1a1a2e" alt="20 File Extensions">
-  <img src="https://img.shields.io/badge/Numbered_Formats-170-2ecc71?style=flat-square&labelColor=1a1a2e" alt="169 Numbered Formats">
-  <img src="https://img.shields.io/badge/Date--Based-45-e67e22?style=flat-square&labelColor=1a1a2e" alt="45 Date-Based Formats">
-  <img src="https://img.shields.io/badge/Ancient_YouTube-42-f39c12?style=flat-square&labelColor=1a1a2e" alt="47 Ancient YouTube Formats">
+  <img src="https://img.shields.io/badge/Numbered_Formats-171-2ecc71?style=flat-square&labelColor=1a1a2e" alt="171 Numbered Formats">
+  <img src="https://img.shields.io/badge/Date--Based-47-e67e22?style=flat-square&labelColor=1a1a2e" alt="47 Date-Based Formats">
+  <img src="https://img.shields.io/badge/Ancient_YouTube-42-f39c12?style=flat-square&labelColor=1a1a2e" alt="42 Ancient YouTube Formats">
 </p>
 
 ---
@@ -456,7 +456,7 @@ Device-specific filename patterns with numeric ranges. Best for finding old, for
 | `"PIC XXXX"` | 0001-4000 | Camera | [@Michael_Unce](https://youtube.com/@Michael_Unce) |
 | `102 XXXX` | 0001-4000 | Camera | [@OliveGreen-z9h](https://youtube.com/@OliveGreen-z9h) |
 | `S500XXXX` | 0001-3000 | Camera | [@AymonAdren](https://youtube.com/@AymonAdren) |
-| `Picture XXXX` | 0001-3000 | Camera | |
+| `Picture XXXX` | 0001-4000 | Camera | Range extended from 3000 to 4000 by LitoHito (Discord) |
 | `VídeoXXXX` | 0001-2000 | Camera | Brazil/Portugal. [@AymonAdren](https://youtube.com/@AymonAdren) |
 | `照片 XXX` | 001-1500 | Camera | China. [@AymonAdren](https://youtube.com/@AymonAdren) |
 | `SNC0XXXX` | 0001-1250 | Camera | |
@@ -665,11 +665,40 @@ The deepest layer of the Recycle Bin. These keyphrases surface videos from the f
 
 ---
 
+## Community Discord Leads (Sep-Dec 2026)
+
+> Community leads verified in `#new-leads` on the [YouTube's Recycle Bin Discord](https://discord.com/channels/1491742865284530236/1491745188165718056) between September and December 2026 (plus `Picture XXXX` extended to `0001-4000` by LitoHito).
+
+| Keyphrase | Range | Source | Credit |
+|:----------|:------|:-------|:-------|
+| `"converted by CLIPCHAMP.COM"` | - | Video Editor | 08man (Discord) |
+| `"Picture Mail from @pm.sprint.com (video)"` | - | Phone (Before:2010) | LitoHito (Discord) |
+| `Roblox XXXZ` | 001-999 | Game Capture (Roblox) | razvimax (Discord) |
+| `"Made with musical.ly"` | - | App | razvimax (Discord) |
+| `"Uploaded from VivaVideo"` | - | Video Editor | veloytp (Discord) |
+| `"VideoDJ%20"` | - | Phone (Before:2010) | LitoHito (Discord) |
+| `"Clipped with metal.tv"` | - | Game Capture | razvimax (Discord) |
+| `"Recreation of a dream I had"` | - | Misc | razvimax (Discord) |
+| `Reklama Skit YYYYMMDD` | - | Misc (Romanian ads) | veloytp (Discord) |
+| `Minecraft YYYY MM DD` | >2011 | Game Capture (Minecraft) | razvimax (Discord) |
+| `"Sent from my HTC on the Now Network from Sprint!"` | - | Phone | LitoHito (Discord) |
+| `"Neues Video Mittel"` | - | Misc (German) | LitoHito (Discord) |
+
+### Manual Discord Patterns (not auto-loaded)
+
+- `"Clip (X) Clip (X).3gp"` (digits 1-9, mobile phone clips) - LitoHito (Discord)
+- `NovXX` (date/camera prefix) - razvimax (Discord)
+- `(A-D)E(A-G)0XXX` (multi-variable prefix, e.g. `AEG0050`) - veloytp (Discord)
+
+---
+
 ## Contributors
 
 > Thank you to everyone who helped discover new format leads. This list grows because of you.
 
 [@Junoeclipse7715](https://youtube.com/@Junoeclipse7715) | [@ZuperDarkk](https://youtube.com/@ZuperDarkk) | [@zxz41_Kristian](https://youtube.com/@zxz41_Kristian) | [@TheLimeyDragon](https://youtube.com/@TheLimeyDragon) | [@nellip.683](https://youtube.com/@nellip.683) | [@Hassan-zw9tb](https://youtube.com/@Hassan-zw9tb) | [@Oopse47](https://youtube.com/@Oopse47) | [@slurrygeyser8133](https://youtube.com/@slurrygeyser8133) | [@denzelkrocker1673](https://youtube.com/@denzelkrocker1673) | [@Set_Your_Handle10](https://youtube.com/@Set_Your_Handle10) | [@StormSplurge](https://youtube.com/@StormSplurge) | [@CharlesMontgomeryBurns.](https://youtube.com/@CharlesMontgomeryBurns.) | [@kyle6266](https://youtube.com/@kyle6266) | [@czechgop7631](https://youtube.com/@czechgop7631) | [@KILOPOWER](https://youtube.com/@KILOPOWER) | [@T1MAGEDDON](https://youtube.com/@T1MAGEDDON) | [@stickmandaninacan](https://youtube.com/@stickmandaninacan) | [@blissom](https://youtube.com/@blissom) | [@thevoid6756](https://youtube.com/@thevoid6756) | [@Jannik323](https://youtube.com/@Jannik323) | [@Coletale](https://youtube.com/@Coletale) | [@Laxesthecorgi9824](https://youtube.com/@Laxesthecorgi9824) | [@Infinitysnapz](https://youtube.com/@Infinitysnapz) | [@AymonAdren](https://youtube.com/@AymonAdren) | [@misterherman](https://youtube.com/@misterherman) | [@Fraigo](https://youtube.com/@Fraigo) | [@UsuallyLime](https://youtube.com/@UsuallyLime) | [@Thatoneguy59-x9l](https://youtube.com/@Thatoneguy59-x9l) | [@Chernyat5048](https://youtube.com/@Chernyat5048) | [@BladeOscReal](https://youtube.com/@BladeOscReal) | [@sScorpioNn1](https://youtube.com/@sScorpioNn1) | [@H2knad](https://youtube.com/@H2knad) | [@Lorenzorentniop717](https://youtube.com/@Lorenzorentniop717) | [@Mort3534](https://youtube.com/@Mort3534) | [@_Mag10_](https://youtube.com/@_Mag10_) | [@EvilyArised](https://youtube.com/@EvilyArised) | [@Evanbeckman358](https://youtube.com/@Evanbeckman358) | [@i664k](https://youtube.com/@i664k) | [@Piggypiggyyoinkyoink](https://youtube.com/@Piggypiggyyoinkyoink) | [@AFasterSlowpoke](https://youtube.com/@AFasterSlowpoke) | [@Pagenonfound](https://youtube.com/@Pagenonfound) | [@flizzycat](https://youtube.com/@flizzycat) | [@PianoScoreVids](https://youtube.com/@PianoScoreVids) | [@Ron2600_](https://youtube.com/@Ron2600_) | [@Huebirdfan2.0](https://youtube.com/@Huebirdfan2.0) | [@Hrotmaister](https://youtube.com/@Hrotmaister) | [@Harrisonmoss1310](https://youtube.com/@Harrisonmoss1310) | [@Dayve8977](https://youtube.com/@Dayve8977) | [@Zeebdy](https://youtube.com/@Zeebdy) | [@Lemonposting](https://youtube.com/@Lemonposting) | [@Dontzky](https://youtube.com/@Dontzky) | [@Alexanderhunt9263](https://youtube.com/@Alexanderhunt9263) | [@Techyarchivuma](https://youtube.com/@Techyarchivuma) | [@Mackhill8851](https://youtube.com/@Mackhill8851) | [@A0V1](https://youtube.com/@A0V1) | [@PrimeroAtreides](https://youtube.com/@PrimeroAtreides) | [@YeoungBraxx](https://youtube.com/@YeoungBraxx) | [@BastienSante1902](https://youtube.com/@BastienSante1902) | [@RadieForge](https://youtube.com/@RadieForge) | [@GaspacoZanis](https://youtube.com/@GaspacoZanis) | [@Qrde](https://youtube.com/@Qrde) | [@saso1901](https://youtube.com/@saso1901) | [@__atob__](https://youtube.com/@__atob__) | [@Whenwhowhathow](https://youtube.com/@Whenwhowhathow) | [@Machine___angel](https://youtube.com/@Machine___angel) | [@KappenKonundrum](https://youtube.com/@KappenKonundrum) | [@Chloe.in.mae](https://youtube.com/@Chloe.in.mae) | [@Evanlee1](https://youtube.com/@Evanlee1) | [@Daldosbm](https://youtube.com/@Daldosbm) | [@PnfrmEnm](https://youtube.com/@PnfrmEnm) | [@СтаниславШолтанюк](https://youtube.com/@%D0%A1%D1%82%D0%B0%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%B2%D0%A8%D0%BE%D0%BB%D1%82%D0%B0%D0%BD%D1%8E%D0%BA) | [@vvvvvvvvvvvvvvv](https://youtube.com/@vvvvvvvvvvvvvvv) | [@Paper_Frogg](https://youtube.com/@Paper_Frogg) | [@mentallystablegaming](https://youtube.com/@mentallystablegaming) | [@user-yh1dn4nk1r](https://youtube.com/@user-yh1dn4nk1r) | [@isaiah658](https://youtube.com/@isaiah658) | [@Michael_Unce](https://youtube.com/@Michael_Unce) | [@OliveGreen-z9h](https://youtube.com/@OliveGreen-z9h) | [@berry_xi_](https://youtube.com/@berry_xi_) | [@faizrisky8](https://youtube.com/@faizrisky8) | [@blackshock116](https://youtube.com/@blackshock116) | [@yura32tv](https://youtube.com/@yura32tv) | [@RikkityRikkus](https://youtube.com/@RikkityRikkus) | [@MagoLuiz56000](https://youtube.com/@MagoLuiz56000) | [@arteam63](https://youtube.com/@arteam63) | [@omfgcake](https://youtube.com/@omfgcake) | [@NImportant4u](https://youtube.com/@NImportant4u) | [@mattie7856](https://youtube.com/@mattie7856) | [@magaz](https://youtube.com/@magaz) | [@fatalreligion](https://youtube.com/@fatalreligion) | [@VoidGear-sh2](https://youtube.com/@VoidGear-sh2) | [@parascryptor](https://youtube.com/@parascryptor) | [@Samfromonline](https://youtube.com/@Samfromonline) | [@Partyzan_Pmp](https://youtube.com/@Partyzan_Pmp) | [@fujifilms5800](https://youtube.com/@fujifilms5800) | [@alephnullify](https://youtube.com/@alephnullify) | [@funni_man23](https://youtube.com/@funni_man23) | [@plug1707](https://youtube.com/@plug1707) | [@lezyv3104](https://youtube.com/@lezyv3104) | [@coolmancool63](https://youtube.com/@coolmancool63) | [@cchhey3812](https://youtube.com/@cchhey3812) | [@typeone1704](https://youtube.com/@typeone1704) | [@reverseflesh](https://youtube.com/@reverseflesh) | [@roamingbovine](https://youtube.com/@roamingbovine) | [@ethanr_5](https://youtube.com/@ethanr_5) | [@charlescatyt](https://youtube.com/@charlescatyt) | [@ravioliboy3759](https://youtube.com/@ravioliboy3759) | [@youtubersingingmoments4402](https://youtube.com/@youtubersingingmoments4402) | [@lawnside82](https://youtube.com/@lawnside82) | [@thebilabialtrill](https://youtube.com/@thebilabialtrill) | [@xfdhcdjxfhjjtgj](https://youtube.com/@xfdhcdjxfhjjtgj) | [@GPLeast](https://youtube.com/@GPLeast) | [@chipseed](https://youtube.com/@chipseed) | [@mazurthc](https://youtube.com/@mazurthc) | [@diberhaze](https://youtube.com/@diberhaze) | [@TrashonicLizard](https://youtube.com/@TrashonicLizard) | [@SJursa-ey4tt](https://youtube.com/@SJursa-ey4tt) | [@MilkyBloomet](https://youtube.com/@MilkyBloomet) | [@phoenixkh93](https://youtube.com/@phoenixkh93) | [@grobokop2357](https://youtube.com/@grobokop2357) | [@machine.angel.777](https://youtube.com/@machine.angel.777) | [@urmom694-X](https://youtube.com/@urmom694-X) | [@h8erssss](https://youtube.com/@h8erssss) | [@whosjozikolnik](https://youtube.com/@whosjozikolnik) | [@volevv_](https://youtube.com/@volevv_) | [@nerks5135](https://youtube.com/@nerks5135) | [@user-hv8pk9kp6h](https://youtube.com/@user-hv8pk9kp6h) | [@JosephVM2](https://youtube.com/@JosephVM2) | [@Ancend](https://youtube.com/@Ancend) | [@martijn9560](https://youtube.com/@martijn9560) | [@crashbender6490](https://youtube.com/@crashbender6490) | [@forwardmomentumn](https://youtube.com/@forwardmomentumn) | [@rustyketchup8015](https://youtube.com/@rustyketchup8015) | [@mingau993rj](https://youtube.com/@mingau993rj) | [@olus_owo_uwu](https://youtube.com/@olus_owo_uwu) | [@Chegnus](https://youtube.com/@BASHnBRASS)
+
+Discord `#new-leads` contributors (Sep-Dec 2026): `08man`, `LitoHito`, `razvimax`, `veloytp`
 
 ---
 
