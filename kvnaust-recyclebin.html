@@ -920,6 +920,15 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .sr-badge.viewed{background:rgba(231,76,60,.2);color:#e74c3c}
 .sr-badge.saved{background:rgba(76,175,80,.2);color:#4caf50}
 .sr-loading{color:var(--muted);font-size:.85rem;padding:30px;text-align:center}
+.sr-loading-box{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px;background:rgba(22,22,37,.7);border:1px solid #2a2a40;border-radius:12px}
+.sr-throbber-row{display:flex;align-items:center;gap:10px}
+.sr-throbber{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.12);border-top-color:var(--accent);border-right-color:var(--accent2);box-shadow:0 0 12px rgba(231,76,60,.45);animation:srSpin .75s linear infinite;flex-shrink:0}
+@keyframes srSpin{to{transform:rotate(360deg)}}
+.sr-loading-text{font-size:.76rem;font-weight:700;color:#ccd;letter-spacing:.03em;animation:srPulse 1.4s ease-in-out infinite}
+@keyframes srPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.sr-skeleton-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.sr-skel-card{height:92px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(110deg,rgba(26,26,44,.9) 30%,rgba(46,46,74,.9) 50%,rgba(26,26,44,.9) 70%);background-size:200% 100%;animation:srShimmer 1.3s ease-in-out infinite}
+@keyframes srShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .sr-empty{color:#555;font-size:.8rem;padding:30px;text-align:center}
 .sr-bummer{text-align:center;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border:1px solid #2a2a40;border-radius:10px}
 .sr-bummer-nine{font-size:3rem;font-weight:900;letter-spacing:-.03em;color:#e74c3c;line-height:1;font-variant-numeric:tabular-nums}
@@ -1173,7 +1182,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 /* ── FOUND IT overlay ── */
 #foundOv{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.93);backdrop-filter:blur(6px);align-items:center;justify-content:center;flex-direction:column}
 #foundOv.open{display:flex}
-.found-card{position:relative;text-align:center;padding:32px 28px;max-width:380px;width:90vw}
+.found-card{position:relative;text-align:center;padding:28px 22px;max-width:440px;width:92vw}
 .found-thumb-wrap{border-radius:10px;overflow:hidden;margin:0 auto 20px;width:240px;box-shadow:0 0 40px var(--f-color,#ffd700)}
 .found-thumb-wrap img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s .3s}
 #foundOv.open .found-thumb-wrap img{filter:grayscale(0)}
@@ -1184,6 +1193,8 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 .found-overall .ov-stars{font-size:1rem;margin-right:4px}
 .found-overall .ov-score{color:#888;font-size:.7rem}
 .found-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;animation:foundUp .4s ease 1.1s both}
+.found-btns .vt-btn{padding:10px 8px;font-size:.74rem;white-space:nowrap;min-width:0}
+@media(max-width:440px){.found-btns{grid-template-columns:1fr 1fr!important}}
 @keyframes foundSlam{0%{transform:scale(3);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes foundUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
 .found-particle{position:fixed;pointer-events:none;border-radius:2px;animation:confettiFall 2.5s ease forwards}
@@ -4189,7 +4200,7 @@ async function browseResults(){
   if(!box)return;
   // Inline video list requires the wrapper YT proxy — not available in FOSS
   if(!window.__KVN_WRAPPER_LOADED__){box.innerHTML='';return;}
-  box.innerHTML='<div class="sr-loading" style="padding:16px 0;font-size:.75rem">Searching...</div>';
+  box.innerHTML=`<div class="sr-loading-box" role="status" aria-live="polite"><div class="sr-throbber-row"><div class="sr-throbber" aria-hidden="true"></div><span class="sr-loading-text">Searching YouTube via proxy...</span></div><div class="sr-skeleton-row" aria-hidden="true"><div class="sr-skel-card"></div><div class="sr-skel-card"></div><div class="sr-skel-card"></div></div></div>`;
 
   const results=await searchInvidious(finalString);
   if(!results||!results.length){
@@ -6869,7 +6880,7 @@ function showFoundIt(videoId,title,views,isoDate){
   if(thumb)thumb.src=videoId?`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`:'';
   if(rarityLbl){rarityLbl.textContent=rarity;rarityLbl.style.color=color;rarityLbl.style.textShadow=`0 0 24px ${color}`;}
   if(vTitle)vTitle.textContent=title||'';
-  if(vSub){vSub.textContent=views===0?'ZERO VIEWS: POTENTIAL FIND':`${(views||0).toLocaleString()} views when found`;vSub.style.color=views===0?'#ffd700':'#ccc';}
+  if(vSub){vSub.textContent=views===0?'ZERO VIEWS: POTENTIAL FIND':`${(views||0).toLocaleString()} ${views===1?'view':'views'} when found`;vSub.style.color=views===0?'#ffd700':'#ccc';}
   if(watchBtn)watchBtn.dataset.url=`https://www.youtube.com/watch?v=${videoId}`;
   // Overall score display
   if(ovEl){
@@ -7299,7 +7310,7 @@ function shareSoloBingoPNG(){
       <button class="vt-btn share-svg" onclick="event.stopPropagation();exportShareCard()">Share SVG</button>
       <button class="vt-btn" style="background:var(--card2)" onclick="event.stopPropagation();copyFoundItLink()">Copy Link</button>
       <button class="vt-btn add-records" onclick="event.stopPropagation();addCurrentToRecords()">Add to Records</button>
-      <button class="vt-btn" onclick="closeFoundIt()">Close</button>
+      <button class="vt-btn skip" style="background:linear-gradient(135deg,#3a3a54,#242438);color:#eee;border:1px solid rgba(255,255,255,.14)" onclick="closeFoundIt()">Close</button>
     </div>
   </div>
 </div>
