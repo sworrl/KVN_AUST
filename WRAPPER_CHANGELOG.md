@@ -20,6 +20,29 @@ The hosted version at [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.
 
 ---
 
+## [7.17.0] - 2026-12-09
+
+### Added
+- **In-game YouTube search proxy (`/KVN_AUST/yt-search`)**: Go search proxy (`GOMEMLIMIT=256MiB`) replacing broken public Invidious fallbacks for inline result browsing and Power Search.
+- **Weather-FX (`@falcontechnix/weather-fx`)**: Live weather WebGL + snow/rain surface physics layer with opt-in `[data-wfx-*]` colliders and an independent bottom `FooterBasin` (`SONDER RIG #01`) that stays active when the footer is dismissed.
+- **FalconReach (`@falcontechnix/falcon-reach`)**: Live visitor map and US state/world SVG drawer embedded in `#creditFooter`, backed by Caddy `/reach/*` reverse proxy to CT 603 (`falcon-reach.service`).
+- **Copy & cache updates**: Rewrote wrapper/shim/SEO copy in plain `justin-tone` (zero visible emdashes) and updated `enhanceHeaderButtons()` to read `kvn_fmt_ts_v22` and `kvn_fmt_map_ver_v22`.
+
+---
+
+## [7.16.0] - 2026-12-08
+
+### Added
+- Go backend handlers for `sonder.php` (online presence, friend list, DM room resolution) and `group_bingo.php` (Co-op and Race Group Bingo rooms, live SSE stream, and Discord PNG card upload).
+- `multiplayer.php` room normalizer accepts `sonder:global` and `bingo:*` rooms, with SSE write deadlines disabled for long-lived streams.
+
+### Fixed
+- `enhanceHeaderButtons()` reads `kvn_fmt_ts_v21` / `kvn_fmt_ts_v20` so the Format Browser live sync dot tracks GitHub sync state.
+- `checkVersion()` reads `#app-version-data` directly and ignores `'0.0.0'` so tabs do not show false update toasts.
+- `connectUpdateStream()` uses exponential backoff (`5s` to `60s`) on SSE reconnects.
+
+---
+
 ## 1.12.1 — "Update Etiquette" (2026-07-15)
 
 ### Fixed

@@ -24,16 +24,16 @@ KVN AUST said it best in the preface of his Recycle Bin Map: *"This feels like s
   <a href="https://x.com/MingKasterMK"><img src="https://img.shields.io/badge/X-@MingKasterMK-black?style=flat-square&logo=x" alt="KVN AUST on X Twitter"></a>
   <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/FORMAT_MAP-Every_Format_%26_Keyphrase-2ecc71?style=flat-square" alt="YouTube Recycle Bin Format Map"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_3.0-blue?style=flat-square" alt="GPL-3.0"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.21.0-1a1a2e?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.22.0-1a1a2e?style=flat-square" alt="Changelog"></a>
   <a href="CHANGELOG.md#700--2026-05-03--the-go-rewrite"><img src="https://img.shields.io/badge/Backend-Go_(rewritten_from_PHP)-00ADD8?style=flat-square&logo=go" alt="Go backend"></a>
 </p>
 
 <p align="center">
-  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-427-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
+  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-463-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
   <img src="https://img.shields.io/badge/Search_Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="Search Keyphrases">
   <a href="FORMAT-MAP.md#file-extensions"><img src="https://img.shields.io/badge/Extensions-20-9b59b6?style=flat-square&labelColor=1a1a2e" alt="File Extensions"></a>
-  <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-170-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
-  <a href="FORMAT-MAP.md#date-based-formats"><img src="https://img.shields.io/badge/Date--Based-45-e67e22?style=flat-square&labelColor=1a1a2e" alt="Date-Based Formats"></a>
+  <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-200-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
+  <a href="FORMAT-MAP.md#date-based-formats"><img src="https://img.shields.io/badge/Date--Based-51-e67e22?style=flat-square&labelColor=1a1a2e" alt="Date-Based Formats"></a>
   <a href="FORMAT-MAP.md#ancient-youtube-2006-2008"><img src="https://img.shields.io/badge/Ancient_YT-42-f39c12?style=flat-square&labelColor=1a1a2e" alt="Ancient YouTube Formats"></a>
 </p>
 
@@ -43,14 +43,14 @@ YouTube hosts over **20 billion videos**. An estimated **6 billion** have fewer 
 
 KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of forgotten content. **Sonder** generates random search strings from those default filename patterns to help you discover zero-view YouTube videos yourself.
 
-> **[The Complete Recycle Bin Format Map](FORMAT-MAP.md)**: Every known default filename keyphrase, range, source device, and contributor credit. Community-maintained, 140 contributors. Synced with **KVN AUST's Map 5.0** (444 audited doc leads) plus 12 verified Discord `#new-leads` additions (438 auto-loaded formats), [announcement post on X](https://x.com/MingKasterMK/status/2077144462589895067).
+> **[The Complete Recycle Bin Format Map](FORMAT-MAP.md)**: Every known default filename keyphrase, range, source device, and contributor credit. Community-maintained, 140+ contributors. Synced with **KVN AUST's Map 5.0** (all 452 doc leads, including multi-variable and localized dates) plus verified Discord `#new-leads` additions (**475 auto-loaded spinner formats**, 463 core section entries), [announcement post on X](https://x.com/MingKasterMK/status/2077144462589895067).
 
 ### Versions at a glance
 
 | What | Version | Where it lives |
 |:-----|:--------|:---------------|
-| Sonder game HTML (this repo, GPL-3.0) | **7.21.0** (2026-12-08) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
-| Sonder hosted wrapper (proprietary) | **7.16.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
+| Sonder game HTML (this repo, GPL-3.0) | **7.22.0** (2026-12-09) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
+| Sonder hosted wrapper (proprietary) | **7.17.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
 | NBVS upstream (KVN AUST, GPL-3.0) | `v1.1` commit `4f7822a` (2026-10-23) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
 | NBVS Falcon Technix mirror wrapper | **2.7.1** (2026-09-24) | [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/), version shown in the page footer |
 | Format Map | KVN Map 5.0 + Discord sync | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
@@ -500,7 +500,7 @@ The game tool in this repo (`kvnaust-recyclebin.html` + `bingo-categories.json`)
 
 > **[Play YouTube's Recycle Bin at kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/)**, always up to date, cloud save, community leaderboard, and more.
 
-The hosted version (wrapper v7.16.0) wraps the same HTML (v7.21.0) from this repo with exclusive features:
+The hosted version (wrapper v7.17.0) wraps the same HTML (v7.22.0) from this repo with exclusive features:
 
 | Feature | Hosted | Standalone |
 |:--------|:------:|:----------:|
@@ -523,6 +523,9 @@ The hosted version (wrapper v7.16.0) wraps the same HTML (v7.21.0) from this rep
 | **Atom Feeds**: [community feed](https://kvnaust.falcontechnix.com/feed.xml) + per-user feeds | Yes | No |
 | **JS SDK**: [`sdk.js`](https://kvnaust.falcontechnix.com/sdk.js) for third-party integrations | Yes | No |
 | **Embed Widget**: iframe-ready latest-finds widget for any site | Yes | No |
+| **Group Bingo & PNG Export**: Co-op / Race rooms with live SSE sync and PNG card export for Discord | Yes | PNG export local |
+| **In-Game YouTube Search Proxy**: `/KVN_AUST/yt-search` Go search proxy feeding inline results and Power Search | Yes | No |
+| **Weather-FX + FalconReach**: Live weather + bottom `FooterBasin` (`SONDER RIG #01`) and live visitor map drawer inside the dismissable footer (`Show Footer` recall) | Yes | No |
 | **[OpenAPI Spec](https://kvnaust.falcontechnix.com/openapi.json)**: full API documentation | Yes | No |
 | **Update etiquette** (wrapper 7.15.5+): signed-in sessions get a dismissible "new version" toast instead of a forced reload, and "Later" is remembered per version | Yes | n/a |
 | **[🦫 Go backend](CHANGELOG.md#700--2026-05-03--the-go-rewrite)** (v7.0.0), single static binary replaces 28 PHP files. p50 latency ~10× lower, hardened systemd sandbox, structured JSON logs. Same URLs, same DB, same response shapes. Wrapper source is proprietary; **none of this affects the standalone download**: that's still GPL-3.0 HTML. | Yes | No |

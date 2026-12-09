@@ -14,6 +14,22 @@
 
 ---
 
+## [7.22.0] - 2026-12-09
+
+### Added
+- **Full Map 5.0 + Discord auto-loaded format set (475 formats)**: Promoted all 36 previously manual-only leads from [KVN AUST's Map 5.0 Google Doc](https://docs.google.com/document/d/1mV5PhumaIJ8mtH8XmohqXkk5fjK_HlqcineMccPQm5A/edit?tab=t.0) and Discord `#new-leads` into the live `FORMAT-MAP.md` parser (`18` single-variable formats including `XVR CHX` and `NovXX`, `12` multi-variable patterns including `P1XX0XXX`, `MOVXXX.MOD`, `SXXX00XX`, `"Clip (X) Clip (X).3gp"`, and `(A-D)E(A-G)0XXX`, plus `6` date/localized patterns including `VDD MM YY`, `VDDMMYY`, `YYYY년 M월 D일`, `YYYY年M月D日`, `"My Movie (MM DD, 2013)"`, and `"Project of DD Mth 2011 PDT"`).
+- **Community Tools directory in `FORMAT-MAP.md`**: Added KVN AUST's Map 5.0 `Tools` links (Non-biased Video Searcher for YouTube, Sonder, Abysstube, NoViewTube, YouTube Recycle Bin Explorer, Bingo Helper, Random 0-View YouTube Finder, VideoLandia, smackaay, techyarchivuma).
+- **In-game YouTube search proxy (`/KVN_AUST/yt-search`)**: Wired inline search and Power Search to the server-side Go search proxy instead of dead public Invidious instances.
+- **Map 5.0 version badges**: Added `Map 5.0` badge and count readout on the header Formats button and Format Browser panel header.
+- **Footer recall & widget hooks**: Converted `#creditFooter` to semantic `<footer>` so Weather-FX / FalconReach attribution seats inside it, added a bottom-left `#footerRecallBtn` (`Show Footer`) with `kvn_footer_hidden` persistence, and added opt-in `data-wfx-*` collider attributes for `@falcontechnix/weather-fx`.
+
+### Fixed & Improved
+- **Cache bump (`kvn_fmt_v22`)**: Invalidated `v21` localStorage format caches so browsers pull all `475` formats immediately.
+- **Wheel ticker direction**: Matched the ticker kick angle to spin direction (`spinDir`).
+- **Justin-tone copy pass**: Rewrote visible HTML, metadata, JSON-LD, tooltips, and toast copy to remove visible emdashes and stale `267` / `Map 4.0` counts.
+
+---
+
 ## [7.21.0] - 2026-12-08
 
 ### Added
