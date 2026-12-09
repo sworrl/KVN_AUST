@@ -4430,10 +4430,13 @@ function rateSearchVideo(idx,metric,value){
 }
 
 function _fillTrackerFromSearchVideo(v){
+  _vtTitle=v.title||'';
   document.getElementById('vtLink').value='https://www.youtube.com/watch?v='+v.videoId;
   if(v.published){
     const d=new Date(v.published*1000);
     document.getElementById('vtDatePosted').value=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+  }else{
+    document.getElementById('vtDatePosted').value='';
   }
   if(v.viewCount!==undefined)document.getElementById('vtViews').value=v.viewCount;
   if(avgMetric(v.rating)>0){
@@ -4449,14 +4452,15 @@ function saveVideoFromSearch(idx){
   const v=currentSearchVideos[idx];if(!v)return;
   _fillTrackerFromSearchVideo(v);
   _showManualEntry();
+  if(!v.published)fetchVideoMeta(v.videoId);
   showToast('Video loaded, fill in details & save');
 }
 
-function saveAndRecordFromSearch(idx){
+async function saveAndRecordFromSearch(idx){
   const v=currentSearchVideos[idx];if(!v)return;
   _fillTrackerFromSearchVideo(v);
   _showManualEntry();
-  addCurrentToRecords();
+  await addCurrentToRecords();
 }
 
 function closeSearchResults(){
@@ -4667,7 +4671,7 @@ async function fetchVideoMeta(vid){
 
   // Try 1: Hosted proxy (fastest, no CORS issues when on falcontechnix.com)
   try{
-    const r=await tryFetch(`/KVN_AUST/videometa.php?v=${vid}`,5000);
+    const r=await tryFetch(`/KVN_AUST/videometa.php?v=${vid}`,12000);
     if(r&&r.ok){const d=await r.json();if(d.ok){
       applyData(d);
       if(status)status.textContent='auto-filled';
@@ -5741,7 +5745,7 @@ async function fetchRecordMeta(vid){
 
   // Try hosted proxy
   try{
-    const r=await tryFetchR(`/KVN_AUST/videometa.php?v=${vid}`,5000);
+    const r=await tryFetchR(`/KVN_AUST/videometa.php?v=${vid}`,12000);
     if(r&&r.ok){const d=await r.json();if(d.ok){applyMeta(d);return}}
   }catch{}
   // Try Invidious via CORS proxy
@@ -5760,23 +5764,29 @@ async function fetchRecordMeta(vid){
 
 let lastAddedRecordUrl=null; // for highlighting new entries
 
-function addCurrentToRecords(){
+async function addCurrentToRecords(){
   const url=document.getElementById('vtLink').value.trim();
   const vid=getVideoId(url);
   if(!vid){showToast('Paste a YouTube link first','warn');return}
-  const datePosted=document.getElementById('vtDatePosted').value.trim();
-  const viewsRaw=document.getElementById('vtViews').value.trim();
-  const views=parseInt(viewsRaw)||0;
+  let datePosted=document.getElementById('vtDatePosted').value.trim();
+  let viewsRaw=document.getElementById('vtViews').value.trim();
   const recs=getRecords();
   if(recs.some(r=>r.url&&getVideoId(r.url)===vid)){showToast('Already in your records','warn');showRecords();return}
+  if(!datePosted){
+    showToast('Fetching upload date...','ok');
+    await fetchVideoMeta(vid);
+    datePosted=document.getElementById('vtDatePosted').value.trim();
+    viewsRaw=document.getElementById('vtViews').value.trim();
+  }
+  const views=parseInt(viewsRaw)||0;
   // Parse date — vtDatePosted is DD/MM/YYYY, need ISO for storage
   let isoDate='';
   if(datePosted){
     const parts=datePosted.match(/(\d{2})\/(\d{2})\/(\d{4})/);
     if(parts)isoDate=`${parts[3]}-${parts[2]}-${parts[1]}`;
-    else isoDate=datePosted; // fallback
+    else if(/^\d{4}-\d{2}-\d{2}$/.test(datePosted))isoDate=datePosted;
   }
-  if(!isoDate){showToast('No date available, fetch metadata first','warn');return}
+  if(!isoDate){showToast('Could not fetch upload date, enter date manually','warn');return}
   recs.push({date:isoDate,views:views,url:url,lead:chosenFormat?chosenFormat.label:'',added:new Date().toISOString()});
   recs.sort((a,b)=>new Date(a.date)-new Date(b.date));
   saveRecords(recs);
