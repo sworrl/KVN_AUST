@@ -376,7 +376,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
     0 2px 0 rgba(120,30,30,.6),
     0 4px 12px rgba(231,76,60,.45)}
 /* Formats button is wider so its status dot + count fit beside the icon */
-.hdr-btn-icon.is-formats{width:auto;padding:0 8px;gap:4px}
+.hdr-btn-icon.is-formats{width:auto;padding:0 8px;gap:4px;white-space:nowrap}
 .hdr-fmt-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#888;box-shadow:0 0 4px transparent;flex-shrink:0;transition:background .2s,box-shadow .2s}
 .hdr-fmt-dot.live{background:#2ecc71;box-shadow:0 0 5px #2ecc71}
 .hdr-fmt-dot.cached{background:#e74c3c;box-shadow:0 0 5px #e74c3c}
@@ -1455,7 +1455,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 </div>
 
 <!-- PANELS -->
-<section class="format-panel" id="formatPanel" aria-label="Format Browser"><button class="fp-close" onclick="toggleFormatPanel()" aria-label="Close format browser">&times;</button><h2 style="font-size:.9rem;margin-bottom:8px;color:#aaa">Format Browser</h2>
+<section class="format-panel" id="formatPanel" aria-label="Format Browser"><button class="fp-close" onclick="toggleFormatPanel()" aria-label="Close format browser">&times;</button><h2 style="font-size:.9rem;margin-bottom:2px;color:#eee;display:flex;align-items:center;gap:6px;flex-wrap:wrap">Format Browser <span id="fpMapBadge" style="font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(231,76,60,.18);border:1px solid rgba(231,76,60,.45);color:#ff8a7a;letter-spacing:.03em">Map 5.0</span></h2><div id="fpMapSub" style="font-size:.62rem;color:#778;margin-bottom:8px">KVN AUST Recycle Bin Map 5.0 + Discord leads &middot; <a href="https://github.com/sworrl/KVN_AUST/blob/main/FORMAT-MAP.md" target="_blank" rel="noopener" style="color:#8ab4f8;text-decoration:none">FORMAT-MAP.md</a></div>
   <input class="fp-search" id="fpSearch" type="text" placeholder="Search formats..." oninput="filterFormats(this.value)">
   <div class="fp-cats" id="fpCats">
     <button class="fp-cat active" data-cat="all" onclick="fpSetCat(this)">All</button>
@@ -2926,7 +2926,19 @@ function closeBingoFlash(){
 // or FORMAT-MAP.md schema changes shape — bump the version.
 const DOC_CACHE_KEY='kvn_fmt_v21';
 const DOC_CACHE_TS_KEY='kvn_fmt_ts_v21';
-function setFmtSyncDot(isLive,count){const d=document.getElementById('hdrFmtDot'),c=document.getElementById('hdrFmtCount'),b=document.getElementById('formatsBtn');if(d){d.classList.toggle('live',!!isLive);d.classList.toggle('cached',!isLive);}if(c&&typeof count==='number'){c.textContent=count>0?'('+count+')':'';}if(b&&typeof count==='number'){b.title=isLive?`Format Browser — ${count} formats synced live from GitHub`:`Format Browser — ${count} formats (using cached / hardcoded fallback)`;}}
+const KVN_MAP_VER_KEY='kvn_fmt_map_ver_v21';
+let kvnMapVersion=(()=>{try{return localStorage.getItem(KVN_MAP_VER_KEY)||'Map 5.0'}catch{return'Map 5.0'}})();
+window.__KVN_MAP_VERSION__=kvnMapVersion;
+function setFmtSyncDot(isLive,count){
+  const d=document.getElementById('hdrFmtDot'),c=document.getElementById('hdrFmtCount'),b=document.getElementById('formatsBtn');
+  const mv=kvnMapVersion||'Map 5.0';
+  window.__KVN_MAP_VERSION__=mv;
+  if(d){d.classList.toggle('live',!!isLive);d.classList.toggle('cached',!isLive);}
+  if(c&&typeof count==='number'){c.textContent=count>0?mv+' ('+count+')':mv;}
+  if(b&&typeof count==='number'){b.title=isLive?`Format Browser (${mv} + Discord leads) - ${count} formats synced live from GitHub`:`Format Browser (${mv} + Discord leads) - ${count} formats (using cached / hardcoded fallback)`;}
+  const mb=document.getElementById('fpMapBadge');if(mb)mb.textContent=mv;
+  const ms=document.getElementById('fpMapSub');if(ms)ms.innerHTML=`KVN AUST Recycle Bin ${esc(mv)} + Discord leads &middot; <a href="https://github.com/sworrl/KVN_AUST/blob/main/FORMAT-MAP.md" target="_blank" rel="noopener" style="color:#8ab4f8;text-decoration:none">FORMAT-MAP.md</a>`;
+}
 const DOC_CACHE_TTL=1000*60*30; // refresh from doc every 30 min
 
 function loadCachedFormats(){
@@ -2967,6 +2979,16 @@ async function fetchDocFormats(){
     const r=await fetch(`${RAW_URL}/FORMAT-MAP.md?_=${Date.now()}`);
     if(r&&r.ok){
       const md=await r.text();
+      let maxMapNum=0,maxMapStr='';
+      for(const mm of md.matchAll(/^##\s+Map\s+(\d+(?:\.\d+)?)\s+Sync/gim)){
+        const v=parseFloat(mm[1]);
+        if(v>maxMapNum){maxMapNum=v;maxMapStr=mm[1];}
+      }
+      if(maxMapStr){
+        kvnMapVersion='Map '+maxMapStr;
+        window.__KVN_MAP_VERSION__=kvnMapVersion;
+        try{localStorage.setItem(KVN_MAP_VER_KEY,kvnMapVersion)}catch{}
+      }
       const existing=new Set(ALL_FORMATS.map(f=>f.label));
       const fetched=[];
       let newCount=0;
