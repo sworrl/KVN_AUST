@@ -51,7 +51,7 @@ KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of for
 |:-----|:--------|:---------------|
 | Sonder game HTML (this repo, GPL-3.0) | **7.21.0** (2026-12-08) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
 | Sonder hosted wrapper (proprietary) | **7.16.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
-| NBVS upstream (KVN AUST, GPL-3.0) | commit `6824f25` (2026-07-15) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
+| NBVS upstream (KVN AUST, GPL-3.0) | `v1.1` commit `4f7822a` (2026-10-23) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
 | NBVS Falcon Technix mirror wrapper | **2.7.1** (2026-09-24) | [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/), version shown in the page footer |
 | Format Map | KVN Map 5.0 + Discord sync | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
 
@@ -196,7 +196,7 @@ The game version and the wrapper versions move independently. A change to the HT
 > Source repo: **[kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher)** · License: GPL-3.0  
 > This section documents the *Falcon Technix community mirror* only: KVN AUST's tool, hosted and hardened by us.
 
-> **[nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/)**: A secured, community-enriched hosted deployment of [YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher), operated by [Falcon Technix](https://falcontechnix.com) as a free community service. Mirror wrapper **v2.7.1**, tracking upstream commit `6824f25` (2026-07-15), and it re-syncs itself every 30 minutes.
+> **[nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/)**: A secured, community-enriched hosted deployment of [YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher), operated by [Falcon Technix](https://falcontechnix.com) as a free community service. Mirror wrapper **v2.7.1**, tracking upstream `v1.1` commit `4f7822a` (2026-10-23: date-range presets, custom before/after filters, channel feed viewer, and `-term` exclusions), and it re-syncs itself every 30 minutes.
 
 The GitHub Pages build works fine for its intended purpose. For a public daily-driver, loading React, Babel and Tailwind from third-party CDNs and compiling JSX in the visitor's browser on every page load is a real supply-chain surface: a CDN compromise silently injects arbitrary code into every user's browser. The FT mirror removes that surface entirely, removes the API key requirement, and layers in community tooling. It stays in sync with KVN's upstream automatically, and it refuses to publish a build that fails its own checks.
 
@@ -213,7 +213,7 @@ The GitHub Pages build works fine for its intended purpose. For a public daily-d
 | **Content Security Policy** | None | Enforced: `script-src 'self'` plus a per-request nonce, no `unsafe-inline` for scripts, frames and objects blocked |
 | **Country / region filter** | ❌ | ✅ 16-country dropdown, wired to Invidious `region=` and YouTube `gl=` |
 | **Themes** | Default dark only | 11 themes, VHS Red · Deep Dive · Phosphor · Matrix · Midnight · Ghost · Classic Dark · Classic Light · Aurora · Ember · Prism |
-| **Format Finder panel** | ❌ | ✅ All 426 auto-loaded FORMAT-MAP.md formats, category filter, variable input, inject to search bar |
+| **Format Finder panel** | ❌ | ✅ All 438 auto-loaded FORMAT-MAP.md formats, category filter, variable input, inject to search bar |
 | **Auto-sync from upstream** | Manual push | ✅ systemd timer every 30 min, exact-commit download, sanity-checked atomic deploy, one-command rollback |
 | **Shorts detection** | Thumbnail check loads a URL that 404s (`oardefault.jpg`), so the aspect-ratio test never fires | Patched at sync time to `maxresdefault.jpg` |
 | **Security headers** | None | ✅ HSTS · X-Frame-Options · X-Content-Type-Options · Referrer-Policy · Permissions-Policy · CSP |
@@ -310,7 +310,7 @@ Injected before `</body>` on every sync. Domain-locked to `nbvs.falcontechnix.co
 | **Country selector** | 16-region `<select>`, wired to `&regionCode=` on every proxied search |
 | **Sort presets** | Oldest First · Fewest Views · Shortest · Most Views · Newest, click fires the search immediately |
 | **11 themes** | VHS Red · Deep Dive · Phosphor (amber CRT) · Matrix · Midnight (synthwave) · Ghost · Classic Dark · Classic Light · Aurora · Ember · Prism, applied as CSS custom properties, persisted in `localStorage` |
-| **Format Finder panel** | Parses FORMAT-MAP.md client-side: 426 formats, category filter (Numbered/Date/Extension/Keyphrase/Ancient/Special), live search, variable number/date/hex input with 🎲 randomize, query preview, one-click inject into NBVS search bar, Google Dork ↗ link |
+| **Format Finder panel** | Parses FORMAT-MAP.md client-side: 438 formats, category filter (Numbered/Date/Extension/Keyphrase/Ancient/Special), live search, variable number/date/hex input with 🎲 randomize, query preview, one-click inject into NBVS search bar, Google Dork ↗ link |
 | **Version badges** | Footer shows the FT wrapper version and the upstream commit it was built from (linked), and checks GitHub for drift |
 | **Dark mode hijack** | Intercepts NBVS's built-in dark/light toggle → opens the FT theme drawer instead |
 | **Sonder integration** | Cloud ☁ button in tape bar, sign-in prompt (with localStorage dismiss) for unauthenticated users |
