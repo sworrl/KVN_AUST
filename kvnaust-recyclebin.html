@@ -3721,7 +3721,7 @@ function psInit(){
   });
 }
 function psHasKey(){
-  return !!(window.__KVN_YT_PROXY__?.isAvailable())||!!psApiKey;
+  return !!(window.__KVN_YT_PROXY__?.isAvailable())||!!window.__KVN_WRAPPER_LOADED__||location.hostname.includes('falcontechnix.com')||!!psApiKey;
 }
 function savePsApiKey(){
   const proxy=window.__KVN_YT_PROXY__;
@@ -3860,14 +3860,22 @@ async function psGetViewCounts(videos){
   const ids=videos.map(v=>v.id.videoId).filter(Boolean);
   const vcMap={},durMap={};
   const proxy=window.__KVN_YT_PROXY__;
-  const useProxy=proxy?.isAvailable();
+  const isHosted=!!window.__KVN_WRAPPER_LOADED__||location.hostname.includes('falcontechnix.com');
+  const useProxy=!!(proxy?.isAvailable())||(isHosted&&!psApiKey);
+  const proxyUrl=proxy?.url||'/KVN_AUST/yt-search';
   for(let i=0;i<ids.length;i+=50){
     const batch=ids.slice(i,i+50).join(',');
     try{
       let r,d;
       if(useProxy){
-        r=await fetch(`${proxy.url}?action=videos&part=statistics,contentDetails&id=${encodeURIComponent(batch)}`,{headers:{'X-KVN-Token':proxy.getToken()}});
-        if(r.ok){const env=await r.json();if(env.ok){d=env.data;if(env.quota)psUpdateQuota(env.quota);}else{throw new Error(env.detail||env.error||'proxy error');}}
+        const hdrs=proxy?.isAvailable()?{'X-KVN-Token':proxy.getToken()}:{};
+        r=await fetch(`${proxyUrl}?action=videos&part=statistics,contentDetails&id=${encodeURIComponent(batch)}`,{headers:hdrs});
+        if(r.ok){
+          const env=await r.json();
+          if(env.quota)psUpdateQuota(env.quota);
+          if(env.ok===false)throw new Error(env.detail||env.error||'proxy error');
+          d=env.ok&&env.data?env.data:env;
+        }
       }else{
         r=await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails&id=${batch}&key=${psApiKey}`);
         if(r.ok)d=await r.json();
@@ -3932,7 +3940,9 @@ async function psFetchPage(url,query,proxyHeaders){
 async function psSearch(isLoadMore=false){
   if(!psHasKey()){showToast('No API key','warn');return;}
   const proxy=window.__KVN_YT_PROXY__;
-  const useProxy=proxy?.isAvailable();
+  const isHosted=!!window.__KVN_WRAPPER_LOADED__||location.hostname.includes('falcontechnix.com');
+  const useProxy=!!(proxy?.isAvailable())||(isHosted&&!psApiKey);
+  const proxyUrl=proxy?.url||'/KVN_AUST/yt-search';
   const btn=document.getElementById('psSearchBtn');
   const resultsEl=document.getElementById('psResultsWrap');
   const loadMoreWrap=document.getElementById('psLoadMoreWrap');
@@ -3950,8 +3960,8 @@ async function psSearch(isLoadMore=false){
     const apiOrder=psSortBy==='viewCountDesc'?'viewCount':psSortBy==='relevance'?'relevance':'date';
     let baseUrl,proxyHeaders=null;
     if(useProxy){
-      baseUrl=`${proxy.url}?action=search&part=snippet&q=${encodeURIComponent(query)}&type=video&maxResults=50&order=${apiOrder}`;
-      proxyHeaders={'X-KVN-Token':proxy.getToken()};
+      baseUrl=`${proxyUrl}?action=search&part=snippet&q=${encodeURIComponent(query)}&type=video&maxResults=50&order=${apiOrder}`;
+      proxyHeaders=proxy?.isAvailable()?{'X-KVN-Token':proxy.getToken()}:null;
     }else{
       baseUrl=`https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&maxResults=50&order=${apiOrder}&key=${psApiKey}`;
     }
@@ -4076,7 +4086,7 @@ async function browseResults(){
     box.innerHTML=`<div class="sr-bummer">
       <div class="sr-bummer-nine">9</div>
       <div class="sr-bummer-none">ine Found</div>
-      <div class="sr-bummer-sub">That's zero. Invidious came up empty — the recycle bin recycles again.</div>
+      <div class="sr-bummer-sub">That's zero. No matching videos came back for this query.</div>
       <button class="vt-btn yt-btn" style="margin-top:4px;font-size:.7rem" onclick="searchYouTube()">Open in YouTube ↗</button>
     </div>`;
     _showManualEntry();
@@ -4191,7 +4201,39 @@ function renderInlineResults(){
 
 async function searchInvidious(query){
   const q=encodeURIComponent(query);
-  // Pass 1: all instances, sorted by upload date
+  const isHosted=!!window.__KVN_WRAPPER_LOADED__||location.hostname.includes('falcontechnix.com');
+  if(isHosted){
+    const mapItems=items=>items.map(it=>{
+      const vid=it.id?.videoId||'';
+      if(!vid)return null;
+      const sn=it.snippet||{};
+      const thumb=sn.thumbnails?.medium?.url||sn.thumbnails?.default?.url||`https://i.ytimg.com/vi/${vid}/mqdefault.jpg`;
+      const pubMs=sn.publishedAt?new Date(sn.publishedAt).getTime():0;
+      return{
+        videoId:vid,
+        title:sn.title||'',
+        author:sn.channelTitle||'Unknown',
+        authorId:sn.channelId||'',
+        viewCount:typeof it.viewCount==='number'?it.viewCount:0,
+        lengthSeconds:typeof it.lengthSeconds==='number'?it.lengthSeconds:0,
+        published:Number.isFinite(pubMs)&&pubMs>0?Math.floor(pubMs/1000):0,
+        videoThumbnails:[{quality:'medium',url:thumb}]
+      };
+    }).filter(Boolean).slice(0,20);
+    for(const ord of ['date','relevance']){
+      try{
+        const r=await fetch(`/KVN_AUST/yt-search?q=${q}&order=${ord}&maxResults=20`);
+        if(!r.ok)continue;
+        const data=await r.json();
+        if(Array.isArray(data.items)&&data.items.length){
+          const mapped=mapItems(data.items);
+          if(mapped.length)return mapped;
+        }
+      }catch{}
+    }
+    return null;
+  }
+  // Pass 1: standalone fallback across public Invidious instances, sorted by upload date
   for(const instance of INVIDIOUS_INSTANCES){
     try{
       const r=await fetch(`${instance}/api/v1/search?q=${q}&sort_by=upload_date&type=video`);
