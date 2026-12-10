@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Sonder: officially listed and endorsed by KVN AUST for YouTube's Recycle Bin. 475 format spinner (KVN Map 5.0 + Discord leads), solo and Group Bingo, Gem Score sorting, and community zero-view leaderboard. GPL-3.0, no ads.">
+<meta name="description" content="Sonder: officially listed and endorsed by KVN AUST for YouTube's Recycle Bin. 475 format spinner (KVN Map 5.0 + Discord leads), solo and Group Bingo, Gem Score sorting, and community zero-view leaderboard. AGPL-3.0, no ads.">
 <meta name="keywords" content="KVN AUST, YouTube Recycle Bin, zero view videos, YouTube hidden videos, recycle bin map, format map, default filename search, KVNAUST, MingKasterMK, bingo, spinner, deep dive, achievements, leaderboard, zero view finder">
 <meta name="author" content="Justin / @Chegnus / FalconTechnix">
 <meta name="robots" content="index, follow">
@@ -25,12 +25,12 @@
 <meta property="og:description" content="Officially listed and endorsed by KVN AUST. 475 formats (Map 5.0 + Discord leads), Group Bingo, 5-factor Gem Score sorting, and community zero-view leaderboard.">
 <meta property="og:url" content="https://kvnaust.falcontechnix.com/">
 <meta property="og:site_name" content="FalconTechnix">
-<meta property="og:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.1">
+<meta property="og:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.2">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sonder (for KVN AUST's YouTube Recycle Bin)">
 <meta name="twitter:description" content="Officially listed and endorsed by KVN AUST. 475 formats (Map 5.0 + Discord leads), Group Bingo, 5-factor Gem Score sorting, and community zero-view leaderboard.">
-<meta name="twitter:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.1">
+<meta name="twitter:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.2">
 <meta name="twitter:creator" content="@Chegnus">
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -85,6 +85,7 @@ body.deep-dive .header-subtitle{color:#0097a7}
 body.deep-dive .start-btn{background:linear-gradient(135deg,#00838f,#006064);box-shadow:0 4px 20px rgba(0,188,212,.3)}
 body.deep-dive .start-btn:hover{box-shadow:0 6px 35px rgba(0,188,212,.5)}
 body.deep-dive .header-banner img{filter:hue-rotate(160deg) saturate(.6) brightness(.6)}
+body.custom-banner .header-banner img{filter:none}
 body.deep-dive .main{background:linear-gradient(180deg,rgba(0,8,16,.4) 0%,rgba(0,20,40,.2) 40%,rgba(0,50,70,.12) 80%,rgba(0,80,100,.08) 100%)}
 body.deep-dive::before{background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%2300bcd4' fill-opacity='.15'/%3E%3Ccircle cx='10' cy='15' r='1' fill='%23006064' fill-opacity='.1'/%3E%3Ccircle cx='65' cy='70' r='.8' fill='%230097a7' fill-opacity='.12'/%3E%3C/svg%3E");background-size:80px 80px;animation:bgDrift 40s linear infinite;opacity:.04}
 body.deep-dive .spin-btn{box-shadow:0 6px 30px rgba(0,0,0,.7),0 0 25px rgba(0,188,212,.3);border-color:#0097a7}
@@ -1096,34 +1097,43 @@ html.footer-hidden{--ftr-safe:52px}
 .rec-rarity-legend .r-blue{color:#3498db}.rec-rarity-legend .r-blue::before{background:#3498db;box-shadow:0 0 8px #3498db}
 
 /* ── SETTINGS MODAL ── */
-.settings-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.settings-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .settings-overlay.open{opacity:1;pointer-events:auto}
-.settings-modal{background:linear-gradient(145deg,var(--card),var(--surface));border:1px solid var(--border);border-radius:16px;padding:24px;max-width:500px;width:92vw;max-height:80vh;overflow-y:auto;transform:scale(.9);transition:transform .3s;
-  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset}
+.settings-modal{background:linear-gradient(145deg,var(--card),var(--surface));border:1px solid var(--border);border-radius:16px;padding:20px 22px;max-width:580px;width:94vw;max-height:86vh;overflow-y:auto;transform:scale(.92);transition:transform .25s;
+  box-shadow:0 24px 64px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04) inset}
 .settings-overlay.open .settings-modal{transform:scale(1)}
-.settings-modal h3{font-size:1rem;margin-bottom:14px;color:#ddd}
-.settings-modal .s-group{margin-bottom:16px}
-.settings-modal .s-label{font-size:.72rem;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.settings-modal .s-row{display:flex;gap:6px;align-items:center}
-.settings-modal .s-input{flex:1;background:var(--card2);border:1px solid #3a3a55;color:#fff;padding:7px 10px;border-radius:6px;font-size:.78rem;font-family:'Inter',sans-serif;
+.settings-modal .s-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.settings-modal .s-head h3{font-size:1.05rem;font-weight:800;margin:0;color:#fff;letter-spacing:.2px}
+.settings-modal .s-close{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#bbb;width:28px;height:28px;border-radius:8px;font-size:1.05rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.settings-modal .s-close:hover{background:rgba(255,255,255,.14);color:#fff}
+.settings-modal .s-card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:13px 14px;margin-bottom:12px}
+.settings-modal .s-card-title{font-size:.72rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#d0d4e4;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.settings-modal .s-group{margin-bottom:12px}
+.settings-modal .s-group:last-child{margin-bottom:0}
+.settings-modal .s-label{font-size:.72rem;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;gap:6px;font-weight:600}
+.settings-modal .s-row{display:flex;gap:7px;align-items:center}
+.settings-modal .s-input{flex:1;min-width:0;background:var(--card2);border:1px solid #3a3a55;color:#fff;padding:7px 10px;border-radius:7px;font-size:.78rem;font-family:'Inter',sans-serif;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.3);transition:border-color .2s,box-shadow .2s}
-.settings-modal .s-input:focus{border-color:var(--accent);box-shadow:inset 0 1px 3px rgba(0,0,0,.3),0 0 8px rgba(231,76,60,.1)}
-.settings-modal .s-input::placeholder{color:#444}
-.settings-modal .s-preview{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#111;border:1px solid #3a3a55;flex-shrink:0}
+.settings-modal .s-input:focus{border-color:var(--accent);box-shadow:inset 0 1px 3px rgba(0,0,0,.3),0 0 8px rgba(231,76,60,.12)}
+.settings-modal .s-input::placeholder{color:#555}
+.settings-modal .s-preview{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#111;border:1px solid #3a3a55;flex-shrink:0}
 .settings-modal .s-preview.round{border-radius:50%}
 .settings-modal .s-file{display:none}
-.settings-modal .s-btn{background:var(--card2);border:1px solid #3a3a55;color:#ccc;padding:5px 12px;border-radius:6px;font-size:.7rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
-.settings-modal .s-btn:hover{background:#2e2e48}
+.settings-modal .s-btn{background:var(--card2);border:1px solid #3a3a55;color:#d8dce8;padding:6px 12px;border-radius:7px;font-size:.72rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.settings-modal .s-btn:hover{background:#2e2e48;border-color:#505074}
 .settings-modal .s-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.settings-modal .s-divider{border:none;border-top:1px solid var(--border);margin:16px 0;box-shadow:0 1px 0 rgba(255,255,255,.02)}
-.settings-modal .s-note{font-size:.65rem;color:#555;margin-top:4px}
+.settings-modal .s-btn.primary:hover{filter:brightness(1.08)}
+.settings-modal .s-divider{border:none;border-top:1px solid var(--border);margin:12px 0;opacity:.6}
+.settings-modal .s-note{font-size:.66rem;color:#777c92;margin-top:4px;line-height:1.4}
+.settings-modal .s-toggle{font-size:.74rem;color:#d4d8e6;cursor:pointer;display:flex;align-items:center;gap:8px;padding:3px 0}
+.settings-modal .s-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
 /* ── App theme picker (swatch grid) ─────────────────────────────────────── */
-.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:7px;margin-top:6px}
 .ts{border:2px solid rgba(255,255,255,.08);border-radius:8px;padding:9px 4px 7px;cursor:pointer;transition:border-color .18s,transform .12s,box-shadow .18s;text-align:center}
-.ts:hover{border-color:rgba(255,255,255,.3);transform:scale(1.05)}
+.ts:hover{border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
 .ts.active{border-color:#fff!important;box-shadow:0 0 10px rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.6)}
-.ts-name{font-size:.5rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8);margin-bottom:6px;line-height:1.3}
-.ts-bar{height:3px;border-radius:2px;width:74%;margin:0 auto;opacity:.88}
+.ts-name{font-size:.54rem;font-weight:700;letter-spacing:.35px;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8);margin-bottom:6px;line-height:1.3}
+.ts-bar{height:3px;border-radius:2px;width:74%;margin:0 auto;opacity:.9}
 /* ── Format category filter pills ───────────────────────────────────────── */
 .fp-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
 .fp-cat{background:var(--card2);border:1px solid #2a2a45;color:#888;padding:3px 9px;border-radius:12px;font-size:.63rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
@@ -1264,7 +1274,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 .gb-player{background:#1d1d30;border:1px solid #323250;border-radius:999px;padding:3px 10px;font-size:.68rem;display:inline-flex;align-items:center;gap:5px}
 .gb-player.won{border-color:#ffd700;color:#ffd700;font-weight:800}
 </style>
-<script type="application/json" id="app-version-data">{"version":"7.22.0","build":"2026-12-09T16:00:00"}</script>
+<script type="application/json" id="app-version-data">{"version":"7.23.0","build":"2026-12-09T22:00:00"}</script>
 </head>
 <body>
 
@@ -1790,110 +1800,112 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 <!-- SETTINGS MODAL -->
 <div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this)toggleSettings()">
   <div class="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" data-wfx-surface>
-    <h3>Settings</h3>
+    <div class="s-head">
+      <h3>Settings</h3>
+      <button class="s-close" type="button" onclick="toggleSettings()" aria-label="Close settings">&times;</button>
+    </div>
 
-    <div class="s-group">
-      <div class="s-label">App Theme</div>
+    <div class="s-card">
+      <div class="s-card-title">App Theme <span id="tpActiveName" style="font-size:.66rem;color:var(--accent);font-weight:700;text-transform:none;letter-spacing:0">Default</span></div>
       <div class="theme-grid" id="themeGrid"></div>
     </div>
 
-    <hr class="s-divider">
+    <div id="sHostedPresetsSlot" class="s-card" style="display:none"></div>
 
-    <div class="s-group">
-      <div class="s-label">YouTube Channel (auto-fetch images)</div>
-      <div class="s-row">
-        <input class="s-input" id="sChannelUrl" placeholder="https://www.youtube.com/@KVNAUST">
-        <button class="s-btn primary" onclick="fetchChannelImages()">Fetch</button>
+    <div id="sCustomImgSection" class="s-card">
+      <div class="s-card-title">Custom Images &amp; Channel</div>
+      <div class="s-group">
+        <div class="s-label">YouTube Channel (auto-fetch images)</div>
+        <div class="s-row">
+          <input class="s-input" id="sChannelUrl" placeholder="https://www.youtube.com/@KVNAUST">
+          <button class="s-btn primary" type="button" onclick="fetchChannelImages()">Fetch</button>
+        </div>
+        <div class="s-note">Enter a YouTube channel URL to auto-pull profile pic and banner</div>
       </div>
-      <div class="s-note">Enter a YouTube channel URL to auto-pull profile pic and banner</div>
+
+      <hr class="s-divider">
+
+      <div class="s-group">
+        <div class="s-label">Profile Image (avatar, spinner, favicon, mosaic)</div>
+        <div class="s-row">
+          <img class="s-preview round" id="sAvatarPreview" alt="Avatar preview">
+          <input class="s-input" id="sAvatarUrl" placeholder="Image URL or select file...">
+          <button class="s-btn" type="button" onclick="document.getElementById('sAvatarFile').click()">File</button>
+          <input type="file" class="s-file" id="sAvatarFile" accept="image/*" onchange="handleFileSelect('avatar',this)">
+        </div>
+      </div>
+
+      <div class="s-group">
+        <div class="s-label">Banner Image (header background)</div>
+        <div class="s-row">
+          <img class="s-preview" id="sBannerPreview" style="width:96px;height:48px;border-radius:6px" alt="Banner preview">
+          <input class="s-input" id="sBannerUrl" placeholder="Image URL or select file...">
+          <button class="s-btn" type="button" onclick="document.getElementById('sBannerFile').click()">File</button>
+          <input type="file" class="s-file" id="sBannerFile" accept="image/*" onchange="handleFileSelect('banner',this)">
+        </div>
+      </div>
+
+      <div class="s-group">
+        <div class="s-label">Mosaic Image (bingo card underlay)</div>
+        <div class="s-row">
+          <img class="s-preview round" id="sMosaicPreview" alt="Mosaic preview">
+          <input class="s-input" id="sMosaicUrl" placeholder="Same as avatar by default">
+          <button class="s-btn" type="button" onclick="document.getElementById('sMosaicFile').click()">File</button>
+          <input type="file" class="s-file" id="sMosaicFile" accept="image/*" onchange="handleFileSelect('mosaic',this)">
+        </div>
+        <div class="s-note">Leave blank to use the profile image</div>
+      </div>
     </div>
 
-    <hr class="s-divider">
-
-    <div class="s-group">
-      <div class="s-label">Profile Image (avatar, spinner, favicon, mosaic)</div>
-      <div class="s-row">
-        <img class="s-preview round" id="sAvatarPreview" alt="Avatar preview">
-        <input class="s-input" id="sAvatarUrl" placeholder="Image URL or select file...">
-        <button class="s-btn" onclick="document.getElementById('sAvatarFile').click()">File</button>
-        <input type="file" class="s-file" id="sAvatarFile" accept="image/*" onchange="handleFileSelect('avatar',this)">
-      </div>
-    </div>
-
-    <div class="s-group">
-      <div class="s-label">Banner Image (header background)</div>
-      <div class="s-row">
-        <img class="s-preview" id="sBannerPreview" style="width:96px;height:48px;border-radius:6px" alt="Banner preview">
-        <input class="s-input" id="sBannerUrl" placeholder="Image URL or select file...">
-        <button class="s-btn" onclick="document.getElementById('sBannerFile').click()">File</button>
-        <input type="file" class="s-file" id="sBannerFile" accept="image/*" onchange="handleFileSelect('banner',this)">
-      </div>
-    </div>
-
-    <div class="s-group">
-      <div class="s-label">Mosaic Image (bingo card underlay)</div>
-      <div class="s-row">
-        <img class="s-preview round" id="sMosaicPreview" alt="Mosaic preview">
-        <input class="s-input" id="sMosaicUrl" placeholder="Same as avatar by default">
-        <button class="s-btn" onclick="document.getElementById('sMosaicFile').click()">File</button>
-        <input type="file" class="s-file" id="sMosaicFile" accept="image/*" onchange="handleFileSelect('mosaic',this)">
-      </div>
-      <div class="s-note">Leave blank to use the profile image</div>
-    </div>
-
-    <hr class="s-divider">
-
-    <div class="s-group">
-      <div class="s-label">Spinner</div>
-      <label style="font-size:.72rem;color:#ccc;cursor:pointer;display:flex;align-items:center;gap:6px">
+    <div class="s-card">
+      <div class="s-card-title">Spinner &amp; Motion</div>
+      <label class="s-toggle">
         <input type="checkbox" id="sAllowRepeats" style="accent-color:var(--accent)">
         Allow repeat formats on the spinner
       </label>
-      <div class="s-note">When off (default), the spinner avoids formats already used this game. Red dots mark used formats.</div>
-      <label style="font-size:.72rem;color:#ccc;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:8px">
+      <div class="s-note" style="margin-bottom:6px;margin-left:22px">When off (default), the spinner avoids formats already used this game. Red dots mark used formats.</div>
+      <label class="s-toggle">
         <input type="checkbox" id="sCatColor" style="accent-color:var(--accent)" onchange="setQolPref('kvn_wheel_catcolor',this.checked)">
         Color wheel slices by format category (with legend)
       </label>
-      <label style="font-size:.72rem;color:#ccc;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:6px">
+      <label class="s-toggle">
         <input type="checkbox" id="sPreferUnspun" style="accent-color:var(--accent)" onchange="setQolPref('kvn_prefer_unspun',this.checked)">
         Prefer formats you've never spun (all-time)
       </label>
-      <label style="font-size:.72rem;color:#ccc;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:6px">
+      <label class="s-toggle">
         <input type="checkbox" id="sReduceMotion" style="accent-color:var(--accent)" onchange="setQolPref('kvn_reduce_motion',this.checked)">
         Reduce motion (faster spins, no flashy animations)
       </label>
-      <button class="s-btn" style="margin-top:10px" onclick="toggleKbHelp()">&#9000; Keyboard Shortcuts</button>
+      <button class="s-btn" type="button" style="margin-top:9px" onclick="toggleKbHelp()">&#9000; Keyboard Shortcuts</button>
     </div>
 
-    <hr class="s-divider">
-
-    <div class="s-group">
-      <div class="s-label" style="display:flex;align-items:center;gap:6px">⚡ Power Search <span style="font-size:.58rem;color:#9b59b6;border:1px solid #9b59b6;border-radius:3px;padding:1px 5px;font-weight:700">NBVS ENGINE</span></div>
-      <div class="s-note" style="margin-bottom:8px">Optional in-page search with real view counts, sort by fewest views, filter Shorts, and load more results. Powered by <a href="https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher" target="_blank" style="color:#7e9cd8">NBVS</a>. Add a free YouTube Data API v3 key to unlock, <a href="https://console.cloud.google.com" target="_blank" style="color:var(--accent)">get one here</a> (~200 searches/day per Gmail). Logged-in users can store their key safely in the cloud.</div>
+    <div class="s-card">
+      <div class="s-card-title"><span>&#9889; Power Search <span style="font-size:.58rem;color:#9b59b6;border:1px solid #9b59b6;border-radius:3px;padding:1px 5px;font-weight:700;margin-left:4px">NBVS ENGINE</span></span></div>
+      <div class="s-note" style="margin-bottom:8px;margin-top:0">Optional in-page search with real view counts, sort by fewest views, filter Shorts, and load more results. Powered by <a href="https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher" target="_blank" style="color:#7e9cd8">NBVS</a>. Add a free YouTube Data API v3 key to unlock, <a href="https://console.cloud.google.com" target="_blank" style="color:var(--accent)">get one here</a> (~200 searches/day per Gmail). Logged-in users can store their key safely in the cloud.</div>
       <div id="sApiKeyCloud" style="display:none;background:rgba(39,174,96,.08);border:1px solid rgba(39,174,96,.25);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:.7rem;color:#27ae60">
-        ☁ Key stored securely on the KVN server. <span id="sApiKeyCloudUsed"></span>
+        Key stored securely on the KVN server. <span id="sApiKeyCloudUsed"></span>
         <div style="margin-top:6px;display:flex;gap:6px;align-items:center">
-          <input class="s-input" id="sApiKeyCloudInput" type="password" placeholder="Replace with a different key…" style="font-size:.68rem">
-          <button class="s-btn primary" onclick="savePsApiKey()" style="font-size:.65rem;padding:4px 10px">Update</button>
-          <button class="s-btn" onclick="clearPsApiKey()" style="font-size:.65rem;padding:4px 8px">Clear</button>
+          <input class="s-input" id="sApiKeyCloudInput" type="password" placeholder="Replace with a different key..." style="font-size:.68rem">
+          <button class="s-btn primary" type="button" onclick="savePsApiKey()" style="font-size:.65rem;padding:4px 10px">Update</button>
+          <button class="s-btn" type="button" onclick="clearPsApiKey()" style="font-size:.65rem;padding:4px 8px">Clear</button>
         </div>
       </div>
       <div id="sApiKeyLocal">
         <div class="s-row">
           <input class="s-input" id="sApiKey" type="password" placeholder="YouTube Data API v3 key (optional)">
-          <button class="s-btn primary" onclick="savePsApiKey()">Save</button>
-          <button class="s-btn" id="sClearApiKey" onclick="clearPsApiKey()" style="display:none">Clear</button>
+          <button class="s-btn primary" type="button" onclick="savePsApiKey()">Save</button>
+          <button class="s-btn" id="sClearApiKey" type="button" onclick="clearPsApiKey()" style="display:none">Clear</button>
         </div>
         <div class="s-note" id="sApiKeyStatus" style="margin-top:6px"></div>
       </div>
     </div>
 
-    <hr class="s-divider">
+    <div id="sHostedExtraSlot" class="s-card" style="display:none"></div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="s-btn primary" onclick="applySettings()">Save &amp; Apply</button>
-      <button class="s-btn" onclick="resetSettingsToDefault()">Reset to Defaults</button>
-      <button class="s-btn" onclick="toggleSettings()">Close</button>
+    <div class="s-actions">
+      <button class="s-btn primary" type="button" onclick="applySettings()">Save &amp; Apply</button>
+      <button class="s-btn" type="button" onclick="resetSettingsToDefault()">Reset to Defaults</button>
+      <button class="s-btn" type="button" onclick="toggleSettings()">Close</button>
     </div>
   </div>
 </div>
@@ -2014,13 +2026,15 @@ const DEAD_FOOTER_TOKEN='WWWdvQUKTtkyXrgYUfWVnpf40HPJQCnxLUb';
 const DB_NAME='kvn_img_cache',DB_VER=11;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,DB_VER);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('images'))d.createObjectStore('images')};r.onsuccess=e=>res(e.target.result);r.onerror=rej})}
 async function getCachedImage(key,url){
+  if(!url||url.startsWith('data:')||url.startsWith('/')||url.startsWith('./')||url.startsWith('blob:'))return url;
+  const cacheKey=key+':'+url;
   try{
     const db=await openDB();
     return new Promise(res=>{
-      const r=db.transaction('images','readonly').objectStore('images').get(key);
+      const r=db.transaction('images','readonly').objectStore('images').get(cacheKey);
       r.onsuccess=()=>{
-        if(r.result){res(URL.createObjectURL(r.result));setTimeout(()=>fetchAndCache(key,url,db),5000)}
-        else{res(url);fetchAndCache(key,url,db)}
+        if(r.result){res(URL.createObjectURL(r.result));setTimeout(()=>fetchAndCache(cacheKey,url,db),5000)}
+        else{res(url);fetchAndCache(cacheKey,url,db)}
       };
       r.onerror=()=>res(url);
     });
@@ -2034,10 +2048,8 @@ async function loadImages(){
   loadSettings();
   // Apply to DOM
   applyImagesToDOM();
-  // Try to upgrade to cached blob URLs (faster on subsequent loads when served via http)
+  // Try to upgrade remote URLs to cached blob URLs (faster on subsequent loads when served via http)
   try{
-    // 'footer_bb2' key (was 'footer', then 'footer_bb'): old caches held either KVN's
-    // avatar or the rotted ggpht image under the footer key. New key = clean slate.
     const[banner,avatar,footer]=await Promise.all([getCachedImage('banner',IMG_URLS.banner),getCachedImage('avatar',IMG_URLS.avatar),getCachedImage('footer_bb2',IMG_URLS.footer)]);
     if(banner.startsWith('blob:'))document.getElementById('bannerImg').src=banner;
     if(avatar.startsWith('blob:')){document.getElementById('avatarImg').src=avatar;document.getElementById('bigAvatarImg').src=avatar;document.getElementById('spinAvatar').src=avatar;document.getElementById('footerKvnAvatar').src=avatar}
@@ -2454,10 +2466,13 @@ const WHEEL_COLORS=['#b8860b','#2e8b57','#daa520','#1565c0','#c62828','#6a1b9a',
 // Deep-dive wheel palette — hoisted to module scope so drawWheel() doesn't reallocate this 32-entry array on every animation frame during a spin.
 const DEEP_COLORS=['#004d40','#006064','#01579b','#0d47a1','#1a237e','#004d40','#00695c','#00838f','#0097a7','#00796b','#00897b','#1565c0','#283593','#003d5b','#005f73','#0a3d62','#1b4332','#2d6a4f','#0b525b','#3a506b','#1c3144','#0f4c5c','#274c77','#044a6e','#03312e','#023047','#1a535c','#184e77','#1b263b','#0d3b66','#14213d','#002855'];
 
-// ── App themes: Default + Deep Dive ──
+// ── App themes: Default, Deep Dive, Falcon Obsidian, Retro CRT, Archive Gold ──
 const APP_THEMES=[
   {key:'default',label:'Default',deepDive:false,bg:'#0d0d14',accent:'#e74c3c',vars:{}},
-  {key:'deep-dive',label:'Deep Dive',deepDive:true,bg:'#020608',accent:'#00bcd4',vars:{}}
+  {key:'deep-dive',label:'Deep Dive',deepDive:true,bg:'#020608',accent:'#00bcd4',vars:{}},
+  {key:'falcon-obsidian',label:'Obsidian',deepDive:false,bg:'#09090d',accent:'#dc2626',vars:{'--bg':'#09090d','--surface':'#0f0f16','--card':'#15151f','--card2':'#1d1d2b','--accent':'#dc2626','--accent2':'#ef4444','--border':'#2a2a3a','--screen-inner':'#181218'}},
+  {key:'retro-crt',label:'Retro CRT',deepDive:false,bg:'#0b0f0c',accent:'#f59e0b',vars:{'--bg':'#0b0f0c','--surface':'#0f1511','--card':'#162019','--card2':'#1e2b22','--accent':'#f59e0b','--accent2':'#fbbf24','--border':'#293a2e','--screen-inner':'#162219'}},
+  {key:'archive-gold',label:'Archive Gold',deepDive:false,bg:'#0e0c09',accent:'#d4a017',vars:{'--bg':'#0e0c09','--surface':'#14110c','--card':'#1e1912','--card2':'#282117','--accent':'#d4a017','--accent2':'#eab308','--border':'#382e1e','--screen-inner':'#211b12'}}
 ];
 
 let activeThemeKey='default';
@@ -2466,20 +2481,18 @@ function applyAppTheme(key){
   const theme=APP_THEMES.find(t=>t.key===key)||APP_THEMES[0];
   activeThemeKey=theme.key;
   const root=document.documentElement;
-  // Clear all theme vars then apply the new set
   const allVarKeys=new Set();
   APP_THEMES.forEach(t=>Object.keys(t.vars).forEach(v=>allVarKeys.add(v)));
   allVarKeys.forEach(v=>root.style.removeProperty(v));
   Object.entries(theme.vars).forEach(([v,val])=>root.style.setProperty(v,val));
   document.body.classList.toggle('deep-dive',!!theme.deepDive);
-  localStorage.setItem('app_theme',key);
-  document.querySelectorAll('.ts').forEach(p=>p.classList.toggle('active',p.dataset.key===key));
-  // Update picker name label
+  localStorage.setItem('app_theme',theme.key);
+  document.querySelectorAll('.ts').forEach(p=>p.classList.toggle('active',p.dataset.key===theme.key));
   const nameEl=document.getElementById('tpActiveName');
   if(nameEl)nameEl.textContent=theme.label;
-  // Redraw wheel if visible (spinner picks up new accent via CSS border)
   if(typeof drawWheel==='function'&&currentScreen==='wheel-screen')drawWheel();
 }
+window.applyAppTheme=applyAppTheme;
 
 function _themeSwatchHTML(t,activeKey){
   return`<button class="ts${t.key===activeKey?' active':''}" style="background:${t.bg}" data-key="${t.key}" onclick="applyAppTheme('${t.key}')"><div class="ts-name">${t.label}</div><div class="ts-bar" style="background:${t.accent}"></div></button>`;
@@ -6665,6 +6678,8 @@ function drawRecordsTimeline(){
 // ═══════════════════════════════════
 const SETTINGS_KEY='kvn_settings';
 const DEFAULT_IMGS={...IMG_URLS};
+window.DEFAULT_IMGS=DEFAULT_IMGS;
+window.IMG_URLS=IMG_URLS;
 
 function loadSettings(){
   try{
@@ -6674,6 +6689,7 @@ function loadSettings(){
       if(s.banner)IMG_URLS.banner=s.banner;
       if(s.footer&&s.footer.indexOf(DEAD_FOOTER_TOKEN)===-1)IMG_URLS.footer=s.footer;
       if(s.mosaic)IMG_URLS.mosaic=s.mosaic;
+      if(s.preset)IMG_URLS.preset=s.preset;
     }
   }catch{}
 }
@@ -6681,6 +6697,7 @@ function loadSettings(){
 function saveSettings(){
   const s={avatar:IMG_URLS.avatar,banner:IMG_URLS.banner,footer:IMG_URLS.footer};
   if(IMG_URLS.mosaic)s.mosaic=IMG_URLS.mosaic;
+  if(IMG_URLS.preset)s.preset=IMG_URLS.preset;
   localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));
 }
 
@@ -6691,13 +6708,16 @@ function toggleSettings(){
 }
 
 function populateSettingsForm(){
-  document.getElementById('sAvatarUrl').value=IMG_URLS.avatar||'';
-  document.getElementById('sBannerUrl').value=IMG_URLS.banner||'';
-  document.getElementById('sMosaicUrl').value=IMG_URLS.mosaic||'';
-  document.getElementById('sAvatarPreview').src=IMG_URLS.avatar||'';
-  document.getElementById('sBannerPreview').src=IMG_URLS.banner||'';
-  document.getElementById('sMosaicPreview').src=IMG_URLS.mosaic||IMG_URLS.avatar||'';
-  document.getElementById('sAllowRepeats').checked=allowRepeatFormats;
+  const avEl=document.getElementById('sAvatarUrl');if(avEl)avEl.value=IMG_URLS.avatar||'';
+  const bnEl=document.getElementById('sBannerUrl');if(bnEl)bnEl.value=IMG_URLS.banner||'';
+  const moEl=document.getElementById('sMosaicUrl');if(moEl)moEl.value=IMG_URLS.mosaic||'';
+  const avP=document.getElementById('sAvatarPreview');if(avP)avP.src=IMG_URLS.avatar||'';
+  const bnP=document.getElementById('sBannerPreview');if(bnP)bnP.src=IMG_URLS.banner||'';
+  const moP=document.getElementById('sMosaicPreview');if(moP)moP.src=IMG_URLS.mosaic||IMG_URLS.avatar||'';
+  const ar=document.getElementById('sAllowRepeats');if(ar)ar.checked=allowRepeatFormats;
+  const c1=document.getElementById('sCatColor');if(c1)c1.checked=wheelCatColor;
+  const c2=document.getElementById('sPreferUnspun');if(c2)c2.checked=qolPref('kvn_prefer_unspun');
+  const c3=document.getElementById('sReduceMotion');if(c3)c3.checked=qolPref('kvn_reduce_motion');
 }
 
 function handleFileSelect(type,input){
@@ -6718,20 +6738,24 @@ function handleFileSelect(type,input){
       document.getElementById('sMosaicPreview').src=dataUrl;
       IMG_URLS.mosaic=dataUrl;
     }
+    delete IMG_URLS.preset;
   };
   reader.readAsDataURL(file);
   input.value='';
 }
 
 function applySettings(){
-  // Read URLs from inputs (unless they're [local file] which means data URL already set)
-  const av=document.getElementById('sAvatarUrl').value.trim();
-  const bn=document.getElementById('sBannerUrl').value.trim();
-  const mo=document.getElementById('sMosaicUrl').value.trim();
-  if(av&&av!=='[local file]')IMG_URLS.avatar=av;
-  if(bn&&bn!=='[local file]')IMG_URLS.banner=bn;
-  if(mo&&mo!=='[local file]')IMG_URLS.mosaic=mo;
-  IMG_URLS.footer=IMG_URLS.avatar; // footer avatar matches profile
+  // Read URLs from inputs (unless hidden by shim or set to [local file])
+  const customSec=document.getElementById('sCustomImgSection');
+  const customVisible=!customSec||customSec.style.display!=='none';
+  if(customVisible){
+    const av=document.getElementById('sAvatarUrl').value.trim();
+    const bn=document.getElementById('sBannerUrl').value.trim();
+    const mo=document.getElementById('sMosaicUrl').value.trim();
+    if(av&&av!=='[local file]'&&av!==IMG_URLS.avatar){IMG_URLS.avatar=av;delete IMG_URLS.preset;}
+    if(bn&&bn!=='[local file]'&&bn!==IMG_URLS.banner){IMG_URLS.banner=bn;delete IMG_URLS.preset;}
+    if(mo&&mo!=='[local file]'){IMG_URLS.mosaic=mo;}else if(!mo){delete IMG_URLS.mosaic;}
+  }
 
   allowRepeatFormats=document.getElementById('sAllowRepeats').checked;
   localStorage.setItem('kvn_allow_repeats',allowRepeatFormats?'1':'0');
@@ -6752,20 +6776,39 @@ function applyImagesToDOM(){
   document.getElementById('footerAvatar').src=IMG_URLS.footer;
   document.getElementById('spinAvatar').src=IMG_URLS.avatar;
   document.getElementById('favicon').href=IMG_URLS.avatar;
+  document.body.classList.toggle('custom-banner',!!(IMG_URLS.preset&&IMG_URLS.preset!=='kvn-live'&&IMG_URLS.banner!==DEFAULT_IMGS.banner));
   // Rebuild bingo card if active to update mosaic slices with new image
   if(bingoPicked)buildBingoFromPicked();
 }
+
+function applyVisualPreset(opts){
+  if(!opts)return;
+  IMG_URLS.avatar=opts.avatar||DEFAULT_IMGS.avatar;
+  IMG_URLS.banner=opts.banner||DEFAULT_IMGS.banner;
+  if(opts.mosaic)IMG_URLS.mosaic=opts.mosaic;else delete IMG_URLS.mosaic;
+  if(opts.id)IMG_URLS.preset=opts.id;else delete IMG_URLS.preset;
+  if(opts.theme)applyAppTheme(opts.theme);
+  saveSettings();
+  applyImagesToDOM();
+  populateSettingsForm();
+  if(opts.label)showToast('Applied '+opts.label);
+}
+window.applyVisualPreset=applyVisualPreset;
 
 function resetSettingsToDefault(){
   IMG_URLS.avatar=DEFAULT_IMGS.avatar;
   IMG_URLS.banner=DEFAULT_IMGS.banner;
   IMG_URLS.footer=DEFAULT_IMGS.footer;
   delete IMG_URLS.mosaic;
+  delete IMG_URLS.preset;
   localStorage.removeItem(SETTINGS_KEY);
+  applyAppTheme('default');
   applyImagesToDOM();
   populateSettingsForm();
+  document.dispatchEvent(new CustomEvent('kvn:settings-reset'));
   showToast('Reset to defaults');
 }
+window.resetSettingsToDefault=resetSettingsToDefault;
 
 async function fetchChannelImages(){
   const url=document.getElementById('sChannelUrl').value.trim();
@@ -7907,9 +7950,9 @@ scheduleFitActiveScreen();
 </div>
 <script type="application/json" id="app-manifest">
 {
-  "version": "7.22.0",
-  "build": "2026-12-09T16:00:00",
-  "changelog": "Full Map 5.0 + Discord ingestion (475 auto-loaded formats including multi-var, localized date, and Discord patterns), Map 5.0 Tools directory in FORMAT-MAP.md, kvn_fmt_v22 cache bump.",
+  "version": "7.23.0",
+  "build": "2026-12-09T22:00:00",
+  "changelog": "Settings modal overhaul, built-in Obsidian/CRT/Archive Gold app themes, fixed per-URL image cache keys, hosted shim preset mount slots, AGPL-3.0 relicense.",
   "repo": "https://github.com/sworrl/KVN_AUST",
   "live": "https://kvnaust.falcontechnix.com/kvnaust-recyclebin.html"
 }

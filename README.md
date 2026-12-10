@@ -23,8 +23,8 @@ KVN AUST said it best in the preface of his Recycle Bin Map: *"This feels like s
   <a href="https://www.youtube.com/@KVNAUST"><img src="https://img.shields.io/badge/YouTube-KVN_AUST-red?style=flat-square&logo=youtube" alt="KVN AUST YouTube Channel"></a>
   <a href="https://x.com/MingKasterMK"><img src="https://img.shields.io/badge/X-@MingKasterMK-black?style=flat-square&logo=x" alt="KVN AUST on X Twitter"></a>
   <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/FORMAT_MAP-Every_Format_%26_Keyphrase-2ecc71?style=flat-square" alt="YouTube Recycle Bin Format Map"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_3.0-blue?style=flat-square" alt="GPL-3.0"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.22.0-1a1a2e?style=flat-square" alt="Changelog"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_3.0-blue?style=flat-square" alt="AGPL-3.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.23.0-1a1a2e?style=flat-square" alt="Changelog"></a>
   <a href="CHANGELOG.md#700--2026-05-03--the-go-rewrite"><img src="https://img.shields.io/badge/Backend-Go_(rewritten_from_PHP)-00ADD8?style=flat-square&logo=go" alt="Go backend"></a>
 </p>
 
@@ -49,8 +49,8 @@ KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of for
 
 | What | Version | Where it lives |
 |:-----|:--------|:---------------|
-| Sonder game HTML (this repo, GPL-3.0) | **7.22.0** (2026-12-09) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
-| Sonder hosted wrapper (proprietary) | **7.17.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
+| Sonder game HTML (this repo, AGPL-3.0) | **7.23.0** (2026-12-09) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
+| Sonder hosted wrapper (proprietary) | **7.26.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
 | NBVS upstream (KVN AUST, GPL-3.0) | `v1.1` commit `4f7822a` (2026-10-23) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
 | NBVS Falcon Technix mirror wrapper | **2.7.1** (2026-09-24) | [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/), version shown in the page footer |
 | Format Map | KVN Map 5.0 + Discord sync | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
@@ -330,7 +330,7 @@ Injected before `</body>` on every sync. Domain-locked to `nbvs.falcontechnix.co
 
 Both are **proprietary software, exclusively licensed to and operated by Falcon Technix**. They are not published, not distributed, and not available under any open-source license.
 
-The standalone `kvnaust-recyclebin.html` in this repo (GPL-3.0) and KVN AUST's `index.html` (GPL-3.0) are entirely unaffected; those remain freely downloadable and self-hostable as always.
+The standalone `kvnaust-recyclebin.html` in this repo (AGPL-3.0) and KVN AUST's `index.html` (GPL-3.0) are entirely unaffected; those remain freely downloadable and self-hostable as always.
 
 **[nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/) is free to use.** No registration, no account, no tracking, no conditions. Falcon Technix covers all hosting costs as a community contribution.
 
@@ -484,13 +484,13 @@ The FT mirror doesn't load those CDNs at all, and recomputes its own SRI hashes 
 
 > **TL;DR, [Download `kvnaust-recyclebin.html`](kvnaust-recyclebin.html), open it in any browser, and you're playing the full game. That's it. No install, no account, no internet required after the first format sync.**
 
-The game tool in this repo (`kvnaust-recyclebin.html` + `bingo-categories.json`) is **GPL-3.0**. Fork it, host it, mod it, run it offline; do whatever you want. No attribution required to KVN AUST or to us, though it'd be cool of you.
+The game tool in this repo (`kvnaust-recyclebin.html` + `bingo-categories.json`) is **AGPL-3.0**. Fork it, host it, mod it, run it offline; do whatever you want. No attribution required to KVN AUST or to us, though it'd be cool of you.
 
 **We actively encourage you to run it locally.** The whole tool is one HTML file. Drop it on a thumb drive, host it on your own server, embed it in a side project. Go nuts. You don't need us, and we don't want you to feel like you do.
 
 **The only reason to play on [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) is if you want the community layer:** cloud save across devices, leaderboards, player profiles, multiplayer co-watching, discovery pages, daily challenges, season events. We pay for that hosting out of our own pocket because we think it's fun.
 
-**No ads. No paywalls. No tracking pixels. No "premium" tier. No "donate to unlock." No monetization. Not now, not ever.** If we ever change our minds, the offline copy in this repo will keep working forever; that's what GPL-3.0 protects. Pick whichever side suits you.
+**No ads. No paywalls. No tracking pixels. No "premium" tier. No "donate to unlock." No monetization. Not now, not ever.** If we ever change our minds, the offline copy in this repo will keep working forever; that's what AGPL-3.0 protects. Pick whichever side suits you.
 
 ---
 
@@ -500,7 +500,7 @@ The game tool in this repo (`kvnaust-recyclebin.html` + `bingo-categories.json`)
 
 > **[Play YouTube's Recycle Bin at kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/)**, always up to date, cloud save, community leaderboard, and more.
 
-The hosted version (wrapper v7.17.0) wraps the same HTML (v7.22.0) from this repo with exclusive features:
+The hosted version (wrapper v7.26.0) wraps the same HTML (v7.23.0) from this repo with exclusive features:
 
 | Feature | Hosted | Standalone |
 |:--------|:------:|:----------:|
@@ -528,7 +528,7 @@ The hosted version (wrapper v7.17.0) wraps the same HTML (v7.22.0) from this rep
 | **Weather-FX + FalconReach**: Live weather + bottom `FooterBasin` (`SONDER RIG #01`) and live visitor map drawer inside the dismissable footer (`Show Footer` recall) | Yes | No |
 | **[OpenAPI Spec](https://kvnaust.falcontechnix.com/openapi.json)**: full API documentation | Yes | No |
 | **Update etiquette** (wrapper 7.15.5+): signed-in sessions get a dismissible "new version" toast instead of a forced reload, and "Later" is remembered per version | Yes | n/a |
-| **[🦫 Go backend](CHANGELOG.md#700--2026-05-03--the-go-rewrite)** (v7.0.0), single static binary replaces 28 PHP files. p50 latency ~10× lower, hardened systemd sandbox, structured JSON logs. Same URLs, same DB, same response shapes. Wrapper source is proprietary; **none of this affects the standalone download**: that's still GPL-3.0 HTML. | Yes | No |
+| **[🦫 Go backend](CHANGELOG.md#700--2026-05-03--the-go-rewrite)** (v7.0.0), single static binary replaces 28 PHP files. p50 latency ~10× lower, hardened systemd sandbox, structured JSON logs. Same URLs, same DB, same response shapes. Wrapper source is proprietary; **none of this affects the standalone download**: that's still AGPL-3.0 HTML. | Yes | No |
 
 ### Offline / Standalone
 
@@ -653,5 +653,5 @@ The spinner reads the map's tables directly, so a lead only needs to land in the
 ---
 
 <p align="center">
-  <sub>GPL-3.0 | <a href="https://github.com/sworrl/KVN_AUST">GitHub</a> | <a href="https://kvnaust.falcontechnix.com/">Play Now</a> | <a href="https://nbvs.falcontechnix.com/">NBVS</a> | <a href="FORMAT-MAP.md">Format Map</a> | <a href="RECORDS.md">All Records</a> | <a href="SOLVED_MYSTERIES.md">Solved Mysteries</a> | <a href="DISCORD_INTEGRATION.md">Discord</a> | <a href="CHANGELOG.md">Game Changelog</a> | <a href="WRAPPER_CHANGELOG.md">Wrapper Changelog</a></sub>
+  <sub>AGPL-3.0 | <a href="https://github.com/sworrl/KVN_AUST">GitHub</a> | <a href="https://kvnaust.falcontechnix.com/">Play Now</a> | <a href="https://nbvs.falcontechnix.com/">NBVS</a> | <a href="FORMAT-MAP.md">Format Map</a> | <a href="RECORDS.md">All Records</a> | <a href="SOLVED_MYSTERIES.md">Solved Mysteries</a> | <a href="DISCORD_INTEGRATION.md">Discord</a> | <a href="CHANGELOG.md">Game Changelog</a> | <a href="WRAPPER_CHANGELOG.md">Wrapper Changelog</a></sub>
 </p>
