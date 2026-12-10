@@ -1353,8 +1353,8 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       <span id="wheelSlotCount" style="font-size:.65rem;color:var(--muted)"></span>
       <div id="wheelLegend" class="wheel-legend"><span><b style="background:#2ecc71"></b>Numbered</span><span><b style="background:#3498db"></b>Keyphrase</span><span><b style="background:#9b59b6"></b>Extension</span><span><b style="background:#e67e22"></b>Date</span><span><b style="background:#f1c40f"></b>Ancient</span><span><b style="background:#e74c3c"></b>Special</span></div>
     </div>
-    <div class="wheel-container" data-wfx-circle>
-      <div class="wheel-pointer" id="wheelPointer"><svg width="40" height="44" viewBox="0 0 40 44">
+    <div class="wheel-container">
+      <div class="wheel-pointer" id="wheelPointer" data-wfx-triangle><svg width="40" height="44" viewBox="0 0 40 44">
   <defs>
     <linearGradient id="ptrGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#666"/><stop offset="40%" stop-color="#333"/><stop offset="100%" stop-color="#111"/></linearGradient>
     <linearGradient id="ptrInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--pointer-inner,#444)" stop-opacity=".5"/><stop offset="100%" stop-color="var(--pointer-inner,#222)" stop-opacity=".2"/></linearGradient>
@@ -1363,7 +1363,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
   <polygon points="20,40 5,3 35,3" fill="url(#ptrInner)" id="ptrInnerFill"/>
   <polygon points="20,36 8,5 20,1" fill="rgba(255,255,255,.1)"/>
 </svg></div>
-      <canvas id="wheelCanvas" width="800" height="800"></canvas>
+      <canvas id="wheelCanvas" width="800" height="800" data-wfx-circle></canvas>
       <button class="spin-btn" id="spinBtn" onclick="spinWheel()" data-wfx-circle><img id="spinAvatar" alt="SPIN"></button>
       <div class="spin-label" id="spinLabel"><span class="sdi active" id="sdiCW">↻</span><span class="spin-text">SPIN</span><span class="sdi" id="sdiCCW">↺</span></div>
     </div>
@@ -4231,7 +4231,7 @@ function ytSearchUrl(q){return'https://www.youtube.com/results?search_query='+en
 function showResult(){
   finalString=buildFinalString(chosenNumber);
   resultDork=0;updateDorkChips();
-  renderResultPill();updateEraChip();
+  renderResultPill();updateEraChip();updateReRandButtons();
   resetTracker();
   setTimeout(browseResults,200);
   saveGameState();
@@ -4711,8 +4711,9 @@ let shuffleAnimRunning=false;
 const SHUFFLE_CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-';
 const SHUFFLE_COLORS=['#e74c3c','#f39c12','#2ecc71','#3498db','#9b59b6','#e91e63','#00bcd4','#ff5722','#ffeb3b','#8bc34a','#fff','#4fc3f7'];
 
-function generateFinalNumber(){
-  const f=chosenFormat;
+function generateFinalNumber(fmt){
+  const f=fmt||chosenFormat;
+  if(!f)return'';
   if(f.sp==='date')return randDate(f.minY,f.maxY,f.style);
   if(f.sp==='shortdate')return randShortDate(f.minY,f.maxY,f.yr4);
   if(f.sp==='monthdate')return randMonthDate(f.minY,f.maxY,f.mo);
@@ -4724,19 +4725,68 @@ function generateFinalNumber(){
   return'';
 }
 
-function buildFinalString(num){
-  const f=chosenFormat;
+function buildFinalString(num,fmt){
+  const f=fmt||chosenFormat;
+  if(!f)return'';
   if(f.sp==='multi')return String(num);
   return f.sp==='static'?f.tpl:f.tpl.replace('{V}',num);
 }
 
+function pickAlternateFormat(excludeLabel){
+  let pool=[...selectedFormats].map(i=>formats[i]).filter(f=>f&&!f.isPenalty&&f.label!==excludeLabel);
+  if(!pool.length)pool=formats.filter(f=>f&&!f.isPenalty&&f.label!==excludeLabel);
+  if(!pool.length)return null;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function updateReRandButtons(){
+  const isStatic=!!(chosenFormat&&chosenFormat.sp==='static');
+  const b1=document.querySelector('#vtBtnRow .rerand-btn');
+  const b2=document.querySelector('.vt-actions-bar .save-rerand');
+  if(b1){
+    b1.textContent=isStatic?'Roll New Format':'Re-Randomize';
+    if(isStatic)b1.title='Fixed search phrase (no variable digits) - rolls a new format';
+    else b1.removeAttribute('title');
+  }
+  if(b2){
+    b2.textContent=isStatic?'Save & New Format':'Save & Re-randomize';
+    if(isStatic)b2.title='Fixed search phrase (no variable digits) - rolls a new format';
+    else b2.removeAttribute('title');
+  }
+}
+
 function animatedReRandomize(callback){
   if(!chosenFormat||shuffleAnimRunning)return;
-  if(reduceMotionOn()){const nn=generateFinalNumber();chosenNumber=nn;finalString=buildFinalString(nn);renderResultPill();updateEraChip();if(callback)callback();return}
+  let nextFmt=chosenFormat;
+  let rolledNewFmt=false;
+  if(chosenFormat.sp==='static'){
+    const alt=pickAlternateFormat(chosenFormat.label);
+    if(!alt){
+      showToast('Fixed format (only 1 selected) - enable more formats to re-roll','warn');
+      return;
+    }
+    nextFmt=alt;
+    rolledNewFmt=true;
+  }
+  let newNum=generateFinalNumber(nextFmt);
+  let target=buildFinalString(newNum,nextFmt);
+  if(!rolledNewFmt){
+    for(let tries=0;tries<8&&target===finalString;tries++){
+      newNum=generateFinalNumber(nextFmt);
+      target=buildFinalString(newNum,nextFmt);
+    }
+  }
+  const commit=()=>{
+    chosenFormat=nextFmt;
+    chosenNumber=newNum;
+    finalString=target;
+    resultDork=0;updateDorkChips();
+    renderResultPill();updateEraChip();updateReRandButtons();
+    saveGameState();
+  };
+  if(reduceMotionOn()){commit();if(callback)callback(rolledNewFmt);return}
   shuffleAnimRunning=true;
   const pill=document.getElementById('resultPill');
-  const newNum=generateFinalNumber();
-  const target=buildFinalString(newNum);
   const dur=3000;
   const t0=performance.now();
   const len=Math.max(target.length,finalString.length,8);
@@ -4768,13 +4818,11 @@ function animatedReRandomize(callback){
       requestAnimationFrame(frame);
     }else{
       // Final: set clean text
-      chosenNumber=newNum;
-      finalString=target;
-      renderResultPill();updateEraChip();
+      commit();
       pill.style.borderColor='';
       shuffleAnimRunning=false;
       playWinSound();
-      if(callback)callback();
+      if(callback)callback(rolledNewFmt);
     }
   }
 
@@ -4783,7 +4831,7 @@ function animatedReRandomize(callback){
   requestAnimationFrame(frame);
 }
 
-function reRandomize(){animatedReRandomize(()=>{showToast('Re-randomized!');browseResults();})}
+function reRandomize(){animatedReRandomize((rolledNew)=>{showToast(rolledNew?`Fixed phrase -> rolled ${chosenFormat.label}`:'Re-randomized!');browseResults();})}
 
 function openPillEditor(){
   const f=chosenFormat;
@@ -4909,7 +4957,7 @@ function saveAndReRandomize(){
   clearVtLink();resetTracker();
   // Stay on result screen - just re-roll the number
   if(!chosenFormat){showToast('No format selected','warn');return}
-  animatedReRandomize(()=>{showToast('Saved! Re-randomized');browseResults();});
+  animatedReRandomize((rolledNew)=>{showToast(rolledNew?`Saved! Rolled ${chosenFormat.label}`:'Saved! Re-randomized');browseResults();});
 }
 function saveAndEnd(){
   const round=makeRound();
@@ -6801,6 +6849,7 @@ function renderResultPill(){
     const parts=chosenFormat.tpl.split('{V}');
     p.innerHTML=esc(parts[0])+'<span class="rp-var">'+esc(String(chosenNumber))+'</span>'+esc(parts[1]||'');
   }else p.textContent=finalString;
+  updateReRandButtons();
 }
 function updateEraChip(){
   const wrap=document.getElementById('resultMeta'),el=document.getElementById('eraChip');
