@@ -1273,8 +1273,32 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 .gb-players{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .gb-player{background:#1d1d30;border:1px solid #323250;border-radius:999px;padding:3px 10px;font-size:.68rem;display:inline-flex;align-items:center;gap:5px}
 .gb-player.won{border-color:#ffd700;color:#ffd700;font-weight:800}
+/* ── Quick Randomizer (game-free mode) ── */
+.fr-overlay{position:fixed;inset:0;z-index:620;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.fr-overlay.open{display:flex}
+.fr-modal{background:linear-gradient(145deg,var(--card),var(--surface));border:1px solid var(--border);border-radius:16px;padding:20px 22px;width:620px;max-width:95vw;max-height:88vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.72);color:var(--text)}
+.fr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.fr-head h3{margin:0;font-size:1.04rem;font-weight:800;color:#fff}
+.fr-close{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#ccc;width:28px;height:28px;border-radius:8px;font-size:1.05rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fr-close:hover{background:rgba(255,255,255,.15);color:#fff}
+.fr-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.fr-pill{background:var(--card2);border:1px solid #32324c;color:#aab;border-radius:999px;padding:4px 10px;font-size:.66rem;font-weight:700;cursor:pointer;transition:all .14s}
+.fr-pill:hover{border-color:#5a5a85;color:#fff}
+.fr-pill.active{border-color:var(--accent);background:rgba(231,76,60,.16);color:#fff}
+.fr-result{background:#0b0b14;border:1.5px solid #2e2e4a;border-radius:12px;padding:14px 16px;margin:10px 0;text-align:center}
+.fr-query{font-family:'Space Mono',monospace;font-size:1.25rem;font-weight:700;color:#fff;word-break:break-word;cursor:pointer;padding:4px 0}
+.fr-meta{font-size:.68rem;color:#8e94aa;margin-top:4px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.fr-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.fr-btn{background:var(--card2);border:1px solid #3a3a58;color:#e4e7f2;padding:7px 13px;border-radius:8px;font-size:.73rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .14s}
+.fr-btn:hover{border-color:#686898;color:#fff}
+.fr-btn.primary{background:linear-gradient(135deg,#3498db,#1f618d);border-color:#3498db;color:#fff}
+.fr-btn.yt{background:#c4302b;border-color:#c4302b;color:#fff}
+.fr-batch{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:7px 10px}
+.fr-row-q{font-family:'Space Mono',monospace;font-size:.78rem;color:#eef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.fr-row-lbl{font-size:.62rem;color:#7e9cd8;flex-shrink:0}
 </style>
-<script type="application/json" id="app-version-data">{"version":"7.23.0","build":"2026-12-09T22:00:00"}</script>
+<script type="application/json" id="app-version-data">{"version":"7.24.0","build":"2026-12-09T22:55:00"}</script>
 </head>
 <body>
 
@@ -1338,8 +1362,9 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       <a href="https://docs.google.com/document/d/1mV5PhumaIJ8mtH8XmohqXkk5fjK_HlqcineMccPQm5A/edit?tab=t.0" target="_blank" rel="noopener" data-wfx-pill style="display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.03em;color:#ffd166;background:rgba(241,196,15,.1);border:1px solid rgba(241,196,15,.38);text-decoration:none;margin-bottom:2px">Officially listed &amp; endorsed by KVN AUST</a>
       <button class="start-btn ng-pulse" onclick="startGame()" data-wfx-pill>&#x25B6; NEW GAME</button>
       <button class="start-btn" id="lbRainbowBtn" onclick="showRecords()" data-wfx-pill style="background:linear-gradient(135deg,#e74c3c,#f39c12,#e74c3c);background-size:200% 200%;animation:titleGradientShift 4s ease-in-out infinite;color:#fff;font-size:.8rem;padding:7px 20px;margin-top:2px;text-shadow:0 1px 3px rgba(0,0,0,.5)">&#x1F3C6; Community Leaderboard</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px">
+      <div id="startModeRow" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px">
         <button class="start-btn" id="groupBingoStartBtn" onclick="openGroupBingo()" data-wfx-pill style="background:linear-gradient(135deg,#2ecc71,#1e8449);color:#fff;font-size:.78rem;padding:8px 18px">Group Bingo</button>
+        <button class="start-btn" id="freeRandStartBtn" onclick="openFreeRandomizer()" data-wfx-pill style="background:linear-gradient(135deg,#3498db,#1f618d);color:#fff;font-size:.78rem;padding:8px 18px">Quick Randomizer</button>
         <button class="start-btn" id="kvnVideosBtn" onclick="toggleKvnVideos()" data-wfx-pill style="background:linear-gradient(135deg,#c4302b,#8b1a1a);color:#fff;font-size:.78rem;padding:8px 18px;position:relative">KVN's Recycle Bin Videos<span id="kvnVideosNewDot" style="display:none;position:absolute;top:-4px;right:-4px;background:#fff;color:#c0392b;font-size:.55rem;font-weight:900;letter-spacing:.04em;padding:2px 6px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.4)" data-wfx-ignore>NEW</span></button>
       </div>
       <div class="game-setup" id="gameSetup" data-wfx-surface style="margin-top:4px;padding:7px 12px;border:1px solid #2a2a3e;border-radius:8px;background:rgba(20,20,32,.55);max-width:380px;width:100%;display:flex;flex-direction:column;gap:4px;font-size:.7rem;color:#aab">
@@ -1793,6 +1818,54 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
     <div id="psLoadMoreWrap" style="display:none;padding:10px 16px;text-align:center;border-top:1px solid #1a1a2e">
       <button class="s-btn primary" onclick="psSearch(true)" id="psLoadMoreBtn" style="padding:6px 24px">Load 50 More</button>
       <div id="psLoadedCount" style="font-size:.62rem;color:#444;margin-top:4px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK RANDOMIZER MODAL (game-free mode) -->
+<div class="fr-overlay" id="freeRandOverlay" onclick="if(event.target===this)closeFreeRandomizer()">
+  <div class="fr-modal" role="dialog" aria-modal="true" aria-label="Quick Randomizer" data-wfx-surface>
+    <div class="fr-head">
+      <h3>Quick Randomizer (Game-Free Mode)</h3>
+      <button class="fr-close" type="button" onclick="closeFreeRandomizer()" aria-label="Close Quick Randomizer">&times;</button>
+    </div>
+    <div style="font-size:.7rem;color:#8e94aa;margin-bottom:10px">Roll instant search queries across 475 formats without starting a game, wheel spin, or bingo card.</div>
+    <div class="fr-pills" id="frCatPills">
+      <button type="button" class="fr-pill active" data-cat="all" onclick="setFreeRandCat('all')">All</button>
+      <button type="button" class="fr-pill" data-cat="numbered" onclick="setFreeRandCat('numbered')">Numbered</button>
+      <button type="button" class="fr-pill" data-cat="keyphrase" onclick="setFreeRandCat('keyphrase')">Keyphrases</button>
+      <button type="button" class="fr-pill" data-cat="extension" onclick="setFreeRandCat('extension')">Extensions</button>
+      <button type="button" class="fr-pill" data-cat="date" onclick="setFreeRandCat('date')">Date-Based</button>
+      <button type="button" class="fr-pill" data-cat="ancient" onclick="setFreeRandCat('ancient')">Ancient YT</button>
+      <button type="button" class="fr-pill" data-cat="special" onclick="setFreeRandCat('special')">Special</button>
+    </div>
+    <div class="fr-pills" id="frYearPills">
+      <button type="button" class="fr-pill active" data-yr="0" onclick="setFreeRandYear(0)">Any Year</button>
+      <button type="button" class="fr-pill" data-yr="2008" onclick="setFreeRandYear(2008)">before:2008</button>
+      <button type="button" class="fr-pill" data-yr="2012" onclick="setFreeRandYear(2012)">before:2012</button>
+      <button type="button" class="fr-pill" data-yr="2016" onclick="setFreeRandYear(2016)">before:2016</button>
+      <button type="button" class="fr-pill" data-yr="2020" onclick="setFreeRandYear(2020)">before:2020</button>
+    </div>
+    <div class="fr-result">
+      <div class="fr-query" id="frCurrentQuery" title="Click to copy" onclick="copyFreeRandQuery()">--</div>
+      <div class="fr-meta">
+        <span id="frFormatLabel">Format: --</span>
+        <span id="frPoolCount"></span>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-btn primary" onclick="rollFreeSingle()">Roll Random</button>
+      <button type="button" class="fr-btn" onclick="rollFreeBatch(5)">Roll 5 Batch</button>
+      <button type="button" class="fr-btn" onclick="copyFreeRandQuery()">Copy Query</button>
+      <a class="fr-btn yt" id="frYtLink" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+    </div>
+    <div id="frBatchWrap" style="display:none;margin-top:10px">
+      <div style="font-size:.66rem;font-weight:700;color:#8e94aa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Batch Results</div>
+      <div class="fr-batch" id="frBatchList"></div>
+    </div>
+    <div id="frHistoryWrap" style="display:none;margin-top:10px">
+      <div style="font-size:.66rem;font-weight:700;color:#8e94aa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Recent Rolls</div>
+      <div class="fr-batch" id="frHistoryList"></div>
     </div>
   </div>
 </div>
@@ -4979,6 +5052,96 @@ function animatedReRandomize(callback){
 
 function reRandomize(){animatedReRandomize((rolledNew)=>{showToast(rolledNew?`Fixed phrase -> rolled ${chosenFormat.label}`:'Re-randomized!');browseResults();})}
 
+// ─── Quick Randomizer (game-free standalone mode) ──────────────────────────────
+let freeRandCat='all',freeRandYear=0,freeRandQuery='',freeRandHistory=[];
+function getFreeRandPool(){
+  const src=(formats&&formats.length)?formats:ALL_FORMATS;
+  const list=src.filter(f=>f&&!f.isPenalty&&(freeRandCat==='all'||f.sec===freeRandCat));
+  return list.length?list:src.filter(f=>f&&!f.isPenalty);
+}
+function rollFormatSample(fmt){
+  const f=fmt||getFreeRandPool()[0];
+  if(!f)return{query:'',label:'',sec:''};
+  const num=generateFinalNumber(f);
+  const raw=buildFinalString(num,f);
+  const query=freeRandYear?(raw+' before:'+freeRandYear):raw;
+  return{query,label:f.label||raw,sec:f.sec||'special'};
+}
+function openFreeRandomizer(){
+  const ov=document.getElementById('freeRandOverlay');
+  if(!ov)return;
+  ov.classList.add('open');
+  if(!freeRandQuery)rollFreeSingle();
+}
+function closeFreeRandomizer(){
+  document.getElementById('freeRandOverlay')?.classList.remove('open');
+}
+function setFreeRandCat(cat){
+  freeRandCat=cat||'all';
+  document.querySelectorAll('#frCatPills .fr-pill').forEach(b=>b.classList.toggle('active',b.dataset.cat===freeRandCat));
+  rollFreeSingle();
+}
+function setFreeRandYear(yr){
+  freeRandYear=parseInt(yr,10)||0;
+  document.querySelectorAll('#frYearPills .fr-pill').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.yr,10)===freeRandYear));
+  rollFreeSingle();
+}
+function _renderFreeHistory(){
+  const wrap=document.getElementById('frHistoryWrap'),list=document.getElementById('frHistoryList');
+  if(!wrap||!list)return;
+  if(!freeRandHistory.length){wrap.style.display='none';return;}
+  wrap.style.display='';
+  list.innerHTML=freeRandHistory.map((item,i)=>`<div class="fr-row"><span class="fr-row-q" title="${esc(item.label)}">${esc(item.query)}</span><span class="fr-row-lbl">${esc(item.label)}</span><button type="button" class="fr-btn" style="padding:4px 8px;font-size:.64rem" onclick="copyTextQuick(${i})">Copy</button><a class="fr-btn yt" style="padding:4px 8px;font-size:.64rem" href="${ytSearchUrl(item.query)}" target="_blank" rel="noopener">YT</a></div>`).join('');
+}
+function copyTextQuick(idx){
+  const item=freeRandHistory[idx];if(!item)return;
+  navigator.clipboard.writeText(item.query).then(()=>showToast('Copied: '+item.query)).catch(()=>{});
+}
+function rollFreeSingle(){
+  const pool=getFreeRandPool();
+  if(!pool.length){showToast('Formats still loading...','warn');return;}
+  const f=pool[Math.floor(Math.random()*pool.length)];
+  const r=rollFormatSample(f);
+  freeRandQuery=r.query;
+  const qEl=document.getElementById('frCurrentQuery');if(qEl)qEl.textContent=r.query;
+  const lEl=document.getElementById('frFormatLabel');if(lEl)lEl.textContent='Format: '+r.label+' ('+r.sec+')';
+  const pEl=document.getElementById('frPoolCount');if(pEl)pEl.textContent=pool.length+' formats in pool';
+  const aEl=document.getElementById('frYtLink');if(aEl)aEl.href=ytSearchUrl(r.query);
+  freeRandHistory.unshift(r);
+  if(freeRandHistory.length>10)freeRandHistory.length=10;
+  _renderFreeHistory();
+}
+let freeRandBatch=[];
+function copyFreeBatchItem(idx){
+  const item=freeRandBatch[idx];if(!item)return;
+  navigator.clipboard.writeText(item.query).then(()=>showToast('Copied: '+item.query)).catch(()=>{});
+}
+function rollFreeBatch(count){
+  const pool=getFreeRandPool();
+  if(!pool.length){showToast('Formats still loading...','warn');return;}
+  const n=count||5,batch=[];
+  for(let i=0;i<n;i++){
+    const f=pool[Math.floor(Math.random()*pool.length)];
+    batch.push(rollFormatSample(f));
+  }
+  freeRandBatch=batch;
+  const wrap=document.getElementById('frBatchWrap'),list=document.getElementById('frBatchList');
+  if(wrap&&list){
+    wrap.style.display='';
+    list.innerHTML=batch.map((item,i)=>`<div class="fr-row"><span class="fr-row-q">${esc(item.query)}</span><span class="fr-row-lbl">${esc(item.label)}</span><button type="button" class="fr-btn" style="padding:4px 8px;font-size:.64rem" onclick="copyFreeBatchItem(${i})">Copy</button><a class="fr-btn yt" style="padding:4px 8px;font-size:.64rem" href="${ytSearchUrl(item.query)}" target="_blank" rel="noopener">YT</a></div>`).join('');
+  }
+  if(batch[0]){
+    freeRandQuery=batch[0].query;
+    const qEl=document.getElementById('frCurrentQuery');if(qEl)qEl.textContent=batch[0].query;
+    const lEl=document.getElementById('frFormatLabel');if(lEl)lEl.textContent='Format: '+batch[0].label+' ('+batch[0].sec+')';
+    const aEl=document.getElementById('frYtLink');if(aEl)aEl.href=ytSearchUrl(batch[0].query);
+  }
+}
+function copyFreeRandQuery(){
+  if(!freeRandQuery)return;
+  navigator.clipboard.writeText(freeRandQuery).then(()=>showToast('Copied query!')).catch(()=>{});
+}
+
 function openPillEditor(){
   const f=chosenFormat;
   if(!f||f.sp!=='date'){copyResult();return;}
@@ -7204,6 +7367,8 @@ async function shareResultCard(){
 document.addEventListener('keydown',e=>{
   const inInput=document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='SELECT';
   if((e.key==='r'||e.key==='R')&&!inInput&&currentScreen==='summary-screen'&&!e.ctrlKey)newSession();
+  const frOpen=document.getElementById('freeRandOverlay')?.classList.contains('open');
+  if(frOpen&&!inInput&&(e.key===' '||e.key==='r'||e.key==='R')){e.preventDefault();rollFreeSingle();return;}
   if(e.ctrlKey&&e.key==='Enter'&&currentScreen==='wheel-screen'&&!spinning){e.preventDefault();spinWheel()}
   if((e.key===' '||e.key==='Enter')&&currentScreen==='number-screen'&&!inInput){e.preventDefault();generateNumber()}
   // Prevent spacebar from activating focused buttons on other screens (which could trigger sounds)
@@ -7231,6 +7396,7 @@ document.addEventListener('keydown',e=>{
     if(document.getElementById('recordsOverlay').classList.contains('open'))closeRecords();
     if(document.getElementById('kvnVideosPanel')?.classList.contains('open'))toggleKvnVideos();
     if(document.getElementById('groupBingoOverlay')?.classList.contains('open'))closeGroupBingo();
+    if(document.getElementById('freeRandOverlay')?.classList.contains('open'))closeFreeRandomizer();
     if(document.getElementById('creditsOverlay').classList.contains('open'))closeCredits();
     const findDetail=document.querySelector('.rec-find-detail');if(findDetail)findDetail.remove();
   }
@@ -7950,9 +8116,9 @@ scheduleFitActiveScreen();
 </div>
 <script type="application/json" id="app-manifest">
 {
-  "version": "7.23.0",
-  "build": "2026-12-09T22:00:00",
-  "changelog": "Settings modal overhaul, built-in Obsidian/CRT/Archive Gold app themes, fixed per-URL image cache keys, hosted shim preset mount slots, AGPL-3.0 relicense.",
+  "version": "7.24.0",
+  "build": "2026-12-09T22:55:00",
+  "changelog": "Added game-free Quick Randomizer mode (single and 5-batch rolls across categories and era filters), Settings modal overhaul, AGPL-3.0 relicense.",
   "repo": "https://github.com/sworrl/KVN_AUST",
   "live": "https://kvnaust.falcontechnix.com/kvnaust-recyclebin.html"
 }
