@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Sonder: a free game tool for KVN AUST's YouTube Recycle Bin. 475 format spinner (KVN Map 5.0 + Discord leads), bingo card with Lose-a-Space penalty, Deep Dive mode, achievements, video gallery, and community leaderboard. Find zero-view YouTube videos. GPL-3.0, no ads.">
+<meta name="description" content="Sonder: officially listed and endorsed by KVN AUST for YouTube's Recycle Bin. 475 format spinner (KVN Map 5.0 + Discord leads), solo and Group Bingo, Gem Score sorting, and community zero-view leaderboard. GPL-3.0, no ads.">
 <meta name="keywords" content="KVN AUST, YouTube Recycle Bin, zero view videos, YouTube hidden videos, recycle bin map, format map, default filename search, KVNAUST, MingKasterMK, bingo, spinner, deep dive, achievements, leaderboard, zero view finder">
 <meta name="author" content="Justin / @Chegnus / FalconTechnix">
 <meta name="robots" content="index, follow">
@@ -22,14 +22,14 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sonder (for KVN AUST's YouTube Recycle Bin)">
-<meta property="og:description" content="A tool for the videos no one ever watched. 475 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard. Free, GPL-3.0, no ads.">
+<meta property="og:description" content="Officially listed and endorsed by KVN AUST. 475 formats (Map 5.0 + Discord leads), Group Bingo, 5-factor Gem Score sorting, and community zero-view leaderboard.">
 <meta property="og:url" content="https://kvnaust.falcontechnix.com/">
 <meta property="og:site_name" content="FalconTechnix">
 <meta property="og:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.0">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sonder (for KVN AUST's YouTube Recycle Bin)">
-<meta name="twitter:description" content="A tool for the videos no one ever watched. 475 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard.">
+<meta name="twitter:description" content="Officially listed and endorsed by KVN AUST. 475 formats (Map 5.0 + Discord leads), Group Bingo, 5-factor Gem Score sorting, and community zero-view leaderboard.">
 <meta name="twitter:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.0">
 <meta name="twitter:creator" content="@Chegnus">
 <!-- JSON-LD Structured Data -->
@@ -39,7 +39,7 @@
   "@type": "WebApplication",
   "name": "Sonder (for KVN AUST's YouTube Recycle Bin)",
   "alternateName": "Sonder",
-  "description": "Sonder: a tool for the videos no one ever watched. 475 format spinner (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, community leaderboard, and video gallery. Find zero-view YouTube videos.",
+  "description": "Sonder: officially listed and endorsed by KVN AUST for YouTube's Recycle Bin. 475 format spinner (KVN Map 5.0 + Discord leads), solo and Group Bingo, Gem Score sorting, Deep Dive mode, and community leaderboard.",
   "url": "https://kvnaust.falcontechnix.com/",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
@@ -1325,6 +1325,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       <img class="big-avatar" id="bigAvatarImg" alt="KVN AUST" data-wfx-circle>
       <h1 title="Click for the Koenig passage that named this tool" onclick="showSonderModal()" style="cursor:help" data-wfx-wordart>Sonder</h1>
       <div class="tagline" style="font-style:italic">for <a href="https://www.youtube.com/@KVNAUST" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">KVN AUST</a>'s YouTube Recycle Bin</div>
+      <a href="https://docs.google.com/document/d/1mV5PhumaIJ8mtH8XmohqXkk5fjK_HlqcineMccPQm5A/edit?tab=t.0" target="_blank" rel="noopener" data-wfx-pill style="display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.03em;color:#ffd166;background:rgba(241,196,15,.1);border:1px solid rgba(241,196,15,.38);text-decoration:none;margin-bottom:2px">Officially listed &amp; endorsed by KVN AUST</a>
       <button class="start-btn ng-pulse" onclick="startGame()" data-wfx-pill>&#x25B6; NEW GAME</button>
       <button class="start-btn" id="lbRainbowBtn" onclick="showRecords()" data-wfx-pill style="background:linear-gradient(135deg,#e74c3c,#f39c12,#e74c3c);background-size:200% 200%;animation:titleGradientShift 4s ease-in-out infinite;color:#fff;font-size:.8rem;padding:7px 20px;margin-top:2px;text-shadow:0 1px 3px rgba(0,0,0,.5)">&#x1F3C6; Community Leaderboard</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px">
@@ -7128,7 +7129,7 @@ async function shareResultCard(){
   if(fmtLabel)svg+=`<text x="${W/2}" y="264" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#7e9cd8">format: ${xml(fmtLabel)}</text>`;
   if(topSummary)svg+=`<text x="${W/2}" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#2ecc71">top hit: ${xml(topSummary)}</text>`;
   if(chipTxt)svg+=`<text x="${W/2}" y="324" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f1c40f">${xml(chipTxt)}</text>`;
-  svg+=`<text x="${W/2}" y="${H-28}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#687290">kvnaust.falcontechnix.com &#183; @KVNAUST</text></svg>`;
+  svg+=`<text x="${W/2}" y="${H-28}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#687290">kvnaust.falcontechnix.com &#183; Officially listed by @KVNAUST</text></svg>`;
   try{
     const img=new Image();
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
