@@ -25,12 +25,12 @@
 <meta property="og:description" content="A tool for the videos no one ever watched. 475 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard. Free, GPL-3.0, no ads.">
 <meta property="og:url" content="https://kvnaust.falcontechnix.com/">
 <meta property="og:site_name" content="FalconTechnix">
-<meta property="og:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png">
+<meta property="og:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.0">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sonder (for KVN AUST's YouTube Recycle Bin)">
 <meta name="twitter:description" content="A tool for the videos no one ever watched. 475 formats (KVN Map 5.0 + Discord leads), bingo with Lose-a-Space penalty, achievements, Deep Dive mode, and community leaderboard.">
-<meta name="twitter:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png">
+<meta name="twitter:image" content="https://kvnaust.falcontechnix.com/screenshots/social-preview.png?v=7.22.0">
 <meta name="twitter:creator" content="@Chegnus">
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -2790,59 +2790,113 @@ function startGame(){
   pickBingoCategories();
   buildBingoFromPicked();
   updateBingoBtn();
+  saveGameState();
   showBingoFlash();
+}
+
+function buildAnchoredBingoSnapshot(){
+  if(!bingoPicked)return null;
+  return{
+    gameId:currentGameId,
+    picked:bingoPicked,
+    state:Array.isArray(bingoState)?[...bingoState]:Array(25).fill(false),
+    freeSpace:!!setupFreeSpace,
+    blackout:!!setupBlackout,
+    won:!!bingoWinShown,
+    stamps:Array.isArray(gameStamps)?[...gameStamps]:undefined,
+    groupRoomCode:(gbRoom&&gbRoom.code)?gbRoom.code:null,
+    updatedAt:Date.now()
+  };
+}
+function buildAnchoredGroupSnapshot(){
+  if(!gbRoom)return null;
+  return{
+    code:gbRoom.code,
+    mode:gbRoom.mode,
+    blackout:!!gbRoom.blackout,
+    free_space:!!gbRoom.free_space,
+    host_name:gbRoom.host_name||'',
+    board:gbRoom.board||null,
+    state:Array.isArray(gbRoom.state)?gbRoom.state:[],
+    winner:gbRoom.winner||'',
+    players:Array.isArray(gbRoom.players)?gbRoom.players:[],
+    updatedAt:Date.now()
+  };
 }
 
 function saveGameToHistory(){
   if(!sessionRounds.length)return;
-  clearGameState();
-  const games=getAllGames();games.unshift({id:currentGameId,date:new Date().toISOString(),rounds:sessionRounds});
+  const games=getAllGames();
+  games.unshift({
+    id:currentGameId,
+    date:new Date().toISOString(),
+    rounds:sessionRounds,
+    bingo:buildAnchoredBingoSnapshot(),
+    groupBingo:buildAnchoredGroupSnapshot()
+  });
   if(games.length>50)games.length=50;saveAllGames(games);
+  clearGameState();
   // Theme rotation counter: ≥2 saved games triggers a new theme on next startGame
   themeGamesSinceAssigned++;saveWheelTheme();
 }
 
 function startNextRound(){wheelAngle=0;chosenFormat=null;chosenNumber=null;finalString='';maxReachedIdx=1;currentSearchVideos=[];showScreen('wheel-screen');pickWheelFormats();drawWheel();resetPointer()}
 function resetPointer(){const ptr=document.getElementById('wheelPointer');if(ptr){ptr.classList.remove('locked');ptr.style.animation='';ptr.style.top='';ptr.style.setProperty('--pointer-glow','transparent');ptr.style.setProperty('--pointer-inner','#444');const svg=ptr.querySelector('svg');if(svg)svg.style.transform='';void ptr.offsetHeight;ptr.style.animation='pointerIdle 2s ease-in-out infinite'}const pf=document.getElementById('ptrFill');if(pf)pf.setAttribute('stroke','#888');tickerAngle=0;tickerVelocity=0;}
-function newSession(){clearGameState();sessionRounds=[];currentGameId=null;wheelAngle=0;chosenFormat=null;chosenNumber=null;finalString='';gameActive=false;maxReachedIdx=0;hasSpunOnce=false;document.getElementById('wheelTop').style.display='';resetTracker();showFooter();showScreen('start-screen')}
+function newSession(){clearGameState();try{localStorage.removeItem('kvn_bingo_state')}catch{}sessionRounds=[];currentGameId=null;wheelAngle=0;chosenFormat=null;chosenNumber=null;finalString='';gameActive=false;maxReachedIdx=0;hasSpunOnce=false;document.getElementById('wheelTop').style.display='';resetTracker();showFooter();showScreen('start-screen')}
 
 const GAME_STATE_KEY='kvn_mid_game';
 function saveGameState(){
   if(!gameActive)return;
   try{
-    sessionStorage.setItem(GAME_STATE_KEY,JSON.stringify({
-      gameId:currentGameId,screen:currentScreen,
+    const payload=JSON.stringify({
+      gameId:currentGameId,screen:currentScreen,gameActive:true,
       chosenFormat:chosenFormat,chosenNumber:chosenNumber,finalString:finalString,
       sessionRounds:sessionRounds,usedFormatLabels:[...usedFormats],savedAt:Date.now(),
+      setupFreeSpace:!!setupFreeSpace,setupBlackout:!!setupBlackout,
+      bingo:buildAnchoredBingoSnapshot(),
+      groupBingo:buildAnchoredGroupSnapshot(),
       searchVideos:currentSearchVideos.length?currentSearchVideos:undefined
-    }));
+    });
+    try{localStorage.setItem(GAME_STATE_KEY,payload)}catch{}
+    try{sessionStorage.setItem(GAME_STATE_KEY,payload)}catch{}
   }catch{}
 }
-function clearGameState(){try{sessionStorage.removeItem(GAME_STATE_KEY)}catch{}}
+function clearGameState(){
+  try{localStorage.removeItem(GAME_STATE_KEY)}catch{}
+  try{sessionStorage.removeItem(GAME_STATE_KEY)}catch{}
+}
 function checkResumeGame(){
-  let saved;
-  try{saved=JSON.parse(sessionStorage.getItem(GAME_STATE_KEY)||'null')}catch{}
-  if(!saved||Date.now()-saved.savedAt>86400000){clearGameState();return}
+  if(gameActive||document.getElementById('kvn-resume-modal'))return;
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(GAME_STATE_KEY)||'null')}catch{}
+  if(!saved){try{saved=JSON.parse(sessionStorage.getItem(GAME_STATE_KEY)||'null')}catch{}}
+  if(!saved||Date.now()-(saved.savedAt||0)>7*86400000){clearGameState();return}
   const rounds=saved.sessionRounds?.length||0;
   const fmtLabel=saved.chosenFormat?.label||'';
   const srch=saved.finalString||'';
-  if(!rounds&&!fmtLabel){clearGameState();return}
+  const hasBingo=!!(saved.bingo&&saved.bingo.picked);
+  const daubCount=hasBingo&&Array.isArray(saved.bingo.state)?saved.bingo.state.filter(Boolean).length:0;
+  const gbCode=(saved.groupBingo&&saved.groupBingo.code)||'';
+  const realDaubs=hasBingo?Math.max(0,daubCount-(saved.bingo.freeSpace&&saved.bingo.state?.[12]?1:0)):0;
+  if(!rounds&&!fmtLabel&&realDaubs===0&&!gbCode){clearGameState();return}
   const modal=document.createElement('div');
   modal.id='kvn-resume-modal';
   Object.assign(modal.style,{
-    position:'fixed',inset:'0',background:'rgba(0,0,0,.82)',backdropFilter:'blur(6px)',
+    position:'fixed',inset:'0',background:'rgba(0,0,0,.82)',
     zIndex:'999998',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter,sans-serif'
   });
   modal.innerHTML=`
-  <div style="background:#161625;border:1px solid #2a2a40;border-radius:16px;padding:24px;width:310px;max-width:90vw;
+  <div style="background:#161625;border:1px solid #2a2a40;border-radius:16px;padding:24px;width:320px;max-width:90vw;
       box-shadow:0 20px 60px rgba(0,0,0,.7);color:#eee">
     <div style="text-align:center;margin-bottom:14px">
       <div style="font-size:24px;margin-bottom:4px">&#9889;</div>
       <h2 style="margin:0;font-size:16px;font-weight:700">Unfinished Game</h2>
-      <p style="margin:5px 0 0;font-size:11px;color:#777">Page reloaded mid-game. Pick up where you left off?</p>
+      <p style="margin:5px 0 0;font-size:11px;color:#889">Anchored session saved across reloads, updates, and offline drops.</p>
     </div>
     <div style="background:#0d0d14;border:1px solid #1e1e30;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;display:flex;flex-direction:column;gap:5px">
       <div style="display:flex;justify-content:space-between"><span style="color:#666">Rounds saved</span><span style="font-weight:700">${rounds}</span></div>
+      ${hasBingo?`<div style="display:flex;justify-content:space-between;gap:8px"><span style="color:#666">Bingo board</span><span style="color:#ffd166;font-weight:700">${saved.bingo.won?'BINGO WON':`${daubCount}/25 daubed`}</span></div>`:''}
+      ${gbCode?`<div style="display:flex;justify-content:space-between;gap:8px"><span style="color:#666">Group room</span><span style="color:#a78bfa;font-weight:700">${esc(gbCode)}</span></div>`:''}
       ${fmtLabel?`<div style="display:flex;justify-content:space-between;gap:8px">
         <span style="color:#666;flex-shrink:0">Last format</span>
         <span style="color:#4fc3f7;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(fmtLabel)}</span>
@@ -2863,41 +2917,61 @@ function checkResumeGame(){
   </div>`;
   document.body.appendChild(modal);
   document.getElementById('kvn-resume-btn').onclick=()=>{
-    currentGameId=saved.gameId;
+    const wb=document.getElementById('kvn-welcome-back');if(wb)wb.remove();
+    currentGameId=saved.gameId||Date.now().toString(36);
     sessionRounds=saved.sessionRounds||[];
     usedFormats=new Set(saved.usedFormatLabels||[]);
+    if(typeof saved.setupFreeSpace==='boolean')setupFreeSpace=saved.setupFreeSpace;
+    if(typeof saved.setupBlackout==='boolean')setupBlackout=saved.setupBlackout;
     gameActive=true;hasSpunOnce=true;
     document.getElementById('wheelTop').style.display='none';
-    if(!loadBingoState())pickBingoCategories();
-    buildBingoFromPicked();pickGameStamps();updateBingoBtn();
+    if(saved.bingo&&saved.bingo.picked){
+      bingoPicked=saved.bingo.picked;
+      bingoState=Array.isArray(saved.bingo.state)&&saved.bingo.state.length===25?[...saved.bingo.state]:Array(25).fill(false);
+      if(typeof saved.bingo.freeSpace==='boolean')setupFreeSpace=saved.bingo.freeSpace;
+      if(typeof saved.bingo.blackout==='boolean')setupBlackout=saved.bingo.blackout;
+      bingoWinShown=!!saved.bingo.won;
+      if(Array.isArray(saved.bingo.stamps)&&saved.bingo.stamps.length===25)gameStamps=[...saved.bingo.stamps];
+      else pickGameStamps();
+    }else if(!loadBingoState()){
+      pickBingoCategories();
+      pickGameStamps();
+    }else{
+      pickGameStamps();
+    }
+    buildBingoFromPicked();updateBingoBtn();
+    if(saved.groupBingo&&saved.groupBingo.code){
+      gbRoom=saved.groupBingo;
+      if(typeof saveGroupBingoLocal==='function')saveGroupBingoLocal();
+      if(navigator.onLine&&typeof startGroupBingoStream==='function')startGroupBingoStream(gbRoom.code);
+    }
     genSpinDirHues();autoHideFooter();
     modal.remove();
-    // If reloaded mid-round (format already chosen), restore result screen
+    // If reloaded mid-round (format already chosen), restore result screen and KEEP active snapshot persisted
     if(saved.chosenFormat){
       chosenFormat=saved.chosenFormat;
       chosenNumber=saved.chosenNumber;
-      // Reconstruct finalString if not saved (e.g. reloaded on format/number screen before showResult ran)
       finalString=saved.finalString||(saved.chosenNumber!=null
         ?(chosenFormat.sp==='multi'?String(saved.chosenNumber):chosenFormat.sp==='static'?chosenFormat.tpl:chosenFormat.tpl.replace('{V}',saved.chosenNumber))
         :'');
       maxReachedIdx=4;
-      renderResultPill();updateEraChip();
+      renderResultPill();updateEraChip();updateReRandButtons();
       resetTracker();
-      showScreen('result-screen'); // internally calls saveGameState — clear it after so no phantom resume prompt
-      clearGameState();
+      showScreen('result-screen');
+      saveGameState();
       if(saved.searchVideos?.length){
         currentSearchVideos=saved.searchVideos;
         renderInlineResults();
-      }else{
+      }else if(navigator.onLine){
         setTimeout(browseResults,300);
       }
     } else {
-      startNextRound(); // calls showScreen internally — clear after for same reason
-      clearGameState();
+      startNextRound();
+      saveGameState();
     }
   };
   document.getElementById('kvn-newgame-btn').onclick=()=>{
-    clearGameState();modal.remove();startGame();
+    clearGameState();try{localStorage.removeItem('kvn_bingo_state')}catch{}modal.remove();startGame();
   };
 }
 
@@ -5216,7 +5290,11 @@ function buildBingoFromPicked(){
 }
 
 function saveBingoState(){
-  try{localStorage.setItem('kvn_bingo_state',JSON.stringify({state:bingoState,picked:bingoPicked,gameId:currentGameId}))}catch{}
+  try{
+    const snap=buildAnchoredBingoSnapshot();
+    if(snap)localStorage.setItem('kvn_bingo_state',JSON.stringify(snap));
+  }catch{}
+  if(gameActive)saveGameState();
 }
 
 function loadBingoState(){
@@ -5225,6 +5303,10 @@ function loadBingoState(){
     if(saved&&saved.gameId===currentGameId&&saved.state&&saved.picked){
       bingoState=saved.state;
       bingoPicked=saved.picked;
+      if(typeof saved.freeSpace==='boolean')setupFreeSpace=saved.freeSpace;
+      if(typeof saved.blackout==='boolean')setupBlackout=saved.blackout;
+      if(typeof saved.won==='boolean')bingoWinShown=saved.won;
+      if(Array.isArray(saved.stamps)&&saved.stamps.length===25)gameStamps=[...saved.stamps];
       return true;
     }
   }catch{}
@@ -5292,7 +5374,7 @@ function setDaubColor(c){const[r,g,b]=[parseInt(c.slice(1,3),16),parseInt(c.slic
 function setDaubOpacity(v){const c=document.getElementById('daubColor').value;const[r,g,b]=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];document.documentElement.style.setProperty('--daub',`rgba(${r},${g},${b},${v/100})`);localStorage.setItem('kvn_daub',JSON.stringify({color:c,opacity:+v}))}
 function resetBingoCard(){bingoState=Array(25).fill(false);if(setupFreeSpace)bingoState[12]=true;bingoWinShown=false;buildBingoFromPicked();saveBingoState()}
 function checkBingo(){if(bingoWinShown)return;const s=bingoState;if(setupBlackout){if(s.every(Boolean))triggerBingo(true);return}for(let r=0;r<5;r++)if(s[r*5]&&s[r*5+1]&&s[r*5+2]&&s[r*5+3]&&s[r*5+4]){triggerBingo();return}for(let c=0;c<5;c++)if(s[c]&&s[5+c]&&s[10+c]&&s[15+c]&&s[20+c]){triggerBingo();return}if(s[0]&&s[6]&&s[12]&&s[18]&&s[24]){triggerBingo();return}if(s[4]&&s[8]&&s[12]&&s[16]&&s[20])triggerBingo()}
-function triggerBingo(isBlackout){bingoWinShown=true;const bh=document.querySelector('#bingoWin h1');if(bh)bh.textContent=isBlackout?'BLACKOUT BINGO!':'BINGO!';document.getElementById('easterMsg').textContent=EASTER_EGGS[Math.floor(Math.random()*EASTER_EGGS.length)];document.getElementById('bingoWin').classList.add('show');const mainEl=document.querySelector('.main');mainEl.style.animation='screenShake .6s';setTimeout(()=>mainEl.style.animation='',700);spawnConfetti();playBingoWinSound();markAchievement('bingo');checkAchievements()}
+function triggerBingo(isBlackout){bingoWinShown=true;saveBingoState();const bh=document.querySelector('#bingoWin h1');if(bh)bh.textContent=isBlackout?'BLACKOUT BINGO!':'BINGO!';document.getElementById('easterMsg').textContent=EASTER_EGGS[Math.floor(Math.random()*EASTER_EGGS.length)];document.getElementById('bingoWin').classList.add('show');const mainEl=document.querySelector('.main');mainEl.style.animation='screenShake .6s';setTimeout(()=>mainEl.style.animation='',700);spawnConfetti();playBingoWinSound();markAchievement('bingo');checkAchievements()}
 function dismissBingoWin(){document.getElementById('bingoWin').classList.remove('show');document.getElementById('confettiBox').innerHTML=''}
 
 // Lose-a-Space: count daubed (non-free) cells, dramatically pick one, unmark it.
@@ -5499,7 +5581,25 @@ function renderHistory(){
       const a=mCnt[k]>0?(mTot[k]/mCnt[k]).toFixed(1):'--';
       return`<span style="color:${METRIC_COLORS[k]};font-size:.6rem">${METRIC_LABELS[k]}:${a}</span>`;
     }).join(' ');
-    return`<div class="game-block"><div class="game-header"><span>Game ${games.length-gi} &middot; ${new Date(g.date).toLocaleDateString()} &middot; ${g.rounds.length}r</span><span class="gh-avg">${avgLine}</span></div>${g.rounds.map(r=>`<div class="hist-item" onclick="copyText('${esc(r.search).replace(/'/g,"\\'")}')"><div class="hi-search">${esc(r.search)}</div><div class="hi-format">${esc(r.format)} ${metricBars(r.metrics)}</div>${r.link?`<div class="hi-date"><a href="${esc(r.link)}" target="_blank" style="color:#5b7fc7;text-decoration:none" onclick="event.stopPropagation()">${esc(r.link).substring(0,45)}</a></div>`:''}${r.datePosted?`<div class="hi-date" style="color:#e74c3c">Posted: ${esc(r.datePosted)}${r.viewsWhenFound?' · '+esc(r.viewsWhenFound)+' views':''}${r.channelVids?' · '+esc(r.channelVids)+' ch vids':''}</div>`:''}<div class="hi-date">${new Date(r.date).toLocaleString()}</div></div>`).join('')}</div>`}).join('')}
+    const bDaub=g.bingo&&Array.isArray(g.bingo.state)?g.bingo.state.filter(Boolean).length:0;
+    const bingoMeta=g.bingo&&g.bingo.picked
+      ?`<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 2px"><span style="font-size:.58rem;padding:2px 6px;border-radius:999px;background:rgba(46,204,113,.15);border:1px solid rgba(46,204,113,.35);color:#7ee8a8;font-weight:700">${g.bingo.won?'BINGO WON':`Bingo ${bDaub}/25`}</span>${g.groupBingo?.code?`<span style="font-size:.58rem;padding:2px 6px;border-radius:999px;background:rgba(155,89,182,.18);border:1px solid rgba(155,89,182,.4);color:#d7b4ff;font-weight:700">Room ${esc(g.groupBingo.code)}</span>`:''}<button onclick="event.stopPropagation();exportHistoryBingoPNG(${gi})" style="font-size:.56rem;padding:2px 7px;border-radius:6px;background:#1e1e32;border:1px solid #353555;color:#cbd5e1;cursor:pointer;font-weight:700">Export Bingo PNG</button></div>`
+      :(g.groupBingo?.code?`<div style="margin:4px 0 2px"><span style="font-size:.58rem;padding:2px 6px;border-radius:999px;background:rgba(155,89,182,.18);border:1px solid rgba(155,89,182,.4);color:#d7b4ff;font-weight:700">Room ${esc(g.groupBingo.code)}</span></div>`:'');
+    return`<div class="game-block"><div class="game-header"><span>Game ${games.length-gi} &middot; ${new Date(g.date).toLocaleDateString()} &middot; ${g.rounds.length}r</span><span class="gh-avg">${avgLine}</span></div>${bingoMeta}${g.rounds.map(r=>`<div class="hist-item" onclick="copyText('${esc(r.search).replace(/'/g,"\\'")}')"><div class="hi-search">${esc(r.search)}</div><div class="hi-format">${esc(r.format)} ${metricBars(r.metrics)}</div>${r.link?`<div class="hi-date"><a href="${esc(r.link)}" target="_blank" style="color:#5b7fc7;text-decoration:none" onclick="event.stopPropagation()">${esc(r.link).substring(0,45)}</a></div>`:''}${r.datePosted?`<div class="hi-date" style="color:#e74c3c">Posted: ${esc(r.datePosted)}${r.viewsWhenFound?' · '+esc(r.viewsWhenFound)+' views':''}${r.channelVids?' · '+esc(r.channelVids)+' ch vids':''}</div>`:''}<div class="hi-date">${new Date(r.date).toLocaleString()}</div></div>`).join('')}</div>`}).join('')}
+function exportHistoryBingoPNG(gi){
+  const g=getAllGames()[gi];
+  if(!g||!g.bingo||!g.bingo.picked)return showToast('No Bingo card saved on this game','warn');
+  const name=localStorage.getItem('__kvn_auth_user')||localStorage.getItem('kvn_gb_name')||'Player';
+  const fs=typeof g.bingo.freeSpace==='boolean'?g.bingo.freeSpace:true;
+  const st=(g.bingo.state||[]).map((v,i)=>({daubed:!!v,by:v?(i===12&&fs?'FREE':name):''}));
+  const cv=renderBingoCanvasPNG(g.bingo.picked,st,{
+    subtitle:`Saved Game · ${new Date(g.date).toLocaleDateString()}${g.bingo.blackout?' · BLACKOUT':''} · ${name}`,
+    winner:g.bingo.won?name:'',
+    freeSpace:fs,
+    footer:'https://kvnaust.falcontechnix.com/'
+  });
+  cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`sonder-bingo-game-${gi+1}.png`;a.click();showToast('History Bingo PNG downloaded!')});
+}
 function copyText(t){navigator.clipboard.writeText(t).then(()=>showToast('Copied: '+t)).catch(()=>{})}
 
 // ═══════════════════════════════════
@@ -5800,21 +5900,29 @@ function showRecordModal(f,type){
 }
 
 function exportFindSVG(f){
-  const w=420,h=240,pad=20;
+  const w=420,h=256,pad=20;
   const rc={'LEGENDARY':'#ffd700','SUPER RARE':'#e74c3c','VERY RARE':'#e67e22','RARE':'#2ecc71','COMMON':'#3498db'};
   const color=rc[f.rarity]||'#888';
+  const mapVer=(typeof kvnMapVersion==='string'&&kvnMapVersion)?kvnMapVersion:'Map 5.0';
+  const ym=String(f.datePosted||'').match(/\b(19|20)\d{2}\b/);
+  const ageY=ym?Math.max(0,new Date().getFullYear()-parseInt(ym[0],10)):null;
+  const ageTxt=ageY!==null?(ageY===1?'1 YR OLD':`${ageY} YRS OLD`):'';
   let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  svg+=`<defs><linearGradient id="fRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e74c3c"/><stop offset="50%" stop-color="#f39c12"/><stop offset="100%" stop-color="#9b59b6"/></linearGradient></defs>`;
   svg+=`<rect width="${w}" height="${h}" rx="14" fill="#0d0d14"/>`;
+  svg+=`<rect x="0" y="0" width="${w}" height="5" rx="2" fill="url(#fRib)"/>`;
   svg+=`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="13" fill="none" stroke="#2a2a40" stroke-width="1"/>`;
-  svg+=`<text x="${w/2}" y="${pad+22}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="${color}">${escXml(f.rarity)}</text>`;
-  if(f.title)svg+=`<text x="${w/2}" y="${pad+42}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#fff">${escXml(f.title.substring(0,40))}</text>`;
-  let y=pad+65;
+  svg+=`<text x="${w/2}" y="${pad+14}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="9" fill="#8a8aa0" letter-spacing="1.4">SONDER &#183; ${escXml(mapVer.toUpperCase())}</text>`;
+  svg+=`<text x="${ageTxt?w/2-38:w/2}" y="${pad+33}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="${color}">${escXml(f.rarity)}</text>`;
+  if(ageTxt)svg+=`<rect x="${w/2+14}" y="${pad+20}" width="78" height="18" rx="9" fill="rgba(243,156,18,.16)" stroke="#f39c12" stroke-width="1"/><text x="${w/2+53}" y="${pad+32}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="9" fill="#ffd166">${escXml(ageTxt)}</text>`;
+  if(f.title)svg+=`<text x="${w/2}" y="${pad+54}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#fff">${escXml(f.title.substring(0,40))}</text>`;
+  let y=pad+77;
   svg+=`<text x="${pad}" y="${y}" font-family="Inter,sans-serif" font-size="11" fill="#e74c3c">&#10038; Date: ${escXml(f.datePosted)}</text>`;y+=20;
   svg+=`<text x="${pad}" y="${y}" font-family="Inter,sans-serif" font-size="11" fill="#2ecc71">&#10038; Views: ${escXml(f.views)}</text>`;y+=20;
   if(f.lead){svg+=`<text x="${pad}" y="${y}" font-family="Inter,sans-serif" font-size="11" fill="#f39c12">&#10038; Lead: ${escXml(f.lead)}</text>`;y+=20}
   if(f.channel){svg+=`<text x="${pad}" y="${y}" font-family="Inter,sans-serif" font-size="11" fill="#3498db">&#10038; Channel: ${escXml(f.channel)}</text>`;y+=20}
   svg+=`<text x="${pad}" y="${y+5}" font-family="Inter,sans-serif" font-size="10" fill="#888">Found by </text><text x="${pad+55}" y="${y+5}" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="#fff">${escXml(f.foundBy)}</text>`;
-  svg+=`<text x="${w/2}" y="${h-12}" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#555">YouTube&apos;s Recycle Bin &#183; @KVNAUST &#183; kvnaust.falcontechnix.com</text>`;
+  svg+=`<text x="${w/2}" y="${h-12}" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#667">kvnaust.falcontechnix.com &#183; @KVNAUST</text>`;
   svg+=`</svg>`;
   downloadFile('kvnaust-find-'+f.datePosted.replace(/\//g,'-')+'.svg',svg,'image/svg+xml');
   showToast('Find exported as SVG!');
@@ -6830,21 +6938,28 @@ function exportShareCard(){
   const views=document.getElementById('vtViews').value.trim();
   const chVids=document.getElementById('vtChannelVids').value.trim();
   const extraLines=[datePosted,views,chVids].filter(Boolean).length;
-  const w=480,h=340+extraLines*20,pad=24;
+  const w=480,h=356+extraLines*20,pad=24;
   const mc=METRIC_COLORS,ml={entertainment:'Entertainment',weirdness:'Weirdness',gem:'Gem Factor',liked:'I Just Liked It'};
   const link=document.getElementById('vtLink').value.trim();
   const m=currentMetrics;
+  const mapVer=(typeof kvnMapVersion==='string'&&kvnMapVersion)?kvnMapVersion:'Map 5.0';
+  const ym=String(datePosted||'').match(/\b(19|20)\d{2}\b/);
+  const ageY=ym?Math.max(0,new Date().getFullYear()-parseInt(ym[0],10)):null;
+  const dateLine=ageY!==null?`${datePosted} (${ageY} YRS OLD)`:datePosted;
   let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  svg+=`<defs><linearGradient id="sRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e74c3c"/><stop offset="50%" stop-color="#f39c12"/><stop offset="100%" stop-color="#9b59b6"/></linearGradient></defs>`;
   svg+=`<rect width="${w}" height="${h}" rx="14" fill="#0d0d14"/>`;
+  svg+=`<rect x="0" y="0" width="${w}" height="5" rx="2" fill="url(#sRib)"/>`;
   svg+=`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="13" fill="none" stroke="#2a2a40" stroke-width="1"/>`;
+  svg+=`<text x="${w/2}" y="${pad+6}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="9" fill="#8a8aa0" letter-spacing="1.5">SONDER &#183; ${escXml(mapVer.toUpperCase())}</text>`;
   // Search string
-  svg+=`<text x="${w/2}" y="${pad+32}" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="28" fill="#fff">${escXml(finalString)}</text>`;
+  svg+=`<text x="${w/2}" y="${pad+40}" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="28" fill="#fff">${escXml(finalString)}</text>`;
   // Format name
   const fmtLabel=chosenFormat?chosenFormat.label:'';
-  svg+=`<text x="${w/2}" y="${pad+54}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#777">${escXml(fmtLabel)}</text>`;
+  svg+=`<text x="${w/2}" y="${pad+62}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#778">${escXml(fmtLabel)}</text>`;
   // Video metadata
-  let infoY=pad+72;
-  if(datePosted){svg+=`<text x="${pad+8}" y="${infoY}" font-family="Inter,sans-serif" font-size="10" fill="#e74c3c">&#10038; Date posted: ${escXml(datePosted)}</text>`;infoY+=18}
+  let infoY=pad+82;
+  if(datePosted){svg+=`<text x="${pad+8}" y="${infoY}" font-family="Inter,sans-serif" font-size="10" fill="#e74c3c">&#10038; Date posted: ${escXml(dateLine)}</text>`;infoY+=18}
   if(views){svg+=`<text x="${pad+8}" y="${infoY}" font-family="Inter,sans-serif" font-size="10" fill="#2ecc71">&#10038; Views when found: ${escXml(views)}</text>`;infoY+=18}
   if(chVids){svg+=`<text x="${pad+8}" y="${infoY}" font-family="Inter,sans-serif" font-size="10" fill="#3498db">&#10038; Channel: ${escXml(chVids)} video${chVids==='1'?'':'s'}</text>`;infoY+=18}
   // Metric star ratings
@@ -6863,8 +6978,8 @@ function exportShareCard(){
   }
   // Footer branding
   const fy=h-36;
-  svg+=`<text x="${w/2}" y="${fy}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="#e74c3c">YouTube&apos;s Recycle Bin</text>`;
-  svg+=`<text x="${w/2}" y="${fy+16}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#555">@KVNAUST &#183; @MingKasterMK</text>`;
+  svg+=`<text x="${w/2}" y="${fy}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="#e74c3c">SONDER &#183; YouTube&apos;s Recycle Bin</text>`;
+  svg+=`<text x="${w/2}" y="${fy+16}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#667">kvnaust.falcontechnix.com &#183; @KVNAUST</text>`;
   svg+=`</svg>`;
   downloadFile('kvnaust-share-'+finalString.replace(/[^a-zA-Z0-9]/g,'')+'.svg',svg,'image/svg+xml');
   showToast('Share card exported!');markAchievement('shared');checkAchievements();
@@ -6987,17 +7102,33 @@ async function shareResultCard(){
   const q=finalString;
   const fsz=q.length>30?Math.max(16,Math.floor(1050/q.length)):34;
   const fmtLabel=chosenFormat?chosenFormat.label:'';
+  const mapVer=(typeof kvnMapVersion==='string'&&kvnMapVersion)?kvnMapVersion:'Map 5.0';
+  const fmtCount=(Array.isArray(formats)&&formats.length)?formats.length:475;
   const chipEl=document.getElementById('eraChip'),metaEl=document.getElementById('resultMeta');
   const chipTxt=(metaEl&&metaEl.style.display!=='none'&&chipEl)?chipEl.textContent:'';
+  let topSummary='';
+  if(Array.isArray(currentSearchVideos)&&currentSearchVideos.length){
+    const ranked=typeof sortSearchVideos==='function'?sortSearchVideos(currentSearchVideos,'best'):currentSearchVideos;
+    const v0=ranked[0];
+    if(v0){
+      const gem=Math.round(v0.gemScore??(typeof computeGemScore==='function'?computeGemScore(v0):0));
+      const vw=Number(v0.viewCount)||0;
+      const vwTxt=vw===1?'1 view':(vw+' views');
+      const ageY=v0.published>0?Math.max(0,Math.floor((Date.now()-v0.published*1000)/(365.25*24*3600*1e3))):null;
+      topSummary=`GEM ${gem} · ${vwTxt}${ageY!==null?' · '+ageY+'y old':''} · ${currentSearchVideos.length} parsed`;
+    }
+  }
   let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
-  svg+=`<rect width="${W}" height="${H}" fill="#12121f"/><rect width="${W}" height="6" fill="#e74c3c"/>`;
-  svg+=`<text x="${W/2}" y="64" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="26" fill="#e74c3c">YOUTUBE'S RECYCLE BIN</text>`;
-  svg+=`<text x="${W/2}" y="92" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#667">the wheel chose\u2026</text>`;
-  svg+=`<rect x="60" y="150" width="${W-120}" height="90" rx="45" fill="#1c1c30" stroke="#e74c3c" stroke-width="2"/>`;
-  svg+=`<text x="${W/2}" y="${195+fsz/3}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="${fsz}" fill="#fff">${xml(q)}</text>`;
-  if(fmtLabel)svg+=`<text x="${W/2}" y="285" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#7e9cd8">format: ${xml(fmtLabel)}</text>`;
-  if(chipTxt)svg+=`<text x="${W/2}" y="315" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#f1c40f">${xml(chipTxt)}</text>`;
-  svg+=`<text x="${W/2}" y="${H-28}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#556">kvnaust.falcontechnix.com \u00b7 YouTube's Recycle Bin \u00b7 @KVNAUST</text></svg>`;
+  svg+=`<defs><linearGradient id="rcRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e74c3c"/><stop offset="50%" stop-color="#f39c12"/><stop offset="100%" stop-color="#9b59b6"/></linearGradient></defs>`;
+  svg+=`<rect width="${W}" height="${H}" fill="#12121f"/><rect width="${W}" height="6" fill="url(#rcRib)"/>`;
+  svg+=`<text x="${W/2}" y="58" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="25" fill="#e74c3c" letter-spacing="1">SONDER &#183; YOUTUBE'S RECYCLE BIN</text>`;
+  svg+=`<text x="${W/2}" y="86" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#8b95b5">${xml(mapVer)} (${fmtCount} formats) &#183; the wheel chose...</text>`;
+  svg+=`<rect x="60" y="132" width="${W-120}" height="90" rx="45" fill="#1c1c30" stroke="#e74c3c" stroke-width="2"/>`;
+  svg+=`<text x="${W/2}" y="${177+fsz/3}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="${fsz}" fill="#fff">${xml(q)}</text>`;
+  if(fmtLabel)svg+=`<text x="${W/2}" y="264" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#7e9cd8">format: ${xml(fmtLabel)}</text>`;
+  if(topSummary)svg+=`<text x="${W/2}" y="294" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" fill="#2ecc71">top hit: ${xml(topSummary)}</text>`;
+  if(chipTxt)svg+=`<text x="${W/2}" y="324" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f1c40f">${xml(chipTxt)}</text>`;
+  svg+=`<text x="${W/2}" y="${H-28}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#687290">kvnaust.falcontechnix.com &#183; @KVNAUST</text></svg>`;
   try{
     const img=new Image();
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
@@ -7008,7 +7139,7 @@ async function shareResultCard(){
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
     if(navigator.clipboard&&window.ClipboardItem){
       await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-      showToast('Card copied \u2014 paste it in Discord!');
+      showToast('Card copied! Paste it in Discord.');
     }else{
       const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='recyclebin-spin.png';a.click();
       showToast('Card downloaded');
@@ -7357,8 +7488,54 @@ window.addEventListener('hashchange',handleHash);
 //  GROUP BINGO + PNG CARD EXPORT
 // ═══════════════════════════════════
 const GROUP_BINGO_API='/KVN_AUST/group_bingo.php';
-let gbRoom=null,gbSSE=null,gbPollTimer=null,gbPlayerId=localStorage.getItem('kvn_gb_pid')||'';
+const GB_LOCAL_KEY='kvn_gb_active';
+let gbRoom=null,gbSSE=null,gbPollTimer=null,gbPendingDaubs=[],gbPlayerId=localStorage.getItem('kvn_gb_pid')||'';
 if(!gbPlayerId){gbPlayerId='p_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);try{localStorage.setItem('kvn_gb_pid',gbPlayerId)}catch{}}
+function saveGroupBingoLocal(){
+  try{
+    if(!gbRoom&&!gbPendingDaubs.length){localStorage.removeItem(GB_LOCAL_KEY)}
+    else{
+      localStorage.setItem(GB_LOCAL_KEY,JSON.stringify({
+        room:buildAnchoredGroupSnapshot(),
+        pendingDaubs:gbPendingDaubs,
+        gameId:currentGameId||null,
+        updatedAt:Date.now()
+      }));
+    }
+  }catch{}
+  if(gameActive)saveGameState();
+}
+function loadGroupBingoLocal(){
+  try{
+    const d=JSON.parse(localStorage.getItem(GB_LOCAL_KEY)||'null');
+    if(!d)return false;
+    if(Array.isArray(d.pendingDaubs))gbPendingDaubs=d.pendingDaubs;
+    if(d.room&&d.room.code){gbRoom=d.room;return true}
+  }catch{}
+  return false;
+}
+function leaveGroupBingoRoom(){
+  gbRoom=null;gbPendingDaubs=[];
+  stopGroupBingoStream();
+  try{localStorage.removeItem(GB_LOCAL_KEY)}catch{}
+  if(gameActive)saveGameState();
+  renderGroupBingo();
+}
+async function flushPendingGroupDaubs(){
+  if(!gbPendingDaubs.length||!navigator.onLine)return;
+  const remaining=[];
+  for(const item of gbPendingDaubs){
+    try{
+      const r=await fetch(GROUP_BINGO_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'daub',room:item.room,cell:item.cell,player_name:item.player_name,player_id:item.player_id,video_url:item.video_url||''})});
+      const d=await r.json();
+      if(d&&d.ok&&d.room){gbRoom=d.room;continue}
+    }catch{}
+    remaining.push(item);
+  }
+  gbPendingDaubs=remaining;
+  saveGroupBingoLocal();
+  if(gbRoom)renderGroupBingo();
+}
 function getGbPlayerName(){
   const inp=document.getElementById('gbNameInp');
   let v=(inp&&inp.value.trim())||localStorage.getItem('kvn_gb_name')||localStorage.getItem('__kvn_auth_user')||'';
@@ -7373,12 +7550,15 @@ function openGroupBingo(prefillCode){
   if(prefillCode){
     const ci=document.getElementById('gbCodeInp');if(ci)ci.value=prefillCode.toUpperCase();
     joinGroupBingoRoom(prefillCode);
+  }else if(!gbRoom&&loadGroupBingoLocal()&&gbRoom?.code&&navigator.onLine){
+    startGroupBingoStream(gbRoom.code);
   }
   renderGroupBingo();
 }
 function closeGroupBingo(){
   const ov=document.getElementById('groupBingoOverlay');if(ov)ov.classList.remove('open');
   stopGroupBingoStream();
+  saveGroupBingoLocal();
 }
 function stopGroupBingoStream(){
   if(gbSSE){try{gbSSE.close()}catch{}gbSSE=null}
@@ -7404,7 +7584,8 @@ async function createGroupBingoRoom(){
     const r=await fetch(GROUP_BINGO_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',mode,blackout,free_space:free,host_name:name,player_id:gbPlayerId,board})});
     const d=await r.json();
     if(!d.ok||!d.room){showToast(d.error||'Could not create room','warn');return}
-    gbRoom=d.room;gbPlayerId=d.player_id||gbPlayerId;
+    gbRoom=d.room;gbPlayerId=d.player_id||gbPlayerId;gbPendingDaubs=[];
+    saveGroupBingoLocal();
     startGroupBingoStream(gbRoom.code);
     renderGroupBingo();
     showToast('Room '+gbRoom.code+' created!');
@@ -7419,20 +7600,25 @@ async function joinGroupBingoRoom(codeArg){
     const d=await r.json();
     if(!d.ok||!d.room){showToast(d.error||'Room not found','warn');return}
     gbRoom=d.room;gbPlayerId=d.player_id||gbPlayerId;
+    saveGroupBingoLocal();
     startGroupBingoStream(gbRoom.code);
     renderGroupBingo();
     showToast('Joined room '+gbRoom.code);
-  }catch{showToast('Network error joining room','warn')}
+  }catch{
+    if(gbRoom&&gbRoom.code===code){renderGroupBingo();showToast('Offline - showing cached room '+code,'warn')}
+    else showToast('Network error joining room','warn');
+  }
 }
 function startGroupBingoStream(code){
   stopGroupBingoStream();
+  flushPendingGroupDaubs();
   const poll=async()=>{
-    try{const r=await fetch(`${GROUP_BINGO_API}?room=${encodeURIComponent(code)}&_=${Date.now()}`);const d=await r.json();if(d&&d.ok&&d.room){gbRoom=d.room;renderGroupBingo()}}catch{}
+    try{const r=await fetch(`${GROUP_BINGO_API}?room=${encodeURIComponent(code)}&_=${Date.now()}`);const d=await r.json();if(d&&d.ok&&d.room){gbRoom=d.room;saveGroupBingoLocal();flushPendingGroupDaubs();renderGroupBingo()}}catch{}
   };
   if(typeof EventSource!=='undefined'){
     try{
       gbSSE=new EventSource(`${GROUP_BINGO_API}?room=${encodeURIComponent(code)}&stream=1`);
-      gbSSE.addEventListener('state',e=>{try{const rm=JSON.parse(e.data);if(rm&&rm.code){gbRoom=rm;renderGroupBingo()}}catch{}});
+      gbSSE.addEventListener('state',e=>{try{const rm=JSON.parse(e.data);if(rm&&rm.code){gbRoom=rm;saveGroupBingoLocal();renderGroupBingo()}}catch{}});
       gbSSE.onerror=()=>{stopGroupBingoStream();gbPollTimer=setInterval(poll,4000)};
       return;
     }catch{}
@@ -7444,12 +7630,38 @@ async function daubGroupCell(idx){
   if(gbRoom.free_space&&idx===12)return;
   const name=getGbPlayerName();
   const vidUrl=(document.getElementById('gbVidUrlInp')?.value||'').trim();
+  const applyLocal=()=>{
+    if(gbRoom.mode==='race'){
+      gbRoom.players=gbRoom.players||[];
+      let me=gbRoom.players.find(p=>p.player_id===gbPlayerId);
+      if(!me){me={player_id:gbPlayerId,display_name:name,state:Array.from({length:25},(_,i)=>({daubed:!!(gbRoom.free_space&&i===12)})),daub_count:0,won:false};gbRoom.players.push(me)}
+      if(!Array.isArray(me.state)||me.state.length!==25)me.state=Array.from({length:25},()=>({daubed:false}));
+      const cur=me.state[idx]||{};
+      me.state[idx]={daubed:!cur.daubed,by:!cur.daubed?name:''};
+      me.daub_count=me.state.filter(s=>s&&s.daubed).length;
+    }else{
+      if(!Array.isArray(gbRoom.state)||gbRoom.state.length!==25)gbRoom.state=Array.from({length:25},()=>({daubed:false}));
+      const cur=gbRoom.state[idx]||{};
+      gbRoom.state[idx]={daubed:!cur.daubed,by:!cur.daubed?name:''};
+    }
+    gbPendingDaubs.push({room:gbRoom.code,cell:idx,player_name:name,player_id:gbPlayerId,video_url:vidUrl,ts:Date.now()});
+    saveGroupBingoLocal();renderGroupBingo();
+    showToast('Offline - daub queued for sync','warn');
+  };
+  if(!navigator.onLine){applyLocal();return}
   try{
     const r=await fetch(GROUP_BINGO_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'daub',room:gbRoom.code,cell:idx,player_name:name,player_id:gbPlayerId,video_url:vidUrl})});
     const d=await r.json();
-    if(d&&d.ok&&d.room){gbRoom=d.room;renderGroupBingo();if(vidUrl&&document.getElementById('gbVidUrlInp'))document.getElementById('gbVidUrlInp').value=''}
-  }catch{showToast('Failed to update cell','warn')}
+    if(d&&d.ok&&d.room){gbRoom=d.room;saveGroupBingoLocal();renderGroupBingo();if(vidUrl&&document.getElementById('gbVidUrlInp'))document.getElementById('gbVidUrlInp').value=''}
+    else applyLocal();
+  }catch{applyLocal()}
 }
+window.addEventListener('online',()=>{
+  flushPendingGroupDaubs();
+  if(gbRoom&&gbRoom.code&&document.getElementById('groupBingoOverlay')?.classList.contains('open'))startGroupBingoStream(gbRoom.code);
+});
+window.addEventListener('pagehide',()=>{if(gameActive)saveGameState();if(gbRoom||gbPendingDaubs.length)saveGroupBingoLocal();});
+document.addEventListener('kvn:state-synced',()=>{loadGroupBingoLocal();if(!gameActive)checkResumeGame();if(document.getElementById('historyPanel')?.classList.contains('open'))renderHistory();});
 function copyGroupBingoInvite(){
   if(!gbRoom)return;
   const url=`${location.origin}/?bingo=${encodeURIComponent(gbRoom.code)}`;
@@ -7488,12 +7700,15 @@ function renderBingoCanvasPNG(boardObj,stateArr,meta){
   const W=1200,H=1360,pad=48,gap=10,gridW=W-pad*2,cw=(gridW-gap*4)/5,topY=190;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
+  const mapVer=(typeof kvnMapVersion==='string'&&kvnMapVersion)?kvnMapVersion:'Map 5.0';
   ctx.fillStyle='#0e0e18';ctx.fillRect(0,0,W,H);
+  const rib=ctx.createLinearGradient(0,0,W,0);rib.addColorStop(0,'#e74c3c');rib.addColorStop(0.5,'#f39c12');rib.addColorStop(1,'#9b59b6');
+  ctx.fillStyle=rib;ctx.fillRect(0,0,W,8);
   ctx.strokeStyle='#2d2d4a';ctx.lineWidth=4;ctx.strokeRect(16,16,W-32,H-32);
   ctx.fillStyle='#e74c3c';ctx.font='900 38px Inter,system-ui,sans-serif';ctx.textAlign='center';
-  ctx.fillText("YOUTUBE'S RECYCLE BIN: BINGO",W/2,76);
+  ctx.fillText('SONDER: RECYCLE BIN BINGO',W/2,76);
   ctx.fillStyle='#bfc3d9';ctx.font='700 22px Inter,system-ui,sans-serif';
-  ctx.fillText(meta.subtitle||'Sonder · kvnaust.falcontechnix.com',W/2,114);
+  ctx.fillText(meta.subtitle||`Sonder · ${mapVer} · kvnaust.falcontechnix.com`,W/2,114);
   if(meta.winner){
     ctx.fillStyle='#ffd700';ctx.font='900 24px Inter,system-ui,sans-serif';
     ctx.fillText('WINNER: '+meta.winner,W/2,152);
@@ -7678,7 +7893,7 @@ scheduleFitActiveScreen();
       <div class="gb-row" style="margin:6px 0">
         <input class="gb-inp" id="gbVidUrlInp" placeholder="Optional YouTube link to attach on next daub..." style="flex:1;min-width:200px">
         <button class="gb-btn alt" onclick="copyGroupBingoInvite()">Copy Invite Link</button>
-        <button class="gb-btn alt" onclick="gbRoom=null;stopGroupBingoStream();renderGroupBingo()">Leave</button>
+        <button class="gb-btn alt" onclick="leaveGroupBingoRoom()">Leave</button>
       </div>
       <div class="gb-grid" id="gbGrid"></div>
       <div class="gb-row" style="justify-content:center;margin-top:10px">
