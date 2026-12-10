@@ -583,9 +583,9 @@ The hosted version serves a public API of community-discovered zero-view YouTube
 > **Get on the leaderboard:** [Play the hosted version](https://kvnaust.falcontechnix.com/) and create an account. Submit a validated zero-view video during gameplay or directly via the [Records timeline](https://kvnaust.falcontechnix.com/#records), you don't need to play a full game to submit a find. See also: [Discord Integration Guide](DISCORD_INTEGRATION.md)
 
 <!-- LEADERBOARD-START -->
-**55 community finds** — oldest: 2005-09-05 · newest: 2026-10-10 · [Full record →](RECORDS.md)
+**67 community finds** — oldest: 2005-09-05 · newest: 2026-10-10 · [Full record →](RECORDS.md)
 
-#### ⭐ Zero-View Finds (20)
+#### ⭐ Zero-View Finds (27)
 
 | # | Rarity | Date Posted | Lead | Found By |
 |:-:|:-------|:-----------|:-----|:---------|
@@ -595,22 +595,22 @@ The hosted version serves a public API of community-discovered zero-view YouTube
 | 4 | 🟢 **RARE** | [2010-05-26](https://youtube.com/watch?v=3BtPqoXo6zo) | `Video from Tweetcaster` | **Ross from wii music** |
 | 5 | 🟢 **RARE** | [2010-06-04](https://youtube.com/watch?v=vihQUnxBCy8) | `RCA 0XXX` | **Eurrl** |
 | 6 | 🟢 **RARE** | [2011-01-24](https://youtube.com/watch?v=p2CnKMr7Q5o) | `IMG XXXX` | **LitoHito** |
-| 7 | 🟢 **RARE** | [2012-05-22](https://youtube.com/watch?v=o8BKZJNJYa8) | `CIMG` | **soph** |
-| 8 | 🟢 **RARE** | [2012-06-04](https://youtube.com/watch?v=R0qLdq86hoY) | `VID XXXXX YYYYMMDD` | **Eurrl** |
-| 9 | 🟢 **RARE** | [2012-12-09](https://youtube.com/watch?v=Nc06lXhK94A) | `MOVXXXXA` | **Ross from wii music** |
-| 10 | 🔵 **COMMON** | [2013-07-26](https://youtube.com/watch?v=zuN2o8re7XQ) | `ZOOM0XXX` | **Eurrl** |
-| 11 | 🔵 **COMMON** | [2013-07-30](https://youtube.com/watch?v=exNe116CTzE) | `noaudio.converted` | **Ross from wii music** |
-| 12 | 🔵 **COMMON** | [2014-01-26](https://youtube.com/watch?v=KDjg3E7PVPA) | `P100XXXX` | **Eurrl** |
-| 13 | 🔵 **COMMON** | [2014-06-04](https://youtube.com/watch?v=mkgbypHYd0E) | `DSC XXXX` | **Eurrl** |
-| 14 | 🔵 **COMMON** | [2014-07-13](https://youtube.com/watch?v=tmo33-aWM8s) | `Zi6 XXXX` | **Ross from wii music** |
-| 15 | 🔵 **COMMON** | [2015-11-13](https://youtube.com/watch?v=WxabFQUN2FI) | `PICTXXXX` | **michi** |
-| 16 | 🔵 **COMMON** | [2016-08-11](https://youtube.com/watch?v=Ht_Zvu7ewok) | `GEDCXXXX` | **Ross from wii music** |
-| 17 | 🔵 **COMMON** | [2017-07-06](https://youtube.com/watch?v=Jz5CjLAc5H4) | `site:youtube.com "No vie…` | **fivezies** |
-| 18 | 🔵 **COMMON** | [2017-10-05](https://youtube.com/watch?v=B6nOeMAL5P8) | `"Video from Tweetcaster"` | **Eurrl** |
-| 19 | 🔵 **COMMON** | [2025-03-25](https://youtube.com/watch?v=wAbldXafUF4) | `CXXXX` | **Ross from wii music** |
-| 20 | 🔵 **COMMON** | [2026-10-10](https://youtube.com/watch?v=Fi4OBcHnmb4) | `"Capture YYYYMMDD"` | **LitoHito** |
+| 7 | 🟢 **RARE** | [2011-12-09](https://youtube.com/watch?v=no-Z8apq2LU) | `Video 4XXX` | **Eurrl** |
+| 8 | 🟢 **RARE** | [2012-05-22](https://youtube.com/watch?v=o8BKZJNJYa8) | `CIMG` | **soph** |
+| 9 | 🟢 **RARE** | [2012-06-04](https://youtube.com/watch?v=R0qLdq86hoY) | `VID XXXXX YYYYMMDD` | **Eurrl** |
+| 10 | 🟢 **RARE** | [2012-12-09](https://youtube.com/watch?v=Nc06lXhK94A) | `MOVXXXXA` | **Ross from wii music** |
+| 11 | 🔵 **COMMON** | [2013-07-26](https://youtube.com/watch?v=zuN2o8re7XQ) | `ZOOM0XXX` | **Eurrl** |
+| 12 | 🔵 **COMMON** | [2013-07-30](https://youtube.com/watch?v=exNe116CTzE) | `noaudio.converted` | **Ross from wii music** |
+| 13 | 🔵 **COMMON** | [2013-12-09](https://youtube.com/watch?v=ICxM4a5OU4Y) | `DSC XXXX` | **kvn_auth_tmp_9** |
+| 14 | 🔵 **COMMON** | [2014-01-26](https://youtube.com/watch?v=KDjg3E7PVPA) | `P100XXXX` | **Eurrl** |
+| 15 | 🔵 **COMMON** | [2014-06-04](https://youtube.com/watch?v=mkgbypHYd0E) | `DSC XXXX` | **Eurrl** |
+| 16 | 🔵 **COMMON** | [2014-07-13](https://youtube.com/watch?v=tmo33-aWM8s) | `Zi6 XXXX` | **Ross from wii music** |
+| 17 | 🔵 **COMMON** | [2014-12-09](https://youtube.com/watch?v=YIIZ2SrdSA8) | `MOVXXX` | **Eurrl** |
+| 18 | 🔵 **COMMON** | [2015-11-13](https://youtube.com/watch?v=WxabFQUN2FI) | `PICTXXXX` | **michi** |
+| 19 | 🔵 **COMMON** | [2015-12-09](https://youtube.com/watch?v=M6jMN4goKuw) | `MAH0XXXX` | **Eurrl** |
+| 20 | 🔵 **COMMON** | [2016-08-11](https://youtube.com/watch?v=Ht_Zvu7ewok) | `GEDCXXXX` | **Ross from wii music** |
 
-*[See all 55 finds →](RECORDS.md) · Live at [kvnaust.falcontechnix.com/#records](https://kvnaust.falcontechnix.com/#records)*
+*[See all 67 finds →](RECORDS.md) · Live at [kvnaust.falcontechnix.com/#records](https://kvnaust.falcontechnix.com/#records)*
 <!-- LEADERBOARD-END -->
 
 ---
