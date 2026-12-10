@@ -71,7 +71,7 @@
 /* Fonts loaded via <link> in <head> for performance */
 *{margin:0;padding:0;box-sizing:border-box}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:root{--hdr-h:clamp(92px,13vh,138px);--ftr-h:92px;--accent:#e74c3c;--accent2:#ff6b4a;--bg:#0d0d14;--card:#161625;--card2:#1e1e32;--text:#eee;--muted:#777;
+:root{--hdr-h:clamp(82px,10.5vh,114px);--ftr-h:68px;--ftr-safe:var(--ftr-h);--accent:#e74c3c;--accent2:#ff6b4a;--bg:#0d0d14;--card:#161625;--card2:#1e1e32;--text:#eee;--muted:#777;
   --surface:#07070f;--border:#252540;--screen-inner:#1a1a30;
   --daub:rgba(76,175,80,.65);--trans:.45s;
   --g1:#e74c3c;--g2:#f39c12;--g3:#2ecc71;--g4:#3498db;--g5:#9b59b6}
@@ -292,11 +292,17 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
   .err-panel{width:calc(100vw - 32px)!important;right:16px;left:16px}
 
   /* 8. Result screen: stack cleanly, allow scroll */
-  #result-screen{justify-content:flex-start;padding-top:16px;padding-bottom:80px}
+  #result-screen{justify-content:flex-start;padding-top:16px;padding-bottom:80px;overflow-y:auto}
+  .screen-stage{transform:none!important}
+  .result-top-bar{flex-direction:column;gap:6px}
   .result-pill{font-size:clamp(1.1rem,5vw,1.8rem)!important;
     padding:16px 20px!important;border-radius:16px;max-width:92vw;word-break:break-all}
   .video-tracker{width:92vw!important;padding-bottom:30px}
-  .vt-row#vtBtnRow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  #srInline{max-height:none!important;overflow:visible!important}
+  .sr-inline-grid{grid-template-columns:1fr!important}
+  .vt-manual-row{flex-wrap:wrap!important}
+  .vt-actions-bar{grid-template-columns:1fr 1fr!important}
+  .vt-row#vtBtnRow{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;width:100%!important}
   .vt-btn{min-height:44px;font-size:.72rem}
 
   /* 9. Settings modal: scrollable on mobile */
@@ -391,12 +397,14 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
 .sound-pick select{background:var(--card2);border:1px solid #3a3a55;color:#ccc;padding:2px 6px;border-radius:4px;font-size:.65rem;cursor:pointer}
 
 /* ── MAIN ── */
-.main{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:var(--ftr-h);overflow:hidden}
+.main{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:var(--ftr-safe);overflow:hidden}
 
 /* ── SCREENS ── */
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;padding:12px 16px 18px;
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:8px 16px;
   opacity:0;pointer-events:none;transform:scale(.93) translateY(30px);filter:blur(4px);
   transition:opacity var(--trans),transform var(--trans) cubic-bezier(.4,0,.2,1),filter var(--trans);will-change:opacity,transform,filter}
+.screen-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;transform-origin:center center;will-change:transform}
+@media(max-width:768px){.screen{justify-content:safe center;overflow-y:auto;padding:12px 14px 18px}}
 .screen.active{opacity:1;pointer-events:auto;transform:scale(1) translateY(0);filter:blur(0)}
 .screen.exit-left{opacity:0;transform:scale(.9) translateX(-80px) rotateY(5deg);filter:blur(6px);transition:opacity .4s ease-in,transform .4s cubic-bezier(.6,0,.7,.2),filter .4s}
 
@@ -445,7 +453,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   text-shadow:none;letter-spacing:2px;filter:brightness(1.1)}
 @keyframes titleShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.bf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:480px;width:85vw;position:relative}
+.bf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:min(85vw,460px,calc(100vh - 210px));width:85vw;position:relative}
 .bf-cell{color:#fff;border:2px solid rgba(180,160,220,.2);border-radius:4px;position:relative;z-index:1;
   background:linear-gradient(145deg,rgba(40,35,60,.7),rgba(20,18,35,.8));
   box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
@@ -520,7 +528,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none}
     inset 0 -1px 2px rgba(0,0,0,.22),
     0 2px 0 rgba(120,30,30,.6),
     0 4px 12px rgba(231,76,60,.42)}
-.wheel-container{position:relative;width:min(68vh,68vw,520px);height:min(68vh,68vw,520px)}
+.wheel-container{position:relative;width:min(calc(100vh - var(--hdr-h) - var(--ftr-safe) - 86px),68vw,500px);height:min(calc(100vh - var(--hdr-h) - var(--ftr-safe) - 86px),68vw,500px)}
 canvas#wheelCanvas{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 0 20px rgba(0,0,0,.5));pointer-events:none}
 .wheel-pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:10;animation:pointerIdle 2s ease-in-out infinite;transition:top .3s cubic-bezier(.4,0,.2,1)}
 .wheel-pointer svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.7)) drop-shadow(0 0 6px var(--pointer-glow,transparent));transition:filter .15s;transform-origin:50% 0%}
@@ -600,11 +608,15 @@ canvas#wheelCanvas{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0
 .gen-btn:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(126,156,216,.4),0 0 40px rgba(126,156,216,.12)}.gen-btn:active{transform:translateY(1px);box-shadow:0 1px 8px rgba(126,156,216,.2)}
 
 /* ── RESULT ── */
-#result-screen{background:radial-gradient(ellipse at center,var(--screen-inner),var(--bg));overflow-y:auto;padding-bottom:60px}
-.result-pill{background:linear-gradient(145deg,var(--card),var(--card2));border:2px solid #3a3a55;border-radius:50px;padding:18px 44px;font-family:'Space Mono',monospace;
-  font-size:clamp(1.5rem,3.5vw,2.2rem);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 3px rgba(0,0,0,.3);cursor:pointer;user-select:all;animation:popBounce .5s cubic-bezier(.17,.67,.35,1.3);transition:border-color .2s,box-shadow .2s}
+#result-screen{background:radial-gradient(ellipse at center,var(--screen-inner),var(--bg))}
+.result-top-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;width:min(95vw,1540px)}
+.result-chips-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin:2px 0}
+.result-pill{background:linear-gradient(145deg,var(--card),var(--card2));border:2px solid #3a3a55;border-radius:50px;padding:7px 26px;font-family:'Space Mono',monospace;
+  font-size:clamp(1.15rem,2.3vw,1.65rem);color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 3px rgba(0,0,0,.3);cursor:pointer;user-select:all;animation:popBounce .5s cubic-bezier(.17,.67,.35,1.3);transition:border-color .2s,box-shadow .2s;line-height:1.2}
 .result-pill:hover{border-color:var(--accent);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 20px rgba(231,76,60,.18),inset 0 1px 0 rgba(255,255,255,.06);cursor:pointer}
-.result-sub{color:var(--muted);font-size:.75rem;margin-top:6px}
+.result-sub{color:var(--muted);font-size:.66rem;margin:0;letter-spacing:.04em}
+.vt-row#vtBtnRow{display:inline-flex;gap:6px;width:auto;align-items:center}
+.vt-row#vtBtnRow .vt-btn{padding:7px 14px;font-size:.74rem;border-radius:8px;flex:0 0 auto}
 /* ── SUBTLE BACKGROUND TEXTURE ── */
 body::before{content:'';position:fixed;inset:0;z-index:-1;opacity:.06;
   background:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='23' cy='45' r='.8' fill='%23fff'/%3E%3Ccircle cx='98' cy='12' r='.5' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='167' cy='78' r='1' fill='%23fff'/%3E%3Ccircle cx='45' cy='134' r='.6' fill='%23fff' opacity='.5'/%3E%3Ccircle cx='134' cy='156' r='.7' fill='%23fff'/%3E%3Ccircle cx='78' cy='189' r='.4' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='189' cy='34' r='.9' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='56' cy='67' r='.3' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='145' cy='112' r='.5' fill='%23fff' opacity='.5'/%3E%3C/svg%3E");
@@ -613,9 +625,18 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
   background:url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='80' r='1.2' fill='%23e74c3c' opacity='.3'/%3E%3Ccircle cx='230' cy='45' r='1' fill='%233498db' opacity='.3'/%3E%3Ccircle cx='150' cy='250' r='.8' fill='%232ecc71' opacity='.3'/%3E%3C/svg%3E");
   background-size:300px 300px;animation:bgDrift 90s linear infinite reverse}
 @keyframes bgDrift{0%{background-position:0 0}100%{background-position:60px 60px}}
-.video-tracker{margin-top:10px;animation:fadeUp .5s .2s ease both;display:flex;flex-direction:column;align-items:center;gap:7px;width:min(92vw,500px);padding-bottom:40px;transition:width .35s ease}
-#result-screen .video-tracker{width:min(92vw,740px)!important}
-@media(min-width:1100px){#result-screen .video-tracker{width:min(94vw,1500px)!important}}
+.video-tracker{margin-top:4px;animation:fadeUp .5s .2s ease both;display:flex;flex-direction:column;align-items:center;gap:5px;width:min(95vw,1540px);padding-bottom:0;transition:width .35s ease}
+#result-screen .video-tracker{width:min(95vw,1540px)!important}
+.vt-manual-dock{display:flex;flex-direction:column;gap:4px;width:100%}
+.vt-manual-row{display:flex;gap:6px;width:100%;align-items:center;flex-wrap:nowrap}
+.vt-manual-row .vt-label{white-space:nowrap;font-size:.66rem;flex-shrink:0}
+.vt-manual-row .vt-input{padding:6px 10px;font-size:.74rem;border-radius:8px;min-width:0}
+.vt-rating-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.vt-rating-row .vt-label{font-size:.64rem}
+.vt-rating-row .vt-star{font-size:1.08rem}
+.vt-actions-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%;margin-top:2px}
+.vt-actions-bar .vt-btn{padding:7px 8px;font-size:.7rem;border-radius:8px}
+@media(max-width:1023px) and (min-width:769px){.vt-actions-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .vt-row{display:flex;gap:8px;width:100%;align-items:stretch;flex-wrap:wrap;justify-content:center}
 .vt-input{flex:1;min-width:200px;background:var(--card2);border:1px solid var(--border);color:#fff;padding:10px 14px;border-radius:10px;font-size:.82rem;font-family:'Inter',sans-serif;transition:border-color .2s,box-shadow .2s;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
@@ -672,8 +693,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .bingo-overlay{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:0;z-index:400;display:flex;align-items:center;justify-content:center;
   background:rgba(0,0,0,.75);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
 .bingo-overlay.open{opacity:1;pointer-events:auto}
-.bingo-card{background:linear-gradient(145deg,var(--screen-inner),var(--surface));border:1px solid var(--border);border-radius:16px;padding:18px;
-  box-shadow:0 14px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03) inset,0 0 40px rgba(231,76,60,.04);max-width:540px;width:92vw;overflow:hidden;
+.bingo-card{background:linear-gradient(145deg,var(--screen-inner),var(--surface));border:1px solid var(--border);border-radius:16px;padding:16px;
+  box-shadow:0 14px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03) inset,0 0 40px rgba(231,76,60,.04);max-width:min(92vw,520px,calc(100vh - var(--hdr-h) - 96px));max-height:calc(100vh - var(--hdr-h) - 20px);width:92vw;overflow:hidden;
   transform:scale(.85) translateY(30px);transition:transform .4s cubic-bezier(.4,0,.2,1);position:relative}
 .bingo-overlay.open .bingo-card{transform:scale(1) translateY(0)}
 .bingo-card-header{text-align:center;font-weight:900;font-size:1.05rem;margin-bottom:3px;
@@ -841,8 +862,9 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .bingo-cell.losing{animation:losePoof .55s ease forwards;position:relative;z-index:5}
 
 /* ── SUMMARY ── */
-#summary-screen{background:radial-gradient(ellipse at 50% 0%,var(--screen-inner) 0%,var(--bg) 60%);overflow-y:auto;padding-bottom:80px;justify-content:flex-start}
-.summary-wrap{max-width:620px;width:92vw;padding:24px 10px 60px}
+#summary-screen{background:radial-gradient(ellipse at 50% 0%,var(--screen-inner) 0%,var(--bg) 60%);overflow:hidden;padding:10px 16px;justify-content:center}
+.summary-wrap{max-width:620px;width:92vw;max-height:100%;display:flex;flex-direction:column;padding:6px 4px}
+#summaryList{max-height:calc(100vh - var(--hdr-h) - var(--ftr-safe) - 180px);overflow-y:auto;padding-right:4px}
 .summary-title{font-size:1.3rem;font-weight:900;text-align:center;margin-bottom:14px;
   background:linear-gradient(135deg,#fff 0%,#e8d5ff 40%,#aaa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
@@ -935,25 +957,26 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .sr-bummer-none{font-size:.65rem;color:#333;letter-spacing:.1em;text-transform:uppercase;margin-top:-4px}
 .sr-bummer-sub{font-size:.68rem;color:#444;max-width:260px;line-height:1.5}
 /* inline result cards (top 5, embedded in result screen) */
-#srInline{width:100%;max-height:min(calc(100vh - 440px),560px);overflow-y:auto;overflow-x:hidden;transition:max-height .35s ease}
-@media(min-width:1100px){#srInline{max-height:min(calc(100vh - 360px),900px)}}
-.sr-inline-header{font-size:.65rem;font-weight:900;letter-spacing:.1em;color:#555;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sr-inline-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
-.sr-inline-card{border:1.5px solid #2a2a40;border-radius:12px;padding:0;display:flex;flex-direction:column;margin-bottom:0;position:relative;transition:filter .2s,box-shadow .2s;overflow:hidden}
+#srInline{width:100%;max-height:none;overflow:visible;transition:max-height .35s ease}
+.sr-inline-header{font-size:.62rem;font-weight:900;letter-spacing:.1em;color:#555;text-transform:uppercase;margin-bottom:3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sr-inline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+@media(min-width:1024px){.sr-inline-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}}
+.sr-inline-card{border:1.5px solid #2a2a40;border-radius:10px;padding:0;display:flex;flex-direction:column;margin-bottom:0;position:relative;transition:filter .2s,box-shadow .2s;overflow:hidden}
 .sr-inline-card:hover{filter:brightness(1.1)}
 .sr-inline-card.clicked{outline:2px solid var(--accent);outline-offset:-2px}
 .sr-inline-thumb-wrap{position:relative;width:100%;flex-shrink:0;line-height:0}
-.sr-inline-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;display:block;border-radius:0}
-.sr-inline-thumb-badge{position:absolute;top:6px;left:6px;font-size:.65rem;font-weight:900;letter-spacing:.07em;padding:2px 8px;border-radius:4px;line-height:1.5;pointer-events:none;text-transform:uppercase;backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.sr-inline-age-badge{position:absolute;top:6px;right:6px;font-size:.65rem;font-weight:900;letter-spacing:.07em;padding:2px 8px;border-radius:4px;line-height:1.5;pointer-events:none;text-transform:uppercase;backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.sr-inline-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 9px 8px}
-.sr-inline-title{font-size:.82rem;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
-.sr-inline-meta{font-size:.68rem;color:#888}
-.sr-inline-date{font-size:.62rem;color:#6a8a9a;line-height:1.4}
-.sr-inline-actions{display:flex;gap:5px;margin-top:auto;padding-top:5px}
-.sr-inline-stars{display:grid;grid-template-columns:1fr 1fr;gap:1px 5px;margin-top:3px}
-.sr-inline-stars .vt-star{font-size:.78rem;padding:1px 2px;min-height:auto}
-.sri-score{font-size:.62rem;font-weight:800;text-align:center;margin-top:3px;letter-spacing:.03em;min-height:1em}
+.sr-inline-thumb{width:100%;aspect-ratio:16/9;max-height:132px;object-fit:cover;background:#111;display:block;border-radius:0}
+.sr-inline-thumb-badge{position:absolute;top:6px;left:6px;font-size:.62rem;font-weight:900;letter-spacing:.07em;padding:2px 7px;border-radius:4px;line-height:1.45;pointer-events:none;text-transform:uppercase;backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sr-inline-age-badge{position:absolute;top:6px;right:6px;font-size:.62rem;font-weight:900;letter-spacing:.07em;padding:2px 7px;border-radius:4px;line-height:1.45;pointer-events:none;text-transform:uppercase;backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sr-inline-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:5px 7px 6px}
+.sr-inline-title{font-size:.75rem;font-weight:700;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.sr-inline-meta{font-size:.63rem;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-inline-date{font-size:.59rem;color:#6a8a9a;line-height:1.25}
+.sr-inline-actions{display:flex;gap:4px;margin-top:auto;padding-top:3px}
+.sr-inline-actions .vt-btn{padding:5px 6px;font-size:.68rem;border-radius:7px}
+.sr-inline-stars{display:grid;grid-template-columns:1fr 1fr;gap:0 4px;margin-top:1px}
+.sr-inline-stars .vt-star{font-size:.7rem;padding:0 1px;min-height:auto;line-height:1.1}
+.sri-score{font-size:.58rem;font-weight:800;text-align:center;margin-top:1px;letter-spacing:.03em;min-height:.9em}
 
 /* ── BINGO SETUP PANEL ── */
 .bingo-setup{position:fixed;top:var(--hdr-h);right:0;bottom:0;width:340px;background:linear-gradient(180deg,var(--card),#111120);border-left:1px solid #2a2a40;z-index:460;
@@ -969,9 +992,9 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 
 /* ── 7.20.0 QoL ── */
 .rp-var{color:var(--accent);text-shadow:0 0 14px rgba(231,76,60,.5)}
-.result-meta{margin:6px 0 0;text-align:center}
-.era-chip{display:inline-block;font-size:.66rem;color:#cbd3e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:3px 10px}
-.dork-chips{display:flex;gap:6px;align-items:center;justify-content:center;margin:8px 0 2px;flex-wrap:wrap}
+.result-meta{margin:0;text-align:center}
+.era-chip{display:inline-block;font-size:.64rem;color:#cbd3e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:2px 9px}
+.dork-chips{display:flex;gap:5px;align-items:center;justify-content:center;margin:0;flex-wrap:wrap}
 .dork-lbl{font-size:.6rem;color:#778}
 .dork-chip{background:var(--card2);border:1px solid #2a2a45;color:#99a;padding:3px 9px;border-radius:12px;font-size:.62rem;font-weight:600;cursor:pointer}
 .dork-chip.active{border-color:var(--accent);color:var(--accent);background:rgba(231,76,60,.1)}
@@ -1009,11 +1032,11 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 .credit-footer .ft-wordmark{width:auto;height:22px;border:none;border-radius:0;object-fit:contain}
 .cf-close{background:none;border:none;color:#444;font-size:.9rem;cursor:pointer;padding:2px 6px;margin-left:4px}.cf-close:hover{color:#aaa}
 .cf-sep{color:#777;font-size:.7rem}
-html.footer-hidden .main{bottom:0}
+html.footer-hidden{--ftr-safe:52px}
 #footerRecallBtn.cf-recall{position:fixed;bottom:10px;left:16px;top:auto;z-index:170;background:rgba(16,16,28,.9);border:1px solid rgba(255,255,255,.16);color:#ccd;font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s,border-color .15s,color .15s;backdrop-filter:blur(6px)}
 #footerRecallBtn.cf-recall.show{opacity:.88;pointer-events:auto;transform:translateY(0)}
 #footerRecallBtn.cf-recall:hover{opacity:1;border-color:#e74c3c;color:#fff}
-@media(max-width:1100px){:root{--ftr-h:108px}.credit-footer{padding:8px 10px 6px;font-size:.7rem;gap:8px;row-gap:4px}.credit-footer img{width:24px;height:24px}}
+@media(max-width:1100px){:root{--ftr-h:96px}.credit-footer{padding:8px 10px 6px;font-size:.7rem;gap:8px;row-gap:4px}.credit-footer img{width:24px;height:24px}}
 @media(max-width:600px){
   :root{--ftr-h:96px}
   .credit-footer{padding:8px 10px 6px;gap:6px;flex-wrap:wrap}
@@ -1290,6 +1313,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 <canvas id="bubbleCanvas"></canvas>
 <div class="main">
   <div id="start-screen" class="screen active">
+    <div class="screen-stage">
     <div class="logo-area">
       <img class="big-avatar" id="bigAvatarImg" alt="KVN AUST">
       <h1 title="Click for the Koenig passage that named this tool" onclick="showSonderModal()" style="cursor:help">Sonder</h1>
@@ -1311,9 +1335,11 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 <!-- Hosted-only download callout intentionally omitted — injected by the wrapper at kvnaust.falcontechnix.com. The .free-glow CSS below stays so the wrapper-injected markup picks up the styling. -->
 
     </div>
+    </div>
   </div>
 
   <div id="wheel-screen" class="screen">
+    <div class="screen-stage">
     <div class="wheel-top" id="wheelTop">
       <div class="wheel-count-wrap"><label>Slots:</label><input type="number" id="wheelCount" value="20" min="4" max="60" oninput="rebuildWheel()" onkeydown="if(event.key==='Enter'){event.preventDefault();rebuildWheel()}" aria-label="Number of wheel slots"><button onclick="rebuildWheel()">Set</button></div>
       <div class="wheel-mode-btns"><button class="active" id="modeRandom" onclick="setWheelMode('random')">Random</button><button id="modeSelected" onclick="setWheelMode('selected')">Selected</button><button id="modeDeepDive" onclick="toggleDeepDive()" style="background:linear-gradient(135deg,#006064,#00838f);color:#b2ebf2">Deep Dive</button></div>
@@ -1335,14 +1361,18 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       <div class="spin-label" id="spinLabel"><span class="sdi active" id="sdiCW">↻</span><span class="spin-text">SPIN</span><span class="sdi" id="sdiCCW">↺</span></div>
     </div>
     <div class="spin-hint">or press Ctrl+Enter</div>
+    </div>
   </div>
 
   <div id="format-screen" class="screen" onclick="goNext()">
+    <div class="screen-stage">
     <div class="format-banner" id="formatBanner"></div>
     <div class="click-hint">click anywhere to continue</div>
+    </div>
   </div>
 
   <div id="number-screen" class="screen">
+    <div class="screen-stage">
     <div class="number-box">
       <div id="numSingle" style="display:flex;flex-direction:column;align-items:center;gap:20px">
         <div class="rolling-number" id="rollingNumber">0000</div>
@@ -1362,63 +1392,71 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       </div>
       <button class="gen-btn" id="genBtn" onclick="generateNumber()">GENERATE</button>
     </div>
+    </div>
   </div>
 
   <div id="result-screen" class="screen">
-    <div class="result-sub">Search YouTube for:</div>
-    <div class="result-pill" id="resultPill" onclick="openPillEditor()" role="status" aria-live="polite"></div>
-    <div class="result-meta" id="resultMeta" style="display:none"><span class="era-chip" id="eraChip"></span></div>
-    <div class="dork-chips" id="dorkChips"><span class="dork-lbl">+ year filter:</span><button class="dork-chip" data-y="2008" onclick="setDork(this)">before:2008</button><button class="dork-chip" data-y="2012" onclick="setDork(this)">before:2012</button><button class="dork-chip" data-y="2016" onclick="setDork(this)">before:2016</button><button class="dork-chip" data-y="2020" onclick="setDork(this)">before:2020</button></div>
-    <div class="video-tracker">
-      <div class="vt-row" id="vtBtnRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="screen-stage result-stage">
+    <div class="result-top-bar">
+      <div class="result-sub">Search YouTube for:</div>
+      <div class="result-pill" id="resultPill" onclick="openPillEditor()" role="status" aria-live="polite"></div>
+      <div class="vt-row" id="vtBtnRow">
         <button class="vt-btn copy-btn" onclick="copyResult()">Copy</button>
         <button class="vt-btn rerand-btn" onclick="reRandomize()">Re-Randomize</button>
       </div>
-      <div id="srInline" style="margin-top:10px"></div>
-      <div id="vtManualEntry" style="display:none">
-        <div class="vt-label" style="margin-top:6px">Found a video? Paste the link &amp; rate it:</div>
-        <div class="vt-row"><input class="vt-input" id="vtLink" type="text" placeholder="https://youtube.com/watch?v=..." oninput="onVideoLinkChange(this.value)"><span id="vtFetchStatus" style="font-size:.55rem;color:var(--muted);margin-left:4px"></span></div>
-        <div class="vt-row" style="gap:4px">
-          <input class="vt-input" id="vtDatePosted" type="text" placeholder="Date posted (e.g. 30/10/2006)" style="flex:1">
-          <input class="vt-input" id="vtViews" type="text" placeholder="Views (e.g. 0)" style="width:70px">
-          <input class="vt-input" id="vtChannelVids" type="text" placeholder="Ch. videos (e.g. 1)" style="width:90px">
+    </div>
+    <div class="result-chips-row">
+      <div class="result-meta" id="resultMeta" style="display:none"><span class="era-chip" id="eraChip"></span></div>
+      <div class="dork-chips" id="dorkChips"><span class="dork-lbl">+ year filter:</span><button class="dork-chip" data-y="2008" onclick="setDork(this)">before:2008</button><button class="dork-chip" data-y="2012" onclick="setDork(this)">before:2012</button><button class="dork-chip" data-y="2016" onclick="setDork(this)">before:2016</button><button class="dork-chip" data-y="2020" onclick="setDork(this)">before:2020</button></div>
+    </div>
+    <div class="video-tracker">
+      <div id="srInline"></div>
+      <div class="vt-manual-dock">
+        <div id="vtManualEntry" style="display:none">
+          <div class="vt-manual-row">
+            <span class="vt-label">Found:</span>
+            <input class="vt-input" id="vtLink" type="text" placeholder="https://youtube.com/watch?v=..." oninput="onVideoLinkChange(this.value)" style="flex:2.2">
+            <span id="vtFetchStatus" style="font-size:.55rem;color:var(--muted)"></span>
+            <input class="vt-input" id="vtDatePosted" type="text" placeholder="Date (e.g. 30/10/2006)" style="flex:1;max-width:155px">
+            <input class="vt-input" id="vtViews" type="text" placeholder="Views (e.g. 0)" style="width:72px;flex:0 0 auto">
+            <input class="vt-input" id="vtChannelVids" type="text" placeholder="Ch. vids" style="width:82px;flex:0 0 auto">
+          </div>
+        </div>
+        <div id="vtRatingSection" style="display:none">
+          <div class="vt-rating-row">
+            <div style="text-align:center"><div class="vt-label">Entertainment</div><div class="vt-stars" data-metric="entertainment">
+              <span class="vt-star" data-v="1" onclick="setMetric('entertainment',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('entertainment',2)">&#9733;</span>
+              <span class="vt-star" data-v="3" onclick="setMetric('entertainment',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('entertainment',4)">&#9733;</span>
+              <span class="vt-star" data-v="5" onclick="setMetric('entertainment',5)">&#9733;</span>
+            </div></div>
+            <div style="text-align:center"><div class="vt-label">Weirdness</div><div class="vt-stars" data-metric="weirdness">
+              <span class="vt-star" data-v="1" onclick="setMetric('weirdness',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('weirdness',2)">&#9733;</span>
+              <span class="vt-star" data-v="3" onclick="setMetric('weirdness',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('weirdness',4)">&#9733;</span>
+              <span class="vt-star" data-v="5" onclick="setMetric('weirdness',5)">&#9733;</span>
+            </div></div>
+            <div style="text-align:center"><div class="vt-label">Gem Factor</div><div class="vt-stars" data-metric="gem">
+              <span class="vt-star" data-v="1" onclick="setMetric('gem',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('gem',2)">&#9733;</span>
+              <span class="vt-star" data-v="3" onclick="setMetric('gem',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('gem',4)">&#9733;</span>
+              <span class="vt-star" data-v="5" onclick="setMetric('gem',5)">&#9733;</span>
+            </div></div>
+            <div style="text-align:center"><div class="vt-label">I Just Liked It</div><div class="vt-stars" data-metric="liked">
+              <span class="vt-star" data-v="1" onclick="setMetric('liked',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('liked',2)">&#9733;</span>
+              <span class="vt-star" data-v="3" onclick="setMetric('liked',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('liked',4)">&#9733;</span>
+              <span class="vt-star" data-v="5" onclick="setMetric('liked',5)">&#9733;</span>
+            </div></div>
+          </div>
         </div>
       </div>
-      <div id="vtRatingSection" style="display:none">
-        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
-          <div style="text-align:center"><div class="vt-label">Entertainment</div><div class="vt-stars" data-metric="entertainment">
-            <span class="vt-star" data-v="1" onclick="setMetric('entertainment',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('entertainment',2)">&#9733;</span>
-            <span class="vt-star" data-v="3" onclick="setMetric('entertainment',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('entertainment',4)">&#9733;</span>
-            <span class="vt-star" data-v="5" onclick="setMetric('entertainment',5)">&#9733;</span>
-          </div></div>
-          <div style="text-align:center"><div class="vt-label">Weirdness</div><div class="vt-stars" data-metric="weirdness">
-            <span class="vt-star" data-v="1" onclick="setMetric('weirdness',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('weirdness',2)">&#9733;</span>
-            <span class="vt-star" data-v="3" onclick="setMetric('weirdness',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('weirdness',4)">&#9733;</span>
-            <span class="vt-star" data-v="5" onclick="setMetric('weirdness',5)">&#9733;</span>
-          </div></div>
-          <div style="text-align:center"><div class="vt-label">Gem Factor</div><div class="vt-stars" data-metric="gem">
-            <span class="vt-star" data-v="1" onclick="setMetric('gem',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('gem',2)">&#9733;</span>
-            <span class="vt-star" data-v="3" onclick="setMetric('gem',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('gem',4)">&#9733;</span>
-            <span class="vt-star" data-v="5" onclick="setMetric('gem',5)">&#9733;</span>
-          </div></div>
-          <div style="text-align:center"><div class="vt-label">I Just Liked It</div><div class="vt-stars" data-metric="liked">
-            <span class="vt-star" data-v="1" onclick="setMetric('liked',1)">&#9733;</span><span class="vt-star" data-v="2" onclick="setMetric('liked',2)">&#9733;</span>
-            <span class="vt-star" data-v="3" onclick="setMetric('liked',3)">&#9733;</span><span class="vt-star" data-v="4" onclick="setMetric('liked',4)">&#9733;</span>
-            <span class="vt-star" data-v="5" onclick="setMetric('liked',5)">&#9733;</span>
-          </div></div>
-        </div>
-      </div>
-      <div class="vt-row">
+      <div class="vt-actions-bar">
         <button class="vt-btn save" onclick="saveVideo()">Save &amp; Next Round</button>
         <button class="vt-btn save-rerand" onclick="saveAndReRandomize()">Save &amp; Re-randomize</button>
         <button class="vt-btn skip" onclick="skipVideo()">Skip</button>
-      </div>
-      <div class="vt-row">
         <button class="vt-btn endonly" onclick="saveAndEnd()">Save &amp; End Game</button>
         <button class="vt-btn share-discord" onclick="shareToDiscord()">Copy for Discord</button>
-        <button class="vt-btn" onclick="shareResultCard()">&#128444; Share Card</button>
+        <button class="vt-btn share-svg" onclick="shareResultCard()">Share Card</button>
         <button class="vt-btn end" onclick="endSession()">End Game</button>
       </div>
+    </div>
     </div>
   </div>
 
@@ -2309,6 +2347,7 @@ function syncFooterUi(){
   document.documentElement.classList.toggle('footer-hidden',hidden);
   const rb=document.getElementById('footerRecallBtn');
   if(rb)rb.classList.toggle('show',hidden);
+  if(typeof scheduleFitActiveScreen==='function')scheduleFitActiveScreen();
 }
 function hideFooter(){
   const f=document.getElementById('creditFooter');if(f)f.classList.add('hidden');
@@ -2577,12 +2616,13 @@ function clearErrors(){errorLog=[];updateErrBadge();document.getElementById('err
 function showScreen(id){
   const prev=document.getElementById(currentScreen),next=document.getElementById(id);
   if(prev){prev.classList.remove('active');prev.classList.add('exit-left');setTimeout(()=>prev.classList.remove('exit-left'),500)}
-  setTimeout(()=>next.classList.add('active'),80);
+  setTimeout(()=>{next.classList.add('active');scheduleFitActiveScreen();},80);
   currentScreen=id;
   const idx=SCREENS.indexOf(id);
   if(idx>maxReachedIdx)maxReachedIdx=idx;
   updateNavArrows();updateBingoBtn();
   saveGameState();
+  scheduleFitActiveScreen();
 }
 
 function updateNavArrows(){
@@ -4184,6 +4224,7 @@ function _showManualEntry(){
   const rs=document.getElementById('vtRatingSection');
   if(me)me.style.display='';
   if(rs)rs.style.display='';
+  scheduleFitActiveScreen();
 }
 function copyResult(){const q=getQ();navigator.clipboard.writeText(q).then(()=>showToast('Copied!')).catch(()=>{})}
 function searchYouTube(){const q=getQ();window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=CAI%253D','_blank')}
@@ -4200,8 +4241,9 @@ async function browseResults(){
   const box=document.getElementById('srInline');
   if(!box)return;
   // Inline video list requires the wrapper YT proxy — not available in FOSS
-  if(!window.__KVN_WRAPPER_LOADED__){box.innerHTML='';return;}
+  if(!window.__KVN_WRAPPER_LOADED__){box.innerHTML='';scheduleFitActiveScreen();return;}
   box.innerHTML=`<div class="sr-loading-box" role="status" aria-live="polite"><div class="sr-throbber-row"><div class="sr-throbber" aria-hidden="true"></div><span class="sr-loading-text">Searching YouTube via proxy...</span></div><div class="sr-skeleton-row" aria-hidden="true"><div class="sr-skel-card"></div><div class="sr-skel-card"></div><div class="sr-skel-card"></div></div></div>`;
+  scheduleFitActiveScreen();
 
   const results=await searchInvidious(finalString);
   if(!results||!results.length){
@@ -4212,6 +4254,7 @@ async function browseResults(){
       <button class="vt-btn yt-btn" style="margin-top:4px;font-size:.7rem" onclick="searchYouTube()">Open in YouTube ↗</button>
     </div>`;
     _showManualEntry();
+    scheduleFitActiveScreen();
     return;
   }
 
@@ -4334,6 +4377,7 @@ function renderInlineResults(){
         </div>
       </div>`;
     }).join('')+'</div>';
+  scheduleFitActiveScreen();
 }
 
 async function searchInvidious(query){
@@ -4525,6 +4569,7 @@ function resetTracker(){
   const rs=document.getElementById('vtRatingSection');
   if(me)me.style.display='none';
   if(rs)rs.style.display='none';
+  scheduleFitActiveScreen();
 }
 
 function avgMetric(m){const vals=Object.values(m).filter(v=>v>0);return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):0}
@@ -7308,6 +7353,33 @@ function shareSoloBingoPNG(){
   });
 }
 (()=>{const qp=new URLSearchParams(location.search).get('bingo');if(qp&&/^[A-Za-z0-9]{4,12}$/.test(qp))setTimeout(()=>openGroupBingo(qp.toUpperCase()),450);})();
+
+let _fitRaf=0;
+function fitActiveScreen(){
+  const stages=document.querySelectorAll('.screen-stage');
+  if(window.innerWidth<=768){stages.forEach(s=>{s.style.transform='';});return;}
+  const scr=document.querySelector('.screen.active')||document.getElementById(currentScreen);
+  if(!scr||scr.id==='summary-screen')return;
+  const stage=scr.querySelector(':scope > .screen-stage');
+  if(!stage)return;
+  stage.style.transform='';
+  const availW=Math.max(100,scr.clientWidth-16);
+  const availH=Math.max(100,scr.clientHeight-8);
+  const natW=stage.scrollWidth;
+  const natH=stage.scrollHeight;
+  if(!natW||!natH)return;
+  const s=Math.min(availW/natW,availH/natH,1);
+  if(s<0.995){
+    stage.style.transform='scale('+Math.max(0.55,s).toFixed(4)+')';
+  }
+}
+function scheduleFitActiveScreen(){
+  if(_fitRaf)cancelAnimationFrame(_fitRaf);
+  _fitRaf=requestAnimationFrame(()=>{_fitRaf=0;fitActiveScreen();});
+}
+window.addEventListener('resize',scheduleFitActiveScreen);
+document.addEventListener('DOMContentLoaded',()=>{scheduleFitActiveScreen();setTimeout(fitActiveScreen,250);});
+scheduleFitActiveScreen();
 
 </script>
 
