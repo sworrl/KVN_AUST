@@ -1526,7 +1526,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 </div>
 
 <!-- PANELS -->
-<section class="format-panel" id="formatPanel" aria-label="Format Browser" data-wfx-surface><button class="fp-close" onclick="toggleFormatPanel()" aria-label="Close format browser" data-wfx-ignore>&times;</button><h2 style="font-size:.9rem;margin-bottom:2px;color:#eee;display:flex;align-items:center;gap:6px;flex-wrap:wrap">Format Browser <span id="fpMapBadge" style="font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(231,76,60,.18);border:1px solid rgba(231,76,60,.45);color:#ff8a7a;letter-spacing:.03em">Map 5.0</span></h2><div id="fpMapSub" style="font-size:.62rem;color:#778;margin-bottom:8px">KVN AUST Recycle Bin Map 5.0 + Discord leads &middot; <a href="https://github.com/sworrl/KVN_AUST/blob/main/FORMAT-MAP.md" target="_blank" rel="noopener" style="color:#8ab4f8;text-decoration:none">FORMAT-MAP.md</a></div>
+<section class="format-panel" id="formatPanel" aria-label="Format Browser"><button class="fp-close" onclick="toggleFormatPanel()" aria-label="Close format browser" data-wfx-ignore>&times;</button><h2 style="font-size:.9rem;margin-bottom:2px;color:#eee;display:flex;align-items:center;gap:6px;flex-wrap:wrap">Format Browser <span id="fpMapBadge" style="font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(231,76,60,.18);border:1px solid rgba(231,76,60,.45);color:#ff8a7a;letter-spacing:.03em">Map 5.0</span></h2><div id="fpMapSub" style="font-size:.62rem;color:#778;margin-bottom:8px">KVN AUST Recycle Bin Map 5.0 + Discord leads &middot; <a href="https://github.com/sworrl/KVN_AUST/blob/main/FORMAT-MAP.md" target="_blank" rel="noopener" style="color:#8ab4f8;text-decoration:none">FORMAT-MAP.md</a></div>
   <input class="fp-search" id="fpSearch" type="text" placeholder="Search formats..." oninput="filterFormats(this.value)">
   <div class="fp-cats" id="fpCats">
     <button class="fp-cat active" data-cat="all" onclick="fpSetCat(this)">All</button>
@@ -1540,8 +1540,8 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
   </div>
   <div class="fp-count" id="fpCount"></div>
   <div class="fp-actions"><button onclick="fpSelectAll()">All</button><button onclick="fpSelectNone()">None</button><button onclick="fpSelectRandom()">Random 20</button><button onclick="fpSelectFavs()" style="color:#f1c40f">&#9733; Favs</button><button onclick="fpBingoPicks()" style="background:#e74c3c;color:#fff">KVN Picks</button></div><div id="formatList"></div></section>
-<section class="history-panel" id="historyPanel" aria-label="Game History" data-wfx-surface><button class="hp-close" onclick="toggleHistory()" aria-label="Close history" data-wfx-ignore>&times;</button><h2 style="font-size:.9rem;margin-bottom:8px;color:#aaa">Game History</h2><div id="historyList"></div></section>
-<section class="kvn-videos-panel" id="kvnVideosPanel" aria-label="KVN AUST Recycle Bin Videos" data-wfx-surface><button class="kvp-close" onclick="toggleKvnVideos()" aria-label="Close videos panel" data-wfx-ignore>&times;</button>
+<section class="history-panel" id="historyPanel" aria-label="Game History"><button class="hp-close" onclick="toggleHistory()" aria-label="Close history" data-wfx-ignore>&times;</button><h2 style="font-size:.9rem;margin-bottom:8px;color:#aaa">Game History</h2><div id="historyList"></div></section>
+<section class="kvn-videos-panel" id="kvnVideosPanel" aria-label="KVN AUST Recycle Bin Videos"><button class="kvp-close" onclick="toggleKvnVideos()" aria-label="Close videos panel" data-wfx-ignore>&times;</button>
   <h2 style="font-size:.9rem;margin-bottom:4px;color:#aaa">KVN AUST · Recycle Bin Series</h2>
   <div style="font-size:.62rem;color:#666;margin-bottom:10px">Every Recycle Bin / 0-View / mapping video on <a href="https://www.youtube.com/@KVNAUST" target="_blank" style="color:#e74c3c">@KVNAUST</a></div>
   <div id="kvnVideosList"></div>
@@ -1588,7 +1588,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 </div>
 
 <!-- BINGO SETUP PANEL -->
-<div class="bingo-setup" id="bingoSetup" data-wfx-surface>
+<div class="bingo-setup" id="bingoSetup">
   <button class="bs-close" onclick="toggleBingoSetup()" data-wfx-ignore>&times;</button>
   <h3>Bingo Categories</h3>
   <div style="font-size:.6rem;color:var(--muted);margin-bottom:8px">All categories are shuffled randomly across the 24 squares each game.</div>
@@ -1916,7 +1916,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
 </div>
 
 <!-- FOOTER -->
-<footer class="credit-footer" id="creditFooter" data-wfx-surface>
+<footer class="credit-footer" id="creditFooter">
   <span style="color:#888;font-size:.7rem;font-weight:600">for</span>
   <div class="cf-group">
     <img id="footerKvnAvatar" alt="KVN AUST" style="border-color:#e74c3c">
