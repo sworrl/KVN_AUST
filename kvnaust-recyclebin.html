@@ -636,18 +636,17 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .vt-rating-row .vt-label{font-size:.64rem}
 .vt-rating-row .vt-star{font-size:1.08rem}
 .vt-actions-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:4px;flex-wrap:wrap}
-.vt-flow-group{display:flex;align-items:center;gap:6px;flex:1 1 360px;min-width:0}
-.vt-flow-group .vt-btn{padding:8px 12px;font-size:.74rem;border-radius:9px}
-.vt-flow-group .vt-btn.save{flex:1.45}
-.vt-flow-group .vt-btn.save-rerand{flex:1.05}
-.vt-flow-group .vt-btn.end{flex:.8;background:rgba(231,76,60,.16);border:1px solid rgba(231,76,60,.4);color:#fca5a5;box-shadow:none}
+.vt-flow-group{display:flex;align-items:center;gap:6px;flex:1 1 420px;min-width:0}
+.vt-flow-group .vt-btn{padding:8px 11px;font-size:.73rem;border-radius:9px}
+.vt-flow-group .vt-btn.bingo-act{flex:1.2;background:linear-gradient(180deg,#14b8a6,#0f766e);color:#fff}
+.vt-flow-group .vt-btn.save{flex:1.15}
+.vt-flow-group .vt-btn.save-rerand{flex:.95}
+.vt-flow-group .vt-btn.end{flex:.75;background:rgba(231,76,60,.16);border:1px solid rgba(231,76,60,.4);color:#fca5a5;box-shadow:none}
 .vt-flow-group .vt-btn.end:hover{background:rgba(231,76,60,.28);color:#fff}
 .vt-util-group{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .vt-util-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;padding:7px 10px;border-radius:8px;font-size:.68rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .vt-util-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
 .vt-util-btn.discord:hover{border-color:rgba(88,101,242,.6);color:#a5b4fc}
-.vt-util-btn.discard{color:#94a3b8;border-color:rgba(255,255,255,.08)}
-.vt-util-btn.discard:hover{color:#fca5a5;border-color:rgba(231,76,60,.45)}
 @media(max-width:768px){.vt-actions-bar{flex-direction:column;align-items:stretch}.vt-util-group{justify-content:center}}
 .vt-row{display:flex;gap:8px;width:100%;align-items:stretch;flex-wrap:wrap;justify-content:center}
 .vt-input{flex:1;min-width:200px;background:var(--card2);border:1px solid var(--border);color:#fff;padding:10px 14px;border-radius:10px;font-size:.82rem;font-family:'Inter',sans-serif;transition:border-color .2s,box-shadow .2s;
@@ -1510,14 +1509,14 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       </div>
       <div class="vt-actions-bar">
         <div class="vt-flow-group">
-          <button class="vt-btn save" id="vtNextBtn" onclick="smartNextRound()" data-wfx-pill>Next Spin</button>
-          <button class="vt-btn save-rerand" id="vtRerollBtn" onclick="smartReRandomize()" data-wfx-pill>Re-roll</button>
-          <button class="vt-btn end" id="vtEndBtn" onclick="smartEndGame()" data-wfx-pill>End Game</button>
+          <button class="vt-btn bingo-act" id="vtBingoBtn" onclick="toggleBingo()" title="Stamp a Bingo square to finish this round and spin again" data-wfx-pill>Bingo Card</button>
+          <button class="vt-btn save-rerand" id="vtRerollBtn" onclick="smartReRandomize()" title="Roll another search string for this round" data-wfx-pill>Re-roll</button>
+          <button class="vt-btn save" id="vtNextBtn" onclick="smartNextRound()" title="Auto-records rated/watched videos and spins the next round" data-wfx-pill>Next Spin</button>
+          <button class="vt-btn end" id="vtEndBtn" onclick="smartEndGame()" title="Auto-records rated/watched videos and ends the game" data-wfx-pill>End Game</button>
         </div>
         <div class="vt-util-group">
           <button class="vt-util-btn discord" onclick="shareToDiscord()" title="Copy rich Discord post" data-wfx-pill>Discord</button>
           <button class="vt-util-btn" onclick="shareResultCard()" title="Export shareable card" data-wfx-pill>Share Card</button>
-          <button class="vt-util-btn discard" id="vtDiscardBtn" onclick="skipVideo()" title="Discard current entry and spin next round" style="display:none" data-wfx-pill>Discard</button>
         </div>
       </div>
     </div>
@@ -4719,9 +4718,9 @@ function renderInlineResults(){
           <div class="sr-inline-stars">${stars}</div>
           <div class="sri-score">${scoreHtml}</div>
           <div class="sr-inline-actions">
-            <button class="vt-btn" data-wfx-pill style="background:var(--accent);flex:1" onclick="watchVideoInline(${i})">Watch</button>
-            <button class="vt-btn" data-wfx-pill style="background:var(--card2);flex:1" onclick="saveVideoFromSearch(${i})">Save</button>
-            <button class="vt-btn add-records" data-wfx-pill style="flex:1" onclick="saveAndRecordFromSearch(${i})">Record</button>
+            <button class="vt-btn" data-wfx-pill style="background:var(--accent);flex:1" onclick="watchVideoInline(${i})" title="Open on YouTube and track in this round">Watch</button>
+            <button class="vt-btn add-records" data-wfx-pill style="flex:1" onclick="saveAndRecordFromSearch(${i})" title="Submit this video to the Community Records leaderboard">Log Find</button>
+            <button class="vt-btn" data-wfx-pill style="background:var(--card2);flex:.85" onclick="saveVideoFromSearch(${i})" title="Load into manual details & Discord share">Details</button>
           </div>
         </div>
       </div>`;
@@ -4814,8 +4813,8 @@ function renderSearchResults(){
         <div class="sr-views">${views} ${v.viewCount===1?'view':'views'}${dateStr?` &middot; ${dateStr} (${ageStr})`:''}</div>
         <div class="sr-actions">
           <button class="vt-btn" data-wfx-pill style="background:var(--accent)" onclick="watchVideo(${i})">Watch</button>
-          <button class="vt-btn" data-wfx-pill style="background:var(--card2)" onclick="saveVideoFromSearch(${i})">Save to Round</button>
-          <button class="vt-btn add-records" data-wfx-pill onclick="saveAndRecordFromSearch(${i})">Record</button>
+          <button class="vt-btn add-records" data-wfx-pill onclick="saveAndRecordFromSearch(${i})" title="Submit to Community Records leaderboard">Log Find</button>
+          <button class="vt-btn" data-wfx-pill style="background:var(--card2)" onclick="saveVideoFromSearch(${i})" title="Load into manual details & Discord share">Details</button>
         </div>
         <div class="sr-rate" data-idx="${i}">
           ${['entertainment','weirdness','gem','liked'].map(m=>
@@ -4832,20 +4831,25 @@ function renderSearchResults(){
 function watchVideo(idx){
   const v=currentSearchVideos[idx];if(!v)return;
   v.clicked=true;
+  _fillTrackerFromSearchVideo(v);
   window.open('https://www.youtube.com/watch?v='+v.videoId,'_blank');
   renderSearchResults();
+  saveGameState();
 }
 function watchVideoInline(idx){
   const v=currentSearchVideos[idx];if(!v)return;
   v.clicked=true;
+  _fillTrackerFromSearchVideo(v);
   window.open('https://www.youtube.com/watch?v='+v.videoId,'_blank');
   renderInlineResults();
+  saveGameState();
 }
 
 function rateSearchVideo(idx,metric,value){
   const v=currentSearchVideos[idx];if(!v)return;
   v.rating[metric]=value;
-  if(searchResultsOpen){renderSearchResults();return;}
+  _fillTrackerFromSearchVideo(v);
+  if(searchResultsOpen){renderSearchResults();saveGameState();return;}
   // Surgical update — avoid full re-render on every star click
   const card=document.getElementById(`sri-${idx}`);
   if(card){
@@ -4992,29 +4996,30 @@ function pickAlternateFormat(excludeLabel){
 function hasPendingRoundData(){
   const lnk=(document.getElementById('vtLink')?.value||'').trim();
   const rated=Object.values(currentMetrics||{}).some(v=>v>0);
-  return !!(lnk||rated);
+  const picked=Array.isArray(currentSearchVideos)&&currentSearchVideos.some(v=>v&&(v.clicked||avgMetric(v.rating)>0));
+  return !!(lnk||rated||picked);
 }
 function updateReRandButtons(){
   const isStatic=!!(chosenFormat&&chosenFormat.sp==='static');
-  const dirty=hasPendingRoundData();
   const b1=document.querySelector('#vtBtnRow .rerand-btn');
   const b2=document.getElementById('vtRerollBtn')||document.querySelector('.vt-actions-bar .save-rerand');
-  const bNext=document.getElementById('vtNextBtn');
-  const bEnd=document.getElementById('vtEndBtn');
-  const bDisc=document.getElementById('vtDiscardBtn');
+  const bBingo=document.getElementById('vtBingoBtn');
   if(b1){
     b1.textContent=isStatic?'Roll New Format':'Re-Randomize';
     if(isStatic)b1.title='Fixed search phrase (no variable digits) - rolls a new format';
     else b1.removeAttribute('title');
   }
   if(b2){
-    b2.textContent=dirty?(isStatic?'Save & New Format':'Save & Re-roll'):(isStatic?'New Format':'Re-roll');
+    b2.textContent=isStatic?'New Format':'Re-roll';
     if(isStatic)b2.title='Fixed search phrase (no variable digits) - rolls a new format';
-    else b2.removeAttribute('title');
+    else b2.title='Roll another search string for this round';
   }
-  if(bNext)bNext.textContent=dirty?'Save & Next Spin':'Next Spin';
-  if(bEnd)bEnd.textContent=dirty?'Save & End':'End Game';
-  if(bDisc)bDisc.style.display=dirty?'':'none';
+  if(bBingo){
+    const showBingo=typeof bingoEnabled!=='undefined'?!!bingoEnabled:true;
+    bBingo.style.display=showBingo?'':'none';
+    const daubed=Array.isArray(bingoState)?bingoState.filter(Boolean).length:0;
+    bBingo.textContent=daubed>0?`Bingo (${daubed}/25)`:'Bingo Card';
+  }
 }
 
 function animatedReRandomize(callback){
@@ -5305,15 +5310,69 @@ async function fetchVideoMeta(vid){
   if(status)status.textContent='could not fetch';
   setTimeout(()=>{if(status)status.textContent=''},3000);
 }
-function saveVideo(){sessionRounds.push(makeRound());clearVtLink();showToast('Saved!');checkAchievements();setTimeout(()=>{resetTracker();startNextRound()},350)}
-function skipVideo(){sessionRounds.push({...makeRound(),link:'',rating:0,metrics:{entertainment:0,weirdness:0,gem:0,liked:0}});clearVtLink();resetTracker();startNextRound()}
-function smartNextRound(){if(hasPendingRoundData())saveVideo();else skipVideo()}
-function smartReRandomize(){
-  if(hasPendingRoundData()){saveAndReRandomize();return}
-  if(!chosenFormat){showToast('No format selected','warn');return}
-  animatedReRandomize((rolledNew)=>{showToast(rolledNew?`Rolled ${chosenFormat.label}`:'Re-rolled');browseResults();});
+function commitActiveRound(overrideVideo){
+  // Record every rated or picked video from this round automatically
+  const base=makeRound();
+  if(overrideVideo&&overrideVideo.videoId&&!base.link){
+    base.link='https://www.youtube.com/watch?v='+overrideVideo.videoId;
+  }
+  const picked=Array.isArray(currentSearchVideos)?currentSearchVideos.filter(v=>v&&(v.clicked||avgMetric(v.rating)>0)):[];
+  if(!base.link&&picked.length){
+    const top=picked[0];
+    base.link='https://www.youtube.com/watch?v='+top.videoId;
+    if(!base.rating&&avgMetric(top.rating)>0){
+      base.metrics={...top.rating};
+      base.rating=Math.round(avgMetric(top.rating)*10)/10;
+    }
+    if(top.published&&!base.datePosted)base.datePosted=fmtDateMDY(new Date(top.published*1000),true);
+    if(top.viewCount!==undefined&&!base.viewsWhenFound)base.viewsWhenFound=String(top.viewCount);
+  }
+  sessionRounds.push(base);
+  // Also log any additional rated/watched videos in this round as separate entries so none are lost
+  const loggedIds=new Set();
+  const mainVid=base.link?getVideoId(base.link):'';
+  if(mainVid)loggedIds.add(mainVid);
+  for(const v of picked){
+    if(!v.videoId||loggedIds.has(v.videoId))continue;
+    loggedIds.add(v.videoId);
+    const rAvg=Math.round(avgMetric(v.rating)*10)/10;
+    sessionRounds.push({
+      search:finalString,
+      format:chosenFormat?chosenFormat.label:'',
+      number:chosenNumber||'',
+      link:'https://www.youtube.com/watch?v='+v.videoId,
+      datePosted:v.published?fmtDateMDY(new Date(v.published*1000),true):'',
+      viewsWhenFound:v.viewCount!==undefined?String(v.viewCount):'',
+      channelVids:'',
+      metrics:{...v.rating},
+      rating:rAvg,
+      date:new Date().toISOString()
+    });
+  }
+  return loggedIds.size;
 }
-function smartEndGame(){if(hasPendingRoundData())saveAndEnd();else endSession()}
+function saveVideo(){commitActiveRound();clearVtLink();showToast('Round recorded!');checkAchievements();setTimeout(()=>{resetTracker();startNextRound()},350)}
+function skipVideo(){sessionRounds.push({...makeRound(),link:'',rating:0,metrics:{entertainment:0,weirdness:0,gem:0,liked:0}});clearVtLink();resetTracker();startNextRound()}
+function smartNextRound(){
+  const count=commitActiveRound();
+  clearVtLink();
+  if(count>0){showToast(count>1?`Recorded ${count} videos!`:'Recorded!');checkAchievements();}
+  resetTracker();
+  startNextRound();
+}
+function smartReRandomize(){
+  const count=hasPendingRoundData()?commitActiveRound():0;
+  if(count>0){clearVtLink();resetTracker();}
+  if(!chosenFormat){showToast('No format selected','warn');return}
+  animatedReRandomize((rolledNew)=>{showToast(count>0?(rolledNew?`Recorded! Rolled ${chosenFormat.label}`:'Recorded! Re-rolled'):(rolledNew?`Rolled ${chosenFormat.label}`:'Re-rolled'));browseResults();});
+}
+function smartEndGame(){
+  if(finalString)commitActiveRound();
+  clearVtLink();resetTracker();
+  saveGameToHistory();checkAchievements();
+  showSummary();
+  gameActive=false;
+}
 function saveAndReRandomize(){
   sessionRounds.push(makeRound());
   clearVtLink();resetTracker();
@@ -5717,6 +5776,19 @@ function openBingoTapeModal(idx){
     const cell=document.querySelectorAll('#bingoGrid .bingo-cell')[idx];
     if(cell){cell.classList.add('daubed');cell.title=`Linked tape: ${title||vUrl}`;}
     saveBingoState();updateAllProximity();overlay.remove();checkBingo();
+    updateReRandButtons();
+    // Stamping a Bingo square completes the active round -> auto-record & advance to next spin
+    if(gameActive&&!bingoWinShown&&currentScreen==='result-screen'){
+      commitActiveRound({videoId:id,title:title||'',author:author||''});
+      clearVtLink();checkAchievements();
+      showToast('Square stamped! Next spin...');
+      setTimeout(()=>{
+        const bo=document.getElementById('bingoOverlay');
+        if(bo&&bo.classList.contains('open'))toggleBingo();
+        resetTracker();
+        startNextRound();
+      },450);
+    }
   };
 
   const cardsHtml=picks.length?`
