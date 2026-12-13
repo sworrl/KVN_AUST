@@ -4871,14 +4871,16 @@ function saveVideoFromSearch(idx){
   const v=currentSearchVideos[idx];if(!v)return;
   _fillTrackerFromSearchVideo(v);
   _showManualEntry();
-  if(!v.published)fetchVideoMeta(v.videoId);
-  showToast('Video loaded, fill in details & save');
+  // Always resolve exact upload date & channel count via videometa (search results only carry approximate relative ages)
+  fetchVideoMeta(v.videoId);
+  showToast('Video loaded, fetching exact upload date...');
 }
 
 async function saveAndRecordFromSearch(idx){
   const v=currentSearchVideos[idx];if(!v)return;
   _fillTrackerFromSearchVideo(v);
   _showManualEntry();
+  await fetchVideoMeta(v.videoId);
   await addCurrentToRecords();
 }
 
@@ -5219,7 +5221,7 @@ async function fetchVideoMeta(vid){
 
   function applyData(d){
     if(d.title)_vtTitle=d.title;
-    if(d.published){const dt=typeof d.published==='number'?new Date(d.published*1000):new Date(d.published);document.getElementById('vtDatePosted').value=dt.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'})}
+    if(d.published){const dt=typeof d.published==='number'?new Date(d.published*1000):new Date(d.published);document.getElementById('vtDatePosted').value=dt.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'})}
     if(d.viewCount!==undefined)document.getElementById('vtViews').value=`${d.viewCount} (found ${today} ${time})`;
     else if(d.views!==undefined)document.getElementById('vtViews').value=`${d.views} (found ${today} ${time})`;
     if(d.channelVideos)document.getElementById('vtChannelVids').value=d.channelVideos;
