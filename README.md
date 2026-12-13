@@ -7,8 +7,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://kvnaust.falcontechnix.com/"><img src="https://img.shields.io/badge/%F0%9F%8E%AE_PLAY_NOW-kvnaust.falcontechnix.com-e74c3c?style=for-the-badge&labelColor=1a1a2e" alt="Play Sonder, for KVN AUST's YouTube Recycle Bin"></a>
-  <a href="https://nbvs.falcontechnix.com/"><img src="https://img.shields.io/badge/%F0%9F%94%8D_SEARCH-nbvs.falcontechnix.com-3498db?style=for-the-badge&labelColor=1a1a2e" alt="NBVS, hosted by Falcon Technix"></a>
+  <a href="https://kvnaust.falcontechnix.com/"><img src="https://img.shields.io/badge/PLAY_NOW-kvnaust.falcontechnix.com-e74c3c?style=for-the-badge&labelColor=1a1a2e" alt="Play Sonder, for KVN AUST's YouTube Recycle Bin"></a>
+  <a href="https://nbvs.falcontechnix.com/"><img src="https://img.shields.io/badge/SEARCH-nbvs.falcontechnix.com-3498db?style=for-the-badge&labelColor=1a1a2e" alt="NBVS, hosted by Falcon Technix"></a>
 </p>
 
 > ***sonder***, *n.* the realization that each random passerby is living a life as vivid and complex as your own, populated with their own ambitions, friends, routines, worries and inherited craziness, an epic story that continues invisibly around you like an anthill sprawling deep underground, with elaborate passageways to thousands of other lives that you'll never know existed, in which you might appear only once, as an extra sipping coffee in the background, as a blur of traffic passing on the highway, as a lighted window at dusk.
@@ -22,14 +22,14 @@ KVN AUST said it best in the preface of his Recycle Bin Map: *"This feels like s
 <p align="center">
   <a href="https://www.youtube.com/@KVNAUST"><img src="https://img.shields.io/badge/YouTube-KVN_AUST-red?style=flat-square&logo=youtube" alt="KVN AUST YouTube Channel"></a>
   <a href="https://x.com/MingKasterMK"><img src="https://img.shields.io/badge/X-@MingKasterMK-black?style=flat-square&logo=x" alt="KVN AUST on X Twitter"></a>
-  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/FORMAT_MAP-Every_Format_%26_Keyphrase-2ecc71?style=flat-square" alt="YouTube Recycle Bin Format Map"></a>
+  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/FORMAT_MAP-Map_5.0_(475_Formats)-2ecc71?style=flat-square" alt="YouTube Recycle Bin Format Map"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_3.0-blue?style=flat-square" alt="AGPL-3.0"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.23.0-1a1a2e?style=flat-square" alt="Changelog"></a>
-  <a href="CHANGELOG.md#700--2026-05-03--the-go-rewrite"><img src="https://img.shields.io/badge/Backend-Go_(rewritten_from_PHP)-00ADD8?style=flat-square&logo=go" alt="Go backend"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-v7.25.0-1a1a2e?style=flat-square" alt="Changelog"></a>
+  <a href="https://kvnaust.falcontechnix.com/"><img src="https://img.shields.io/badge/Hosted_Backend-Rust_(sonder--server)-dea584?style=flat-square&logo=rust" alt="Rust backend"></a>
 </p>
 
 <p align="center">
-  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-463-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
+  <a href="FORMAT-MAP.md"><img src="https://img.shields.io/badge/TOTAL_FORMATS-475-e74c3c?style=flat-square&labelColor=1a1a2e" alt="Total Formats"></a>
   <img src="https://img.shields.io/badge/Search_Keyphrases-150-3498db?style=flat-square&labelColor=1a1a2e" alt="Search Keyphrases">
   <a href="FORMAT-MAP.md#file-extensions"><img src="https://img.shields.io/badge/Extensions-20-9b59b6?style=flat-square&labelColor=1a1a2e" alt="File Extensions"></a>
   <a href="FORMAT-MAP.md#numbered-formats"><img src="https://img.shields.io/badge/Numbered-200-2ecc71?style=flat-square&labelColor=1a1a2e" alt="Numbered Formats"></a>
@@ -49,11 +49,21 @@ KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of for
 
 | What | Version | Where it lives |
 |:-----|:--------|:---------------|
-| Sonder game HTML (this repo, AGPL-3.0) | **7.23.0** (2026-12-09) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
-| Sonder hosted wrapper (proprietary) | **7.26.0** | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
+| Sonder game HTML (this repo, AGPL-3.0) | **7.25.0** (2026-12-13) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
+| Sonder hosted wrapper (proprietary) | **7.30.0** (Rust backend) | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
 | NBVS upstream (KVN AUST, GPL-3.0) | `v1.1` commit `4f7822a` (2026-10-23) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
 | NBVS Falcon Technix mirror wrapper | **2.7.1** (2026-09-24) | [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/), version shown in the page footer |
-| Format Map | KVN Map 5.0 + Discord sync | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
+| Format Map | KVN Map 5.0 + Discord sync (475 formats) | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
+
+> **Official KVN AUST Community Tool:** Listed and endorsed by KVN AUST himself alongside the Recycle Bin Format Map.
+
+### What's New in v7.25.0 (Game) & v7.30.0 (Hosted Edition)
+
+- **Video-Backed Bingo Spaces (Public AGPL-3.0):** Daubing any non-free Bingo square now requires attaching a real YouTube link or 11-character video ID (auto-suggests your current round's video or recent search hits), keeping every Bingo card backed by actual tapes.
+- **Quick Randomizer Mode (Public AGPL-3.0):** Jump straight into spinning random Map 5.0 filename strings without setting up a full Bingo game.
+- **Sonder Social Chat & Community Tape Check (Hosted Edition):** Online and offline player roster with chosen icons (including magic-byte-validated animated GIFs), clickable social profile cards with unlockable custom backgrounds (unlocks after 3 games), community Bingo Tape Check cosigning, live gameplay status pills, opt-in auto status strips in chat, customized away-time Welcome Back cards, and real retro messenger sound packs (AIM, MSN Messenger, ICQ 99a) with sign-on/sign-off announcement toasts.
+- **Corrupted Video Hunter & Passkeys (Hosted Edition):** Dedicated start-screen Corrupted Video Hunter mode plus refresh-safe sessions and Windows Hello / Passkey sign-in.
+- **Rust Backend (`sonder-server`):** All hosted API, SSE chat, group bingo, sync, and keyless YouTube search routes now run on the compiled Rust backend.
 
 The game version and the wrapper versions move independently. A change to the HTML bumps the game version; a change to hosting, proxying or the community layer bumps a wrapper version. The hosted pages print all of them in their footers so you can tell what you're running.
 
