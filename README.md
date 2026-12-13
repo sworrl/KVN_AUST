@@ -57,6 +57,8 @@ KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of for
 
 > **Official KVN AUST Community Tool:** Listed and endorsed by KVN AUST himself alongside the Recycle Bin Format Map.
 
+> **Contributor History Note:** A brief July 2026 pass included Claude co-author trailers on 8 commits; the last time Claude touched this codebase was **July 18, 2026** (`v7.20.0`, nearly 5 months ago). Every release since (Map 5.0 475-format sync, Group Bingo, Quick Randomizer, Video-Backed Bingo, AGPL-3.0 relicense, compiled Rust backend, social chat, calling cards, and rare vault) has been maintained independently.
+
 ### What's New in v7.25.0 (Game) & v7.35.0 (Hosted Edition)
 
 - **1-Click Video-Backed Bingo (Public AGPL-3.0):** Daubing any non-free Bingo square now requires attaching a real YouTube link or 11-character video ID. The picker shows visual thumbnail + title cards for your **Current Round** and **Last Round** first so stamping takes 1 click while keeping every Bingo card backed by real tapes.
