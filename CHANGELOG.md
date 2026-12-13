@@ -14,6 +14,21 @@
 
 ---
 
+## [7.25.0] - 2026-12-13
+
+### Added
+- **1-Click Video-Backed Bingo Spaces**: Daubing any non-free Bingo square now requires attaching a real YouTube URL or 11-character video ID. Displays visual thumbnail + title cards for your current round and most recent rounds first so stamping takes 1 click, with live preview on pasted links and full thumbnail card inspection on daubed squares.
+- **Quick Randomizer Mode**: Standalone game-free randomizer button on the start screen for instant Map 5.0 filename string rolls without launching a full Bingo match.
+- **Gem-Score Sorting & Years-Old Badges**: Inline results and `View All` modal score and sort finds by age, view count, and channel metrics (pushing oldest/lowest-view finds to the front) and display explicit `YRS OLD` / `0 VIEWS` / `1 VIEW` badges.
+- **Official KVN AUST Endorsement Badge**: Added start-screen callout linking to KVN AUST's official Format Map 5.0 listing.
+
+### Changed & Fixed
+- **Aligned Start-Screen Command Deck**: Reorganized start buttons into a symmetrical grid (`NEW GAME` hero -> Play Modes row -> `Leaderboard` / `KVN's Videos` row) aligned edge-to-edge with `GAME SETUP`.
+- **Viewport-Dynamic Settings Modal & Header Centering**: Converted `.settings-modal` to a flexible `clamp()`/`dvh` layout with pinned header/footer and fixed `.header-banner img` centering on desktop and mobile.
+- **Relicensed to GNU AGPL-3.0**: Full public repository relicensed under `AGPL-3.0` (`LICENSE`, `README.md`, and HTML footer).
+
+---
+
 ## [7.22.0] - 2026-12-09
 
 ### Added

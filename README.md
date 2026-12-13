@@ -50,20 +50,24 @@ KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of for
 | What | Version | Where it lives |
 |:-----|:--------|:---------------|
 | Sonder game HTML (this repo, AGPL-3.0) | **7.25.0** (2026-12-13) | [`kvnaust-recyclebin.html`](kvnaust-recyclebin.html) · [changelog](CHANGELOG.md) |
-| Sonder hosted wrapper (proprietary) | **7.30.0** (Rust backend) | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
+| Sonder hosted wrapper (proprietary) | **7.35.0** (Rust backend) | [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) · [wrapper changelog](WRAPPER_CHANGELOG.md) |
 | NBVS upstream (KVN AUST, GPL-3.0) | `v1.1` commit `4f7822a` (2026-10-23) | [kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher) |
 | NBVS Falcon Technix mirror wrapper | **2.7.1** (2026-09-24) | [nbvs.falcontechnix.com](https://nbvs.falcontechnix.com/), version shown in the page footer |
 | Format Map | KVN Map 5.0 + Discord sync (475 formats) | [`FORMAT-MAP.md`](FORMAT-MAP.md) |
 
 > **Official KVN AUST Community Tool:** Listed and endorsed by KVN AUST himself alongside the Recycle Bin Format Map.
 
-### What's New in v7.25.0 (Game) & v7.30.0 (Hosted Edition)
+### What's New in v7.25.0 (Game) & v7.35.0 (Hosted Edition)
 
-- **Video-Backed Bingo Spaces (Public AGPL-3.0):** Daubing any non-free Bingo square now requires attaching a real YouTube link or 11-character video ID (auto-suggests your current round's video or recent search hits), keeping every Bingo card backed by actual tapes.
-- **Quick Randomizer Mode (Public AGPL-3.0):** Jump straight into spinning random Map 5.0 filename strings without setting up a full Bingo game.
-- **Sonder Social Chat & Community Tape Check (Hosted Edition):** Online and offline player roster with chosen icons (including magic-byte-validated animated GIFs), clickable social profile cards with unlockable custom backgrounds (unlocks after 3 games), community Bingo Tape Check cosigning, live gameplay status pills, opt-in auto status strips in chat, customized away-time Welcome Back cards, and real retro messenger sound packs (AIM, MSN Messenger, ICQ 99a) with sign-on/sign-off announcement toasts.
+- **1-Click Video-Backed Bingo (Public AGPL-3.0):** Daubing any non-free Bingo square now requires attaching a real YouTube link or 11-character video ID. The picker shows visual thumbnail + title cards for your **Current Round** and **Last Round** first so stamping takes 1 click while keeping every Bingo card backed by real tapes.
+- **Quick Randomizer & Aligned Start Deck (Public AGPL-3.0):** Jump straight into spinning random Map 5.0 filename strings without setting up a full Bingo game, framed in a symmetrical start-screen command grid.
+- **Sonder Social Chat, MW2-Style Calling Cards, & 2,048-Icon Vault (Hosted Edition):**
+  - Online, Idle/Away, and Offline player roster with **2,048 non-repeating early Adult Swim (2001-2006) animated GIF icons** and **2,048 MW2-style Calling Card backgrounds** (512 animated + 1,536 bespoke static cards).
+  - One-time Pokemon Red/Blue-style **Starter Picker** (choose from 3 random unclaimed icons + 3 Calling Card BGs; custom uploads override them and clearing falls right back to your starter).
+  - **Dynamic BG-Driven Site Theming:** Automatically extracts a dark-safe gradient palette from your active Calling Card BG to theme your Account Hub, Settings modal, and site highlights.
+  - **Achievements & Exclusive Rare Vault:** 17 server-verified achievements rewarding **512 exclusive Rare Animated Icons** and **512 exclusive Rare Animated Calling Cards** (zero overlap with the standard pools), plus clickable Social Profile Cards with community **Bingo Tape Check (Cosign / Mismatch)**, live gameplay state pills, opt-in auto status strips, customized away-time Welcome Back cards, real **AIM / MSN Messenger / ICQ 99a** sound packs with sign-on/off toasts, and active-only playtime/idle detection.
 - **Corrupted Video Hunter & Passkeys (Hosted Edition):** Dedicated start-screen Corrupted Video Hunter mode plus refresh-safe sessions and Windows Hello / Passkey sign-in.
-- **Rust Backend (`sonder-server`):** All hosted API, SSE chat, group bingo, sync, and keyless YouTube search routes now run on the compiled Rust backend.
+- **Rust Backend (`sonder-server`):** All hosted API, SSE chat, group bingo, sync, and keyless YouTube search routes run on the compiled Rust backend.
 
 The game version and the wrapper versions move independently. A change to the HTML bumps the game version; a change to hosting, proxying or the community layer bumps a wrapper version. The hosted pages print all of them in their footers so you can tell what you're running.
 
@@ -427,6 +431,16 @@ The FT mirror doesn't load those CDNs at all, and recomputes its own SRI hashes 
 <p align="center">
   <img src="screenshots/11-find-detail.png" width="720" alt="KVN AUST Recycle Bin - Find Detail Modal">
   <br><sub>Find Detail, click any dot for video info, channel stats, attribution</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/12-sonder-chat-calling-cards.png" width="720" alt="Sonder Chat - MW2 Calling Card Roster and Animated Avatars">
+  <br><sub>Hosted Edition: Sonder Social Chat with MW2-style Calling Card rows, animated early Adult Swim avatars, and AIM/MSN/ICQ retro SFX</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/13-social-profile-card.png" width="720" alt="Sonder Social Profile Card and Bingo Tape Check">
+  <br><sub>Hosted Edition: Clickable Social Profile Card with stats, unlocks, Bingo Tape Check cosigns, and recent 0-view finds</sub>
 </p>
 
 ---
