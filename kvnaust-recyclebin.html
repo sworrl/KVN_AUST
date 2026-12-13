@@ -5560,20 +5560,26 @@ function openBingoTapeModal(idx){
   if(existing)existing.remove();
   const overlay=document.createElement('div');
   overlay.id='bingoTapeModal';
-  Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'100020',background:'rgba(0,0,0,.72)',backdropFilter:'blur(4px)',display:'flex',alignItems:'center',justifyContent:'center',padding:'16px',fontFamily:'Inter,sans-serif'});
+  Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'100020',background:'rgba(0,0,0,.74)',backdropFilter:'blur(4px)',display:'flex',alignItems:'center',justifyContent:'center',padding:'16px',fontFamily:'Inter,sans-serif'});
   overlay.onclick=(e)=>{if(e.target===overlay)overlay.remove()};
 
   const isMarked=!!bingoState[idx];
   const linked=bingoVideos[idx];
   if(isMarked){
-    const ytUrl=linked&&linked.videoUrl?linked.videoUrl:(linked&&linked.videoId?`https://www.youtube.com/watch?v=${linked.videoId}`:'');
-    overlay.innerHTML=`<div style="background:#161625;border:1px solid #2e2e48;border-radius:14px;padding:18px;width:360px;max-width:94vw;color:#eee;box-shadow:0 20px 50px rgba(0,0,0,.75)">
-      <div style="font-size:11px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.08em">Daubed Square</div>
-      <div style="font-size:15px;font-weight:800;margin:4px 0 10px">${esc(label)}</div>
-      ${ytUrl?`<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px;margin-bottom:12px">
-        <div style="font-size:11px;color:#999;margin-bottom:4px">Attached YouTube Tape</div>
-        <a href="${esc(ytUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-size:12px;word-break:break-all">${esc(linked.title||ytUrl)}</a>
-      </div>`:'<div style="font-size:11px;color:#888;margin-bottom:12px">No tape linked to this square yet.</div>'}
+    const ytId=linked&&linked.videoId?linked.videoId:extractYouTubeId(linked&&linked.videoUrl||'');
+    const ytUrl=linked&&linked.videoUrl?linked.videoUrl:(ytId?`https://www.youtube.com/watch?v=${ytId}`:'');
+    const thumb=ytId?`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`:'';
+    overlay.innerHTML=`<div style="background:#161625;border:1px solid #2e2e48;border-radius:14px;padding:18px;width:400px;max-width:95vw;color:#eee;box-shadow:0 20px 50px rgba(0,0,0,.75)">
+      <div style="font-size:10px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.08em">Daubed Square</div>
+      <div style="font-size:16px;font-weight:800;margin:3px 0 12px">${esc(label)}</div>
+      ${ytUrl?`<a href="${esc(ytUrl)}" target="_blank" rel="noopener noreferrer" style="display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px;margin-bottom:14px;text-decoration:none;color:#eee">
+        ${thumb?`<img src="${esc(thumb)}" alt="" style="width:96px;height:54px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#0a0a14">`:''}
+        <div style="min-width:0;flex:1">
+          <div style="font-size:12px;font-weight:700;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(linked.title||ytUrl)}</div>
+          ${linked.author?`<div style="font-size:10px;color:#94a3b8;margin-top:2px">${esc(linked.author)}</div>`:''}
+          <div style="font-size:10px;color:#38bdf8;margin-top:3px">Watch attached tape ↗</div>
+        </div>
+      </a>`:'<div style="font-size:11px;color:#888;margin-bottom:12px">No tape linked to this square yet.</div>'}
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button id="btUnmarkBtn" style="background:rgba(231,76,60,.16);color:#f87171;border:1px solid rgba(231,76,60,.35);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer">Unmark Square</button>
         <button id="btCloseBtn" style="background:#252540;color:#eee;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer">Done</button>
@@ -5590,65 +5596,167 @@ function openBingoTapeModal(idx){
     return;
   }
 
-  // Collect quick-pick candidate videos from current round input + recent search/session
+  // Build ordered visual picks: Current Round FIRST -> Last Round(s) -> Clicked/Top Search Results
   const picks=[];
   const seen=new Set();
-  const addPick=(url,title)=>{
+  const findSearchMeta=(id)=>Array.isArray(currentSearchVideos)?currentSearchVideos.find(v=>v&&v.videoId===id):null;
+  const addPick=(url,opts)=>{
     const id=extractYouTubeId(url);
     if(!id||seen.has(id))return;
     seen.add(id);
-    picks.push({videoId:id,videoUrl:`https://www.youtube.com/watch?v=${id}`,title:title||id});
+    const sm=findSearchMeta(id);
+    const o=opts||{};
+    const title=o.title||(sm&&sm.title)||'';
+    const author=o.author||(sm&&sm.author)||'';
+    const views=(typeof o.views==='number')?o.views:(sm&&typeof sm.viewCount==='number'?sm.viewCount:null);
+    const thumb=(sm&&sm.thumbnail)||`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+    picks.push({
+      videoId:id,
+      videoUrl:`https://www.youtube.com/watch?v=${id}`,
+      title:title||`YouTube Video (${id})`,
+      needsTitle:!title,
+      author,
+      views,
+      thumb,
+      badge:o.badge||'',
+      badgeColor:o.badgeColor||'#38bdf8'
+    });
   };
+
+  // 1. Current round active input (#videoUrl)
   const inpEl=document.getElementById('videoUrl');
-  if(inpEl&&inpEl.value)addPick(inpEl.value,'Current round video');
+  if(inpEl&&inpEl.value)addPick(inpEl.value,{badge:'CURRENT ROUND',badgeColor:'#4ade80'});
+
+  // 2. Clicked/watched videos from current round search results
   if(Array.isArray(currentSearchVideos)){
-    for(const v of currentSearchVideos){if(v.clicked)addPick(v.videoId,v.title);if(picks.length>=4)break;}
-  }
-  if(Array.isArray(sessionRounds)){
-    for(let i=sessionRounds.length-1;i>=0&&picks.length<5;i--){
-      if(sessionRounds[i]&&sessionRounds[i].link)addPick(sessionRounds[i].link,`Round #${i+1}`);
+    for(const v of currentSearchVideos){
+      if(v&&v.clicked)addPick(v.videoId,{title:v.title,author:v.author,views:v.viewCount,badge:'WATCHED THIS ROUND',badgeColor:'#4ade80'});
     }
   }
-  const defaultVal=picks.length?picks[0].videoUrl:'';
-  const chipsHtml=picks.length?`<div style="margin-bottom:10px"><div style="font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Quick-Attach Recent Tape</div><div style="display:flex;flex-direction:column;gap:4px">${picks.map((p,i)=>`<button type="button" class="bt-pick" data-i="${i}" style="text-align:left;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);color:#cbd5e1;border-radius:7px;padding:6px 8px;font-size:11px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.title)}</button>`).join('')}</div></div>`:'';
 
-  overlay.innerHTML=`<div style="background:#161625;border:1px solid #2e2e48;border-radius:14px;padding:18px;width:390px;max-width:94vw;color:#eee;box-shadow:0 20px 50px rgba(0,0,0,.75)">
-    <div style="font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em">Attach Tape to Daub</div>
-    <div style="font-size:15px;font-weight:800;margin:4px 0 4px">${esc(label)}</div>
-    <div style="font-size:11px;color:#888;margin-bottom:10px">Link the YouTube video you found for this square so your card is backed by real tapes.</div>
-    ${chipsHtml}
-    <input id="btUrlInput" type="text" value="${esc(defaultVal)}" placeholder="Paste YouTube URL or 11-char video ID..." style="width:100%;background:#0c0c18;border:1px solid #2e2e48;border-radius:8px;padding:8px 10px;color:#fff;font-size:12px;margin-bottom:6px;outline:none">
-    <div id="btErr" style="font-size:11px;color:#f87171;min-height:16px;margin-bottom:8px"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button id="btCancelBtn" style="background:transparent;color:#999;border:1px solid #2e2e48;border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer">Cancel</button>
-      <button id="btDaubBtn" style="background:linear-gradient(135deg,#2ecc71,#27ae60);color:#09140d;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer">Stamp Square</button>
+  // 3. Most recent saved rounds (Last Round first)
+  if(Array.isArray(sessionRounds)){
+    for(let i=sessionRounds.length-1;i>=0&&picks.length<6;i--){
+      const r=sessionRounds[i];
+      if(r&&r.link){
+        const isLast=(i===sessionRounds.length-1);
+        addPick(r.link,{
+          title:r.title||'',
+          author:r.format?`Format: ${r.format}`:'',
+          badge:isLast?'LAST ROUND':`ROUND #${i+1}`,
+          badgeColor:isLast?'#facc15':'#94a3b8'
+        });
+      }
+    }
+  }
+
+  // 4. Top unclicked results from current round search (if still room)
+  if(Array.isArray(currentSearchVideos)&&picks.length<5){
+    for(const v of currentSearchVideos){
+      if(v&&v.videoId){
+        addPick(v.videoId,{title:v.title,author:v.author,views:v.viewCount,badge:'CURRENT SEARCH',badgeColor:'#38bdf8'});
+        if(picks.length>=5)break;
+      }
+    }
+  }
+
+  const stampWith=(id,title,author)=>{
+    const vUrl=`https://www.youtube.com/watch?v=${id}`;
+    bingoState[idx]=true;
+    bingoVideos[idx]={videoId:id,videoUrl:vUrl,title:title||vUrl,author:author||''};
+    lastDaubIdx=idx;
+    const cell=document.querySelectorAll('#bingoGrid .bingo-cell')[idx];
+    if(cell){cell.classList.add('daubed');cell.title=`Linked tape: ${title||vUrl}`;}
+    saveBingoState();updateAllProximity();overlay.remove();checkBingo();
+  };
+
+  const cardsHtml=picks.length?`
+    <div style="margin-bottom:12px">
+      <div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">1-Click Attach (Current &amp; Recent Rounds)</div>
+      <div id="btPickList" style="display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;padding-right:2px">
+        ${picks.map((p,i)=>{
+          const vTxt=(p.views!==null&&p.views!==undefined)?`${p.views===0?'0 views':(p.views<1000?p.views+' views':(p.views/1000).toFixed(1)+'K views')}`:'';
+          const meta=[p.author,vTxt].filter(Boolean).join(' · ');
+          return `<div class="bt-pick-card" data-i="${i}" style="display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid ${i===0?'rgba(74,222,128,.45)':'rgba(255,255,255,.09)'};cursor:pointer;transition:border-color .15s,background .15s" onmouseover="this.style.borderColor='#4ade80';this.style.background='rgba(74,222,128,.08)'" onmouseout="this.style.borderColor='${i===0?'rgba(74,222,128,.45)':'rgba(255,255,255,.09)'}';this.style.background='rgba(255,255,255,.04)'">
+            <img src="${esc(p.thumb)}" alt="" style="width:76px;height:44px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#0a0a14" onerror="this.src='https://i.ytimg.com/vi/${esc(p.videoId)}/mqdefault.jpg'">
+            <div style="min-width:0;flex:1">
+              ${p.badge?`<span style="display:inline-block;font-size:9px;font-weight:800;letter-spacing:.06em;color:${p.badgeColor};margin-bottom:2px">${esc(p.badge)}</span>`:''}
+              <div class="bt-pick-title" data-vid="${esc(p.videoId)}" style="font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.title)}</div>
+              ${meta?`<div style="font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px">${esc(meta)}</div>`:''}
+            </div>
+            <span style="flex-shrink:0;background:linear-gradient(135deg,#2ecc71,#27ae60);color:#09140d;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:800">Stamp</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` : '';
+
+  overlay.innerHTML=`<div style="background:#161625;border:1px solid #2e2e48;border-radius:14px;padding:18px;width:440px;max-width:95vw;color:#eee;box-shadow:0 20px 50px rgba(0,0,0,.78)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px">
+      <span style="font-size:10px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em">Attach Tape to Daub</span>
+      <button id="btXBtn" style="background:transparent;border:0;color:#777;font-size:18px;cursor:pointer;line-height:1">×</button>
+    </div>
+    <div style="font-size:16px;font-weight:800;margin-bottom:10px">${esc(label)}</div>
+    ${cardsHtml}
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px">
+      <div style="font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">${picks.length?'Or Paste Another YouTube Link':'Paste YouTube Link or Video ID'}</div>
+      <div style="display:flex;gap:6px">
+        <input id="btUrlInput" type="text" placeholder="https://www.youtube.com/watch?v=..." style="flex:1;min-width:0;background:#0c0c18;border:1px solid #2e2e48;border-radius:8px;padding:8px 10px;color:#fff;font-size:12px;outline:none">
+        <button id="btDaubBtn" style="background:#252540;color:#e2e8f0;border:1px solid #38385c;border-radius:8px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">Stamp</button>
+      </div>
+      <div id="btPastePreview" style="display:none;margin-top:8px;align-items:center;gap:8px;padding:6px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(56,189,248,.25)"></div>
+      <div id="btErr" style="font-size:11px;color:#f87171;min-height:15px;margin-top:4px"></div>
     </div>
   </div>`;
   document.body.appendChild(overlay);
-  const urlInp=document.getElementById('btUrlInput');
-  const errEl=document.getElementById('btErr');
-  let chosenTitle=picks.length?picks[0].title:'';
-  overlay.querySelectorAll('.bt-pick').forEach(btn=>{
-    btn.onclick=()=>{
-      const p=picks[+btn.dataset.i];
-      if(p){urlInp.value=p.videoUrl;chosenTitle=p.title;errEl.textContent='';}
+
+  // Lazy-fill real titles via oEmbed for any sessionRounds entries that only stored a URL
+  if(typeof fetchVideoInfo==='function'){
+    picks.forEach(p=>{
+      if(!p.needsTitle)return;
+      fetchVideoInfo(p.videoUrl).then(info=>{
+        if(!info||!info.title)return;
+        p.title=info.title;
+        if(info.author_name&&!p.author)p.author=info.author_name;
+        const tEl=overlay.querySelector(`.bt-pick-title[data-vid="${p.videoId}"]`);
+        if(tEl)tEl.textContent=info.title;
+      }).catch(()=>{});
+    });
+  }
+
+  overlay.querySelectorAll('.bt-pick-card').forEach(card=>{
+    card.onclick=()=>{
+      const p=picks[+card.dataset.i];
+      if(p)stampWith(p.videoId,p.title,p.author);
     };
   });
-  document.getElementById('btCancelBtn').onclick=()=>overlay.remove();
-  const confirmDaub=()=>{
+
+  const urlInp=document.getElementById('btUrlInput');
+  const errEl=document.getElementById('btErr');
+  const prevEl=document.getElementById('btPastePreview');
+  let pasteTitle='',pasteAuthor='';
+  urlInp.oninput=()=>{
+    errEl.textContent='';
     const id=extractYouTubeId(urlInp.value);
-    if(!id){errEl.textContent='Enter a valid YouTube link or 11-character video ID.';urlInp.focus();return;}
-    const vUrl=`https://www.youtube.com/watch?v=${id}`;
-    bingoState[idx]=true;
-    bingoVideos[idx]={videoId:id,videoUrl:vUrl,title:chosenTitle||vUrl};
-    lastDaubIdx=idx;
-    const cell=document.querySelectorAll('#bingoGrid .bingo-cell')[idx];
-    if(cell){cell.classList.add('daubed');cell.title=`Linked tape: ${chosenTitle||vUrl}`;}
-    saveBingoState();updateAllProximity();overlay.remove();checkBingo();
+    if(!id){prevEl.style.display='none';pasteTitle='';pasteAuthor='';return;}
+    const sm=findSearchMeta(id);
+    pasteTitle=(sm&&sm.title)||'';
+    pasteAuthor=(sm&&sm.author)||'';
+    prevEl.style.display='flex';
+    prevEl.innerHTML=`<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" style="width:64px;height:36px;border-radius:5px;object-fit:cover"><div style="min-width:0;flex:1"><div id="btPrevTitle" style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pasteTitle||'Loading title...')}</div><div style="font-size:10px;color:#94a3b8">${esc(pasteAuthor||id)}</div></div>`;
+    if(!pasteTitle&&typeof fetchVideoInfo==='function'){
+      fetchVideoInfo(`https://www.youtube.com/watch?v=${id}`).then(info=>{
+        if(info&&info.title){pasteTitle=info.title;pasteAuthor=info.author_name||'';const pt=document.getElementById('btPrevTitle');if(pt)pt.textContent=info.title;}
+      }).catch(()=>{});
+    }
   };
-  document.getElementById('btDaubBtn').onclick=confirmDaub;
-  urlInp.onkeydown=(e)=>{if(e.key==='Enter'){e.preventDefault();confirmDaub();}};
-  setTimeout(()=>{urlInp.focus();urlInp.select();},30);
+  document.getElementById('btXBtn').onclick=()=>overlay.remove();
+  const confirmPaste=()=>{
+    const id=extractYouTubeId(urlInp.value);
+    if(!id){errEl.textContent='Paste a valid YouTube link or 11-character video ID.';urlInp.focus();return;}
+    stampWith(id,pasteTitle||`https://www.youtube.com/watch?v=${id}`,pasteAuthor);
+  };
+  document.getElementById('btDaubBtn').onclick=confirmPaste;
+  urlInp.onkeydown=(e)=>{if(e.key==='Enter'){e.preventDefault();confirmPaste();}};
 }
 function toggleDaub(idx,isFree){if(isFree)return;openBingoTapeModal(idx);}
 
