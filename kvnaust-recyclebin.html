@@ -635,9 +635,20 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 .vt-rating-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
 .vt-rating-row .vt-label{font-size:.64rem}
 .vt-rating-row .vt-star{font-size:1.08rem}
-.vt-actions-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%;margin-top:2px}
-.vt-actions-bar .vt-btn{padding:7px 8px;font-size:.7rem;border-radius:8px}
-@media(max-width:1023px) and (min-width:769px){.vt-actions-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vt-actions-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:4px;flex-wrap:wrap}
+.vt-flow-group{display:flex;align-items:center;gap:6px;flex:1 1 360px;min-width:0}
+.vt-flow-group .vt-btn{padding:8px 12px;font-size:.74rem;border-radius:9px}
+.vt-flow-group .vt-btn.save{flex:1.45}
+.vt-flow-group .vt-btn.save-rerand{flex:1.05}
+.vt-flow-group .vt-btn.end{flex:.8;background:rgba(231,76,60,.16);border:1px solid rgba(231,76,60,.4);color:#fca5a5;box-shadow:none}
+.vt-flow-group .vt-btn.end:hover{background:rgba(231,76,60,.28);color:#fff}
+.vt-util-group{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.vt-util-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;padding:7px 10px;border-radius:8px;font-size:.68rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.vt-util-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
+.vt-util-btn.discord:hover{border-color:rgba(88,101,242,.6);color:#a5b4fc}
+.vt-util-btn.discard{color:#94a3b8;border-color:rgba(255,255,255,.08)}
+.vt-util-btn.discard:hover{color:#fca5a5;border-color:rgba(231,76,60,.45)}
+@media(max-width:768px){.vt-actions-bar{flex-direction:column;align-items:stretch}.vt-util-group{justify-content:center}}
 .vt-row{display:flex;gap:8px;width:100%;align-items:stretch;flex-wrap:wrap;justify-content:center}
 .vt-input{flex:1;min-width:200px;background:var(--card2);border:1px solid var(--border);color:#fff;padding:10px 14px;border-radius:10px;font-size:.82rem;font-family:'Inter',sans-serif;transition:border-color .2s,box-shadow .2s;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
@@ -1498,13 +1509,16 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
         </div>
       </div>
       <div class="vt-actions-bar">
-        <button class="vt-btn save" onclick="saveVideo()" data-wfx-pill>Save &amp; Next Round</button>
-        <button class="vt-btn save-rerand" onclick="saveAndReRandomize()" data-wfx-pill>Save &amp; Re-randomize</button>
-        <button class="vt-btn skip" onclick="skipVideo()" data-wfx-pill>Skip</button>
-        <button class="vt-btn endonly" onclick="saveAndEnd()" data-wfx-pill>Save &amp; End Game</button>
-        <button class="vt-btn share-discord" onclick="shareToDiscord()" data-wfx-pill>Copy for Discord</button>
-        <button class="vt-btn share-svg" onclick="shareResultCard()" data-wfx-pill>Share Card</button>
-        <button class="vt-btn end" onclick="endSession()" data-wfx-pill>End Game</button>
+        <div class="vt-flow-group">
+          <button class="vt-btn save" id="vtNextBtn" onclick="smartNextRound()" data-wfx-pill>Next Spin</button>
+          <button class="vt-btn save-rerand" id="vtRerollBtn" onclick="smartReRandomize()" data-wfx-pill>Re-roll</button>
+          <button class="vt-btn end" id="vtEndBtn" onclick="smartEndGame()" data-wfx-pill>End Game</button>
+        </div>
+        <div class="vt-util-group">
+          <button class="vt-util-btn discord" onclick="shareToDiscord()" title="Copy rich Discord post" data-wfx-pill>Discord</button>
+          <button class="vt-util-btn" onclick="shareResultCard()" title="Export shareable card" data-wfx-pill>Share Card</button>
+          <button class="vt-util-btn discard" id="vtDiscardBtn" onclick="skipVideo()" title="Discard current entry and spin next round" style="display:none" data-wfx-pill>Discard</button>
+        </div>
       </div>
     </div>
     </div>
@@ -4868,6 +4882,7 @@ function _fillTrackerFromSearchVideo(v){
       el.querySelectorAll('.vt-star').forEach(s=>s.classList.toggle('lit',+s.dataset.v<=currentMetrics[m]));
     });
   }
+  updateReRandButtons();
 }
 
 function saveVideoFromSearch(idx){
@@ -4908,6 +4923,7 @@ let currentMetrics={entertainment:0,weirdness:0,gem:0,liked:0};
 function setMetric(metric,v){
   currentMetrics[metric]=v;
   document.querySelectorAll(`.vt-stars[data-metric="${metric}"] .vt-star`).forEach(s=>s.classList.toggle('lit',+s.dataset.v<=v));
+  updateReRandButtons();
 }
 
 function resetTracker(){
@@ -4917,6 +4933,7 @@ function resetTracker(){
   const rs=document.getElementById('vtRatingSection');
   if(me)me.style.display='none';
   if(rs)rs.style.display='none';
+  updateReRandButtons();
   scheduleFitActiveScreen();
 }
 
@@ -4972,20 +4989,32 @@ function pickAlternateFormat(excludeLabel){
   return pool[Math.floor(Math.random()*pool.length)];
 }
 
+function hasPendingRoundData(){
+  const lnk=(document.getElementById('vtLink')?.value||'').trim();
+  const rated=Object.values(currentMetrics||{}).some(v=>v>0);
+  return !!(lnk||rated);
+}
 function updateReRandButtons(){
   const isStatic=!!(chosenFormat&&chosenFormat.sp==='static');
+  const dirty=hasPendingRoundData();
   const b1=document.querySelector('#vtBtnRow .rerand-btn');
-  const b2=document.querySelector('.vt-actions-bar .save-rerand');
+  const b2=document.getElementById('vtRerollBtn')||document.querySelector('.vt-actions-bar .save-rerand');
+  const bNext=document.getElementById('vtNextBtn');
+  const bEnd=document.getElementById('vtEndBtn');
+  const bDisc=document.getElementById('vtDiscardBtn');
   if(b1){
     b1.textContent=isStatic?'Roll New Format':'Re-Randomize';
     if(isStatic)b1.title='Fixed search phrase (no variable digits) - rolls a new format';
     else b1.removeAttribute('title');
   }
   if(b2){
-    b2.textContent=isStatic?'Save & New Format':'Save & Re-randomize';
+    b2.textContent=dirty?(isStatic?'Save & New Format':'Save & Re-roll'):(isStatic?'New Format':'Re-roll');
     if(isStatic)b2.title='Fixed search phrase (no variable digits) - rolls a new format';
     else b2.removeAttribute('title');
   }
+  if(bNext)bNext.textContent=dirty?'Save & Next Spin':'Next Spin';
+  if(bEnd)bEnd.textContent=dirty?'Save & End':'End Game';
+  if(bDisc)bDisc.style.display=dirty?'':'none';
 }
 
 function animatedReRandomize(callback){
@@ -5209,6 +5238,7 @@ function clearVtLink(){document.getElementById('vtLink').value='';document.getEl
 let vtFetchTimer=null;
 function onVideoLinkChange(val){
   clearTimeout(vtFetchTimer);
+  updateReRandButtons();
   const vid=getVideoId(val.trim());
   if(!vid)return;
   const status=document.getElementById('vtFetchStatus');
@@ -5275,8 +5305,15 @@ async function fetchVideoMeta(vid){
   if(status)status.textContent='could not fetch';
   setTimeout(()=>{if(status)status.textContent=''},3000);
 }
-function saveVideo(){sessionRounds.push(makeRound());clearVtLink();showToast('Saved!');checkAchievements();setTimeout(()=>{resetTracker();startNextRound()},600)}
+function saveVideo(){sessionRounds.push(makeRound());clearVtLink();showToast('Saved!');checkAchievements();setTimeout(()=>{resetTracker();startNextRound()},350)}
 function skipVideo(){sessionRounds.push({...makeRound(),link:'',rating:0,metrics:{entertainment:0,weirdness:0,gem:0,liked:0}});clearVtLink();resetTracker();startNextRound()}
+function smartNextRound(){if(hasPendingRoundData())saveVideo();else skipVideo()}
+function smartReRandomize(){
+  if(hasPendingRoundData()){saveAndReRandomize();return}
+  if(!chosenFormat){showToast('No format selected','warn');return}
+  animatedReRandomize((rolledNew)=>{showToast(rolledNew?`Rolled ${chosenFormat.label}`:'Re-rolled');browseResults();});
+}
+function smartEndGame(){if(hasPendingRoundData())saveAndEnd();else endSession()}
 function saveAndReRandomize(){
   sessionRounds.push(makeRound());
   clearVtLink();resetTracker();
