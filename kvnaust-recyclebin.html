@@ -443,9 +443,9 @@ body.perf-potato .big-avatar,body.perf-potato .ng-pulse,body.perf-potato #start-
 
 /* ── BINGO FLASH (start-of-round w/ per-cell animation) ── */
 .bingo-flash{position:fixed;inset:0;z-index:550;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 50% 40%,rgba(20,10,40,.92) 0%,rgba(0,0,0,.92) 100%);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s;
+  background:radial-gradient(ellipse at 50% 40%,rgba(20,10,40,.92) 0%,rgba(0,0,0,.92) 100%);backdrop-filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s linear .4s;
   box-shadow:inset 0 0 120px rgba(180,120,255,.04)}
-.bingo-flash.show{opacity:1;pointer-events:auto}
+.bingo-flash.show{opacity:1;visibility:visible;backdrop-filter:blur(12px);pointer-events:auto;transition:opacity .4s,visibility 0s}
 .bf-title{font-size:1.8rem;font-weight:900;margin-bottom:14px;animation:fadeUp .5s ease,titleShift 8s ease-in-out infinite;
   background:linear-gradient(135deg,#d4a0a0,#e8c89e,#b8d4a0,#a0c4d4,#c0a8d8);background-size:200% 200%;
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
@@ -526,10 +526,13 @@ body.perf-potato .big-avatar,body.perf-potato .ng-pulse,body.perf-potato #start-
     inset 0 -1px 2px rgba(0,0,0,.22),
     0 2px 0 rgba(120,30,30,.6),
     0 4px 12px rgba(231,76,60,.42)}
-.wheel-container{position:relative;width:min(calc(100vh - var(--hdr-h) - var(--ftr-safe) - 86px),68vw,500px);height:min(calc(100vh - var(--hdr-h) - var(--ftr-safe) - 86px),68vw,500px)}
-canvas#wheelCanvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 24px rgba(0,0,0,.55);pointer-events:none}
+.wheel-container{position:relative;width:min(calc(100vh - var(--hdr-h) - var(--ftr-safe) - 86px),68vw,500px);height:min(calc(100vh - var(--hdr-h) - var(--ftr-safe) - 86px),68vw,500px);border-radius:50%;contain:layout style}
+canvas#wheelCanvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 24px rgba(0,0,0,.55);pointer-events:none;display:block;will-change:transform;transform:translateZ(0)}
+canvas#wheelHubCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:2}
 .wheel-pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:10;animation:pointerIdle 2s ease-in-out infinite;transition:top .3s cubic-bezier(.4,0,.2,1)}
-.wheel-pointer svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.7)) drop-shadow(0 0 6px var(--pointer-glow,transparent));transition:filter .15s;transform-origin:50% 0%}
+.wheel-pointer.spinning{animation:none}
+.wheel-pointer svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.7)) drop-shadow(0 0 6px var(--pointer-glow,transparent));transition:filter .15s;transform-origin:50% 0%;will-change:transform}
+.wheel-pointer.spinning svg{transition:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.65))}
 .wheel-pointer.locked{top:-6px;animation:pointerBite .25s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes pointerIdle{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(3px)}}
 @keyframes pointerBite{0%{transform:translateX(-50%) translateY(-4px) scale(1)}40%{transform:translateX(-50%) translateY(8px) scale(1.1)}70%{transform:translateX(-50%) translateY(2px) scale(1.05)}100%{transform:translateX(-50%) translateY(4px) scale(1.02)}}
@@ -689,8 +692,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 
 /* ── BINGO OVERLAY ── */
 .bingo-overlay{position:fixed;top:var(--hdr-h);left:0;right:0;bottom:0;z-index:400;display:flex;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.75);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
-.bingo-overlay.open{opacity:1;pointer-events:auto}
+  background:rgba(0,0,0,.75);backdrop-filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s linear .35s}
+.bingo-overlay.open{opacity:1;visibility:visible;backdrop-filter:blur(8px);pointer-events:auto;transition:opacity .35s,visibility 0s}
 .bingo-card{background:linear-gradient(145deg,var(--screen-inner),var(--surface));border:1px solid var(--border);border-radius:16px;padding:16px;
   box-shadow:0 14px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03) inset,0 0 40px rgba(231,76,60,.04);max-width:min(92vw,520px,calc(100vh - var(--hdr-h) - 96px));max-height:calc(100vh - var(--hdr-h) - 20px);width:92vw;overflow:hidden;
   transform:scale(.85) translateY(30px);transition:transform .4s cubic-bezier(.4,0,.2,1);position:relative}
@@ -797,8 +800,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 }
 
 /* ── SONDER MODAL ── */
-.sonder-modal{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(20,15,32,.94) 0%,rgba(0,0,0,.96) 100%);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s;padding:20px}
-.sonder-modal.show{opacity:1;pointer-events:auto}
+.sonder-modal{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(20,15,32,.94) 0%,rgba(0,0,0,.96) 100%);backdrop-filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s linear .35s;padding:20px}
+.sonder-modal.show{opacity:1;visibility:visible;backdrop-filter:blur(12px);pointer-events:auto;transition:opacity .35s,visibility 0s}
 .sonder-card{max-width:640px;width:100%;background:linear-gradient(180deg,#1a1825,#0f0d18);border:1px solid #2e2a44;border-radius:14px;padding:38px 36px 30px;position:relative;
   box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04),0 0 60px rgba(155,89,182,.08);
   font-family:'Inter',system-ui,sans-serif;color:#cfd0d8}
@@ -832,9 +835,9 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 
 /* ── BINGO WIN ── */
 .bingo-win{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 50% 40%,rgba(30,10,10,.94) 0%,rgba(0,0,0,.94) 100%);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .4s;
+  background:radial-gradient(ellipse at 50% 40%,rgba(30,10,10,.94) 0%,rgba(0,0,0,.94) 100%);backdrop-filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s linear .4s;
   box-shadow:inset 0 0 200px rgba(231,76,60,.06)}
-.bingo-win.show{opacity:1;pointer-events:auto}
+.bingo-win.show{opacity:1;visibility:visible;backdrop-filter:blur(14px);pointer-events:auto;transition:opacity .4s,visibility 0s}
 .bingo-win h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:900;animation:rainbowPulse 1.2s ease infinite;
   filter:drop-shadow(0 0 30px currentColor);text-shadow:0 0 60px currentColor}
 .bingo-win .easter-msg{font-size:1.1rem;color:#ccc;margin-top:14px;text-align:center;max-width:480px;animation:fadeUp .8s .3s ease both;text-shadow:0 1px 8px rgba(0,0,0,.8)}
@@ -844,8 +847,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.03;
 
 /* ── LOSE-A-SPACE OVERLAY ── */
 .lose-space{position:fixed;inset:0;z-index:610;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 50% 40%,rgba(50,8,8,.95) 0%,rgba(0,0,0,.96) 100%);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
-.lose-space.show{opacity:1;pointer-events:auto}
+  background:radial-gradient(ellipse at 50% 40%,rgba(50,8,8,.95) 0%,rgba(0,0,0,.96) 100%);backdrop-filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s linear .35s}
+.lose-space.show{opacity:1;visibility:visible;backdrop-filter:blur(14px);pointer-events:auto;transition:opacity .35s,visibility 0s}
 .lose-space .ls-skull{font-size:clamp(3rem,9vw,5rem);filter:drop-shadow(0 0 40px #e74c3c);animation:lsShake .5s ease infinite}
 .lose-space .ls-title{font-size:clamp(1.6rem,5.5vw,3rem);font-weight:900;letter-spacing:.06em;color:#ff5252;text-shadow:0 0 30px #b71c1c,0 0 60px #4a0000;margin-top:8px}
 .lose-space .ls-sub{font-size:1.05rem;color:#e8c4c4;margin-top:18px;text-align:center;max-width:520px;min-height:1.4em}
@@ -1052,8 +1055,8 @@ html.footer-hidden{--ftr-safe:52px}
 }
 
 /* ── RECORDS TIMELINE MODAL ── */
-.records-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
-.records-overlay.open{opacity:1;pointer-events:auto}
+.records-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.92);backdrop-filter:none;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s linear .3s}
+.records-overlay.open{opacity:1;visibility:visible;backdrop-filter:blur(8px);pointer-events:auto;transition:opacity .3s,visibility 0s}
 .records-modal{background:linear-gradient(145deg,#080810,#050508);border:1px solid #222;border-radius:16px;padding:28px 24px 20px;max-width:960px;width:96vw;max-height:92vh;overflow-y:auto;transform:scale(.9);transition:transform .3s;
   box-shadow:0 20px 80px rgba(0,0,0,.8),0 0 60px rgba(231,76,60,.06),0 0 0 1px rgba(255,255,255,.03) inset}
 .records-overlay.open .records-modal{transform:scale(1)}
@@ -1094,8 +1097,8 @@ html.footer-hidden{--ftr-safe:52px}
 .rec-rarity-legend .r-blue{color:#3498db}.rec-rarity-legend .r-blue::before{background:#3498db;box-shadow:0 0 8px #3498db}
 
 /* ── SETTINGS MODAL ── */
-.settings-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.2vh,24px) clamp(8px,2.2vw,24px);opacity:0;pointer-events:none;transition:opacity .25s}
-.settings-overlay.open{opacity:1;pointer-events:auto}
+.settings-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.85);backdrop-filter:none;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.2vh,24px) clamp(8px,2.2vw,24px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s linear .25s}
+.settings-overlay.open{opacity:1;visibility:visible;backdrop-filter:blur(8px);pointer-events:auto;transition:opacity .25s,visibility 0s}
 .settings-modal{background:linear-gradient(145deg,var(--card),var(--surface));border:1px solid var(--border);border-radius:16px;padding:0;width:clamp(300px,92vw,820px);max-width:100%;max-height:min(92dvh,880px);display:flex;flex-direction:column;overflow:hidden;transform:scale(.94);transition:transform .25s;
   box-shadow:0 24px 64px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04) inset}
 .settings-overlay.open .settings-modal{transform:scale(1)}
@@ -1392,7 +1395,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
       <span id="wheelSlotCount" style="font-size:.65rem;color:var(--muted)"></span>
       <div id="wheelLegend" class="wheel-legend"><span><b style="background:#2ecc71"></b>Numbered</span><span><b style="background:#3498db"></b>Keyphrase</span><span><b style="background:#9b59b6"></b>Extension</span><span><b style="background:#e67e22"></b>Date</span><span><b style="background:#f1c40f"></b>Ancient</span><span><b style="background:#e74c3c"></b>Special</span></div>
     </div>
-    <div class="wheel-container">
+    <div class="wheel-container" data-wfx-circle>
       <div class="wheel-pointer" id="wheelPointer" data-wfx-triangle><svg width="40" height="44" viewBox="0 0 40 44">
   <defs>
     <linearGradient id="ptrGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#666"/><stop offset="40%" stop-color="#333"/><stop offset="100%" stop-color="#111"/></linearGradient>
@@ -1402,7 +1405,8 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
   <polygon points="20,40 5,3 35,3" fill="url(#ptrInner)" id="ptrInnerFill"/>
   <polygon points="20,36 8,5 20,1" fill="rgba(255,255,255,.1)"/>
 </svg></div>
-      <canvas id="wheelCanvas" width="800" height="800" data-wfx-circle></canvas>
+      <canvas id="wheelCanvas" width="800" height="800"></canvas>
+      <canvas id="wheelHubCanvas" width="800" height="800"></canvas>
       <button class="spin-btn" id="spinBtn" onclick="spinWheel()" data-wfx-circle><img id="spinAvatar" alt="SPIN"></button>
       <div class="spin-label" id="spinLabel"><span class="sdi active" id="sdiCW">↻</span><span class="spin-text">SPIN</span><span class="sdi" id="sdiCCW">↺</span></div>
     </div>
@@ -3527,23 +3531,20 @@ function pickWheelFormats(){
   updateWheelLegend();
 }
 
-let _wheelDiscCanvas=null,_wheelHubCanvas=null,_wheelCacheKey='';
+let _wheelCacheKey='';
 function drawWheel(){
-  const c=document.getElementById('wheelCanvas'),ctx=c.getContext('2d');
+  const c=document.getElementById('wheelCanvas');
+  if(!c)return;
+  const n=wheelFormats.length;if(!n)return;
   const dpr=Math.min(window.devicePixelRatio||1,getCanvasDprCap());
-  const sz=800,cx=400,cy=400,r=390;
-  if(c.width!==sz*dpr){c.width=sz*dpr;c.height=sz*dpr}
-  const n=wheelFormats.length;if(!n)return;const arc=2*Math.PI/n;
+  const sz=800,cx=400,cy=400,r=390,arc=2*Math.PI/n;
   activeWheelColors=deepDiveActive?DEEP_COLORS:(WHEEL_THEMES[currentWheelTheme]||WHEEL_COLORS);
   const usedSig=wheelFormats.reduce((acc,f)=>acc+(usedFormats.has(f.label)?'1':'0'),'');
   const cacheKey=`${dpr}|${deepDiveActive?1:0}|${currentWheelTheme}|${wheelCatColor?1:0}|${wheelFormats.map(f=>f.label+(f.isPenalty?'!':'')).join(',')}|${usedSig}`;
-  if(cacheKey!==_wheelCacheKey||!_wheelDiscCanvas||!_wheelHubCanvas){
+  if(cacheKey!==_wheelCacheKey||c.width!==sz*dpr){
     _wheelCacheKey=cacheKey;
-    if(!_wheelDiscCanvas)_wheelDiscCanvas=document.createElement('canvas');
-    if(!_wheelHubCanvas)_wheelHubCanvas=document.createElement('canvas');
-    _wheelDiscCanvas.width=sz*dpr;_wheelDiscCanvas.height=sz*dpr;
-    _wheelHubCanvas.width=sz*dpr;_wheelHubCanvas.height=sz*dpr;
-    const dctx=_wheelDiscCanvas.getContext('2d');
+    c.width=sz*dpr;c.height=sz*dpr;
+    const dctx=c.getContext('2d');
     dctx.setTransform(dpr,0,0,dpr,0,0);
     dctx.clearRect(0,0,sz,sz);
     const colors=activeWheelColors;
@@ -3564,7 +3565,7 @@ function drawWheel(){
       dctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
       dctx.strokeStyle='rgba(0,0,0,.35)';dctx.lineWidth=1.5;dctx.stroke();
     }
-    // Pass 4: text (cached once so spin runs at 240fps+ with zero shadowBlur overhead)
+    // Pass 4: text (rendered once onto wheelCanvas; spinWheel rotates purely on GPU compositor)
     for(let i=0;i<n;i++){
       const a=i*arc;
       dctx.save();dctx.translate(cx,cy);dctx.rotate(a+arc/2);
@@ -3578,30 +3579,31 @@ function drawWheel(){
       }
       dctx.restore();
     }
-    // Pre-render static metallic outer bezel + center hub overlay
-    const hctx=_wheelHubCanvas.getContext('2d');
-    hctx.setTransform(dpr,0,0,dpr,0,0);
-    hctx.clearRect(0,0,sz,sz);
-    const bezel=hctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
-    bezel.addColorStop(0,'#666');bezel.addColorStop(.25,'#aaa');bezel.addColorStop(.45,'#ddd');bezel.addColorStop(.55,'#ddd');bezel.addColorStop(.75,'#aaa');bezel.addColorStop(1,'#666');
-    hctx.beginPath();hctx.arc(cx,cy,r+3,0,2*Math.PI);hctx.strokeStyle=bezel;hctx.lineWidth=7;hctx.stroke();
-    hctx.beginPath();hctx.arc(cx,cy,r-1,0,2*Math.PI);hctx.strokeStyle='rgba(0,0,0,.4)';hctx.lineWidth=2;hctx.stroke();
-    hctx.beginPath();hctx.arc(cx,cy,74,0,2*Math.PI);
-    const co=hctx.createRadialGradient(cx-10,cy-10,8,cx,cy,74);
-    co.addColorStop(0,'#3a3a48');co.addColorStop(.25,'#252530');co.addColorStop(.6,'#161620');co.addColorStop(1,'#0a0a12');
-    hctx.fillStyle=co;hctx.fill();
-    const cr=hctx.createLinearGradient(cx-74,cy,cx+74,cy);
-    cr.addColorStop(0,'#444');cr.addColorStop(.35,'#888');cr.addColorStop(.5,'#aaa');cr.addColorStop(.65,'#888');cr.addColorStop(1,'#444');
-    hctx.strokeStyle=cr;hctx.lineWidth=3;hctx.stroke();
-    hctx.beginPath();hctx.arc(cx-14,cy-16,16,0,2*Math.PI);
-    const ch=hctx.createRadialGradient(cx-14,cy-16,1,cx-14,cy-16,16);
-    ch.addColorStop(0,'rgba(255,255,255,.18)');ch.addColorStop(1,'rgba(255,255,255,0)');
-    hctx.fillStyle=ch;hctx.fill();
+    // Render static metallic outer bezel + center hub once onto non-rotating sibling canvas
+    const hc=document.getElementById('wheelHubCanvas');
+    if(hc){
+      hc.width=sz*dpr;hc.height=sz*dpr;
+      const hctx=hc.getContext('2d');
+      hctx.setTransform(dpr,0,0,dpr,0,0);
+      hctx.clearRect(0,0,sz,sz);
+      const bezel=hctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
+      bezel.addColorStop(0,'#666');bezel.addColorStop(.25,'#aaa');bezel.addColorStop(.45,'#ddd');bezel.addColorStop(.55,'#ddd');bezel.addColorStop(.75,'#aaa');bezel.addColorStop(1,'#666');
+      hctx.beginPath();hctx.arc(cx,cy,r+3,0,2*Math.PI);hctx.strokeStyle=bezel;hctx.lineWidth=7;hctx.stroke();
+      hctx.beginPath();hctx.arc(cx,cy,r-1,0,2*Math.PI);hctx.strokeStyle='rgba(0,0,0,.4)';hctx.lineWidth=2;hctx.stroke();
+      hctx.beginPath();hctx.arc(cx,cy,74,0,2*Math.PI);
+      const co=hctx.createRadialGradient(cx-10,cy-10,8,cx,cy,74);
+      co.addColorStop(0,'#3a3a48');co.addColorStop(.25,'#252530');co.addColorStop(.6,'#161620');co.addColorStop(1,'#0a0a12');
+      hctx.fillStyle=co;hctx.fill();
+      const cr=hctx.createLinearGradient(cx-74,cy,cx+74,cy);
+      cr.addColorStop(0,'#444');cr.addColorStop(.35,'#888');cr.addColorStop(.5,'#aaa');cr.addColorStop(.65,'#888');cr.addColorStop(1,'#444');
+      hctx.strokeStyle=cr;hctx.lineWidth=3;hctx.stroke();
+      hctx.beginPath();hctx.arc(cx-14,cy-16,16,0,2*Math.PI);
+      const ch=hctx.createRadialGradient(cx-14,cy-16,1,cx-14,cy-16,16);
+      ch.addColorStop(0,'rgba(255,255,255,.18)');ch.addColorStop(1,'rgba(255,255,255,0)');
+      hctx.fillStyle=ch;hctx.fill();
+    }
   }
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,sz,sz);
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(wheelAngle);ctx.drawImage(_wheelDiscCanvas,-cx,-cy,sz,sz);ctx.restore();
-  ctx.drawImage(_wheelHubCanvas,0,0,sz,sz);
+  c.style.transform=`rotate(${wheelAngle}rad)`;
 }
 
 let hasSpunOnce=false;
@@ -3650,25 +3652,31 @@ function spinWheel(){
   const target=fullSpins+dist;
   const dir=spinDir;
   function doSpin(){
+  // Ensure wheel disc is painted once before spin starts; during spin we only mutate GPU transform
+  drawWheel();
+  const wheelEl=document.getElementById('wheelCanvas');
   const start=wheelAngle,dur=(4200+Math.random()*1800)*(reduceMotionOn()?0.3:1),t0=performance.now();
   let prevNow=t0;
   const ptr=document.getElementById('wheelPointer');
   const ptrSvg=ptr?ptr.querySelector('svg'):null;
+  const ptrFill=document.getElementById('ptrFill');
+  if(ptr){ptr.classList.remove('locked');ptr.classList.add('spinning');}
   (function anim(now){
     const dt=Math.min(0.05,Math.max(0.001,(now-prevNow)/1000));prevNow=now;
     const step60=dt*60;
-    const p=Math.min((now-t0)/dur,1);wheelAngle=start+dir*target*(1-Math.pow(1-p,5));drawWheel();
+    const p=Math.min((now-t0)/dur,1);
+    wheelAngle=start+dir*target*(1-Math.pow(1-p,5));
+    if(wheelEl)wheelEl.style.transform=`rotate(${wheelAngle}rad)`;
     // Tick sound on segment change
     const curSeg=Math.floor(((wheelAngle%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/arc)%n;
     if(curSeg!==lastTickSegment){
       lastTickSegment=curSeg;playTick(1-p);
-      // Pulse pointer with segment color + spring impulse
+      // Spring impulse on pointer; defer expensive SVG glow CSS variable updates until deceleration
       const segColor=activeWheelColors[curSeg%activeWheelColors.length];
       if(ptr){
-        ptr.style.setProperty('--pointer-glow',segColor);ptr.style.setProperty('--pointer-inner',segColor);
         tickerVelocity+=-dir*(1-p)*8;
+        if(p>0.72){ptr.style.setProperty('--pointer-inner',segColor);}
       }
-      const ptrFill=document.getElementById('ptrFill');
       if(ptrFill)ptrFill.setAttribute('stroke',segColor);
     }
     tickerVelocity+=(-0.22*tickerAngle)*step60;tickerVelocity*=Math.pow(0.76,step60);tickerAngle+=tickerVelocity*step60;
@@ -3676,6 +3684,7 @@ function spinWheel(){
     if(p<1)requestAnimationFrame(anim);
     else{
       spinning=false;btn.style.pointerEvents='';
+      if(ptr)ptr.classList.remove('spinning');
       // Read the ACTUAL segment under the pointer — what you see is what you get
       const landed=getSegmentAtPointer();
       chosenFormat=wheelFormats[landed];
@@ -3683,10 +3692,8 @@ function spinWheel(){
       if(!chosenFormat.isPenalty){usedFormats.add(chosenFormat.label);allTimeSpun.add(chosenFormat.label);try{localStorage.setItem('kvn_spun_labels',JSON.stringify([...allTimeSpun]))}catch{}}
       // Lock pointer — bite down into segment
       const landedColor=activeWheelColors[landed%activeWheelColors.length];
-      const ptr=document.getElementById('wheelPointer');
       if(ptr){ptr.style.setProperty('--pointer-glow',landedColor);ptr.style.setProperty('--pointer-inner',landedColor);ptr.classList.add('locked')}
-      const pf=document.getElementById('ptrFill');
-      if(pf)pf.setAttribute('stroke',landedColor);
+      if(ptrFill)ptrFill.setAttribute('stroke',landedColor);
       // Skip the celebratory win sound on penalty landings — triggerLoseSpace plays its own sound
       if(!chosenFormat.isPenalty)playWinSound();
       setTimeout(advanceFromWheel,700);
