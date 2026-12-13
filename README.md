@@ -57,7 +57,26 @@ KVN AUST's **YouTube Recycle Bin** series explores this massive graveyard of for
 
 > **Official KVN AUST Community Tool:** Listed and endorsed by KVN AUST himself alongside the Recycle Bin Format Map.
 
-> **Contributor History Note:** A brief July 2026 pass included Claude co-author trailers on 8 commits; the last time Claude touched this codebase was **July 18, 2026** (`v7.20.0`, nearly 5 months ago). Every release since (Map 5.0 475-format sync, Group Bingo, Quick Randomizer, Video-Backed Bingo, AGPL-3.0 relicense, compiled Rust backend, social chat, calling cards, and rare vault) has been maintained independently.
+> **Contributor History Note:** A brief July 2026 pass included Claude co-author trailers on 8 commits; the last time Claude touched this codebase was **July 18, 2026** (`v7.20.0`, nearly 5 months ago). Every release since (Map 5.0 475-format sync, Group Bingo, Quick Randomizer, Video-Backed Bingo, AGPL-3.0 relicense, compiled Rust backend, social chat, calling cards, rare vault, and 240Hz wheel compositor overhaul) has been maintained independently.
+
+### Development Timeline & Milestones
+
+Verified from public repository git history (`1,863+` commits on `main`):
+
+| Date | Version(s) | Verified Milestone |
+|:-----|:-----------|:-------------------|
+| **2026-03-27** | `v1.0.0` - `v1.3.0` | Initial monolithic single-file release (`kvnaust-recyclebin.html`), random Bingo categories (`bingo-categories.json`), YouTube search builder, mobile layout fixes. |
+| **2026-03-28** | `v1.4.4` - `v1.7.2` | No-repeat spinner, SVG game summary exports with thumbnails and ratings, first `FORMAT-MAP.md`, Credits modal. |
+| **2026-04-02** | `v1.8.0` | Switched from Google Doc scraping to GitHub `FORMAT-MAP.md` as the sole live format source. |
+| **2026-04-16** | `v1.9.0` - `v1.9.9c` | Added Oldest Zero-View Record timeline and fixed markdown keyphrase parser. |
+| **2026-04-19** | `v2.1.0` - `v4.1.0` | Incorporated direct KVN AUST feedback (KVN Bingo Picks, spinner accuracy, date limits), Format Browser, Community Leaderboard, PWA manifest, stats dashboard, and GitHub Actions automation. |
+| **2026-04-20 - 2026-04-24** | `v4.3.0` - `v5.3.0` | Progressive daub animations, wheel visual themes, and core game loop expansion. |
+| **2026-04-27 - 2026-05-01** | `v6.0.0` - `v6.1.1` | Deep Dive mode and Sonder tool naming. |
+| **2026-05-03 - 2026-05-06** | `v7.0.0` - `v7.0.8` | Power Search (NBVS integration) and inline YouTube result cards. |
+| **2026-06-04 - 2026-06-12** | `v7.15.0` - `v7.18.1` | Mid-game resume, Lucky Lefty CCW spin, ticker spring physics, 3-column 16:9 video cards, two-part date generation, and IndexedDB image cache fixes. |
+| **2026-07-03 - 2026-07-18** | `v7.19.0` - `v7.20.0` | Initial Map 5.0 sync (444 doc leads verified), device-accurate search generation, and 13-item QoL drop. Last commit touched by Claude (`2026-07-18`). |
+| **2026-12-08 - 2026-12-09** | `v7.21.0` - `v7.24.0` | Group Bingo (Co-op & Race), PNG card exports, Blackout Bingo, full 475-format Map 5.0 + Discord sync, Weather-FX & FalconReach hooks, 5-factor Gem Score ranking, Quick Randomizer, official KVN AUST endorsement badge, and GNU AGPL-3.0 relicense. |
+| **2026-12-10 - 2026-12-13** | `v7.24.1` - `v7.25.0+` | Viewport-dynamic Settings modal, aligned start-screen command deck, 1-click Video-Backed Bingo attribution, GPU compositor wheel spin + hidden blur pass fix (and hosted `v7.35.0`+ Rust `sonder-server` social chat, 2,048 Adult Swim icons, 2,048 MW2-style Calling Cards, 17 achievements, and 1,024-item Rare Vault). |
 
 ### What's New in v7.25.0 (Game) & v7.35.0 (Hosted Edition)
 

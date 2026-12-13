@@ -23,9 +23,21 @@
 - **Official KVN AUST Endorsement Badge**: Added start-screen callout linking to KVN AUST's official Format Map 5.0 listing.
 
 ### Changed & Fixed
+- **240Hz GPU Compositor Wheel Spin**: Moved `#wheelCanvas` rotation off per-frame 2D `clearRect`/`drawImage` blits onto a GPU-composited CSS `transform: rotate(...)` with a static sibling `#wheelHubCanvas` overlay, eliminated per-frame string allocations in `drawWheel()`, stopped SVG `drop-shadow` filter transition thrashing during fast spin, and added `visibility: hidden` + `backdrop-filter: none` to closed overlays so hidden full-viewport blur passes no longer run behind the wheel.
 - **Aligned Start-Screen Command Deck**: Reorganized start buttons into a symmetrical grid (`NEW GAME` hero -> Play Modes row -> `Leaderboard` / `KVN's Videos` row) aligned edge-to-edge with `GAME SETUP`.
 - **Viewport-Dynamic Settings Modal & Header Centering**: Converted `.settings-modal` to a flexible `clamp()`/`dvh` layout with pinned header/footer and fixed `.header-banner img` centering on desktop and mobile.
 - **Relicensed to GNU AGPL-3.0**: Full public repository relicensed under `AGPL-3.0` (`LICENSE`, `README.md`, and HTML footer).
+
+### Verified Development Milestones (2026-03-27 to 2026-12-13)
+- **2026-03-27 (`v1.0.0` - `v1.3.0`)**: Initial single-file release, `bingo-categories.json`, YouTube search builder.
+- **2026-03-28 (`v1.4.4` - `v1.7.2`)**: No-repeat spinner, SVG summary exports, first `FORMAT-MAP.md`.
+- **2026-04-02 (`v1.8.0`)**: Migrated format source from Google Doc to GitHub `FORMAT-MAP.md`.
+- **2026-04-16 (`v1.9.0` - `v1.9.9c`)**: Oldest Zero-View Record timeline.
+- **2026-04-19 (`v2.1.0` - `v4.1.0`)**: KVN AUST feedback pass (KVN Bingo Picks, date limits), Format Browser, Community Leaderboard, PWA, GitHub Actions.
+- **2026-04-20 - 2026-05-06 (`v4.3.0` - `v7.0.8`)**: Wheel themes, Deep Dive mode, Sonder naming, NBVS Power Search, inline result cards.
+- **2026-06-04 - 2026-06-12 (`v7.15.0` - `v7.18.1`)**: Mid-game resume, Lucky Lefty CCW spin, ticker spring physics, 3-column 16:9 cards, two-part date generation.
+- **2026-07-03 - 2026-07-18 (`v7.19.0` - `v7.20.0`)**: Initial Map 5.0 sync (444 leads) and QoL drop. Last commit touched by Claude (`2026-07-18`).
+- **2026-12-08 - 2026-12-13 (`v7.21.0` - `v7.25.0+`)**: Group Bingo, PNG card exports, Blackout Bingo, full 475-format Map 5.0 + Discord sync, Weather-FX / FalconReach hooks, Gem Score sorting, Quick Randomizer, AGPL-3.0 relicense, Video-Backed Bingo, and GPU compositor wheel spin overhaul.
 
 ---
 
