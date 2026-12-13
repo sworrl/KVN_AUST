@@ -1467,7 +1467,7 @@ body.deep-dive ::-moz-selection{background:rgba(0,188,212,.3);color:#fff}
             <span class="vt-label">Found:</span>
             <input class="vt-input" id="vtLink" type="text" placeholder="https://youtube.com/watch?v=..." oninput="onVideoLinkChange(this.value)" style="flex:2.2" data-wfx-surface>
             <span id="vtFetchStatus" style="font-size:.55rem;color:var(--muted)"></span>
-            <input class="vt-input" id="vtDatePosted" type="text" placeholder="Date (e.g. 30/10/2006)" style="flex:1;max-width:155px" data-wfx-surface>
+            <input class="vt-input" id="vtDatePosted" type="text" placeholder="Date (e.g. 10/30/2006)" style="flex:1;max-width:155px" data-wfx-surface>
             <input class="vt-input" id="vtViews" type="text" placeholder="Views (e.g. 0)" style="width:72px;flex:0 0 auto" data-wfx-surface>
             <input class="vt-input" id="vtChannelVids" type="text" placeholder="Ch. vids" style="width:82px;flex:0 0 auto" data-wfx-surface>
           </div>
@@ -2425,6 +2425,9 @@ function saveGameSetup(){
 //  - Soft refreshes preserve the current theme.
 //  - Deep Dive overrides everything via deepDiveActive.
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDateMDY(v,utc){if(v===null||v===undefined||v==='')return'';const d=v instanceof Date?v:new Date(v);if(isNaN(d))return'';const m=utc?d.getUTCMonth()+1:d.getMonth()+1,day=utc?d.getUTCDate():d.getDate(),y=utc?d.getUTCFullYear():d.getFullYear();return`${String(m).padStart(2,'0')}/${String(day).padStart(2,'0')}/${y}`}
+function fmtTime24(v,utc){if(v===null||v===undefined||v==='')return'';const d=v instanceof Date?v:new Date(v);if(isNaN(d))return'';const h=utc?d.getUTCHours():d.getHours(),m=utc?d.getUTCMinutes():d.getMinutes(),s=utc?d.getUTCSeconds():d.getSeconds();return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function fmtDateTimeMDY24(v,utc){const ds=fmtDateMDY(v,utc);return ds?`${ds} ${fmtTime24(v,utc)}`:''}
 function loadWheelTheme(){
   try{
     const s=JSON.parse(localStorage.getItem('kvn_theme')||'null');
@@ -2737,7 +2740,7 @@ function renderErrors(){
   const list=document.getElementById('errList');
   if(!errorLog.length){list.innerHTML='<div style="color:var(--muted);padding:8px">No errors</div>';return}
   list.innerHTML=errorLog.map(e=>
-    `<div class="err-line ${e.type}">[${e.ts.toLocaleTimeString()}] ${e.type.toUpperCase()}: ${esc(e.msg)}</div>`
+    `<div class="err-line ${e.type}">[${fmtTime24(e.ts)}] ${e.type.toUpperCase()}: ${esc(e.msg)}</div>`
   ).join('');
 }
 
@@ -4261,7 +4264,7 @@ function psFormatDate(ds){
   if(diff<1)return'today';if(diff<7)return`${diff}d ago`;
   if(diff<30)return`${Math.floor(diff/7)}w ago`;
   if(diff<365)return`${Math.floor(diff/30)}mo ago`;
-  return`${Math.floor(diff/365)}y · ${d.toISOString().split('T')[0]}`;
+  return`${Math.floor(diff/365)}y · ${fmtDateMDY(d,true)}`;
 }
 async function psGetViewCounts(videos){
   const ids=videos.map(v=>v.id.videoId).filter(Boolean);
@@ -4639,7 +4642,7 @@ function renderInlineResults(){
       const views=v.viewCount<1000?String(v.viewCount):(v.viewCount/1000).toFixed(1)+'K';
       const dur=v.lengthSeconds?`${Math.floor(v.lengthSeconds/60)}:${String(v.lengthSeconds%60).padStart(2,'0')}`:'';
       const pubDate=v.published>0?new Date(v.published*1000):null;
-      const dateStr=pubDate?pubDate.toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
+      const dateStr=pubDate?fmtDateMDY(pubDate,true):'';
       const ageMs=pubDate?Date.now()-pubDate.getTime():0;
       const ageYrs=Math.floor(ageMs/(365.25*24*3600*1e3));
       const ageMos=Math.floor(ageMs/(30.44*24*3600*1e3));
@@ -4778,7 +4781,7 @@ function renderSearchResults(){
     const views=v.viewCount<1000?v.viewCount:(v.viewCount/1000).toFixed(1)+'K';
     const dur=v.lengthSeconds?`${Math.floor(v.lengthSeconds/60)}:${String(v.lengthSeconds%60).padStart(2,'0')}`:'';
     const pubDate=v.published>0?new Date(v.published*1000):null;
-    const dateStr=pubDate?pubDate.toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
+    const dateStr=pubDate?fmtDateMDY(pubDate,true):'';
     const ageMs=pubDate?Date.now()-pubDate.getTime():0;
     const ageYrs=Math.floor(ageMs/(365.25*24*3600*1e3));
     const ageMos=Math.floor(ageMs/(30.44*24*3600*1e3));
@@ -4853,7 +4856,7 @@ function _fillTrackerFromSearchVideo(v){
   document.getElementById('vtLink').value='https://www.youtube.com/watch?v='+v.videoId;
   if(v.published){
     const d=new Date(v.published*1000);
-    document.getElementById('vtDatePosted').value=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    document.getElementById('vtDatePosted').value=fmtDateMDY(d,true);
   }else{
     document.getElementById('vtDatePosted').value='';
   }
@@ -5216,12 +5219,12 @@ function onVideoLinkChange(val){
 async function fetchVideoMeta(vid){
   const status=document.getElementById('vtFetchStatus');
   const now=new Date();
-  const today=now.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
-  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const today=fmtDateMDY(now);
+  const time=fmtTime24(now);
 
   function applyData(d){
     if(d.title)_vtTitle=d.title;
-    if(d.published){const dt=typeof d.published==='number'?new Date(d.published*1000):new Date(d.published);document.getElementById('vtDatePosted').value=dt.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'})}
+    if(d.published){const dt=typeof d.published==='number'?new Date(d.published*1000):new Date(d.published);document.getElementById('vtDatePosted').value=fmtDateMDY(dt,true)}
     if(d.viewCount!==undefined)document.getElementById('vtViews').value=`${d.viewCount} (found ${today} ${time})`;
     else if(d.views!==undefined)document.getElementById('vtViews').value=`${d.views} (found ${today} ${time})`;
     if(d.channelVideos)document.getElementById('vtChannelVids').value=d.channelVideos;
@@ -5918,7 +5921,7 @@ function isKvnVideoNew(pub){
 
 function fmtKvnDate(pub){
   if(!pub)return'';
-  try{return new Date(pub+'T00:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}catch{return pub}
+  try{return fmtDateMDY(new Date(pub+'T00:00:00Z'),true)}catch{return pub}
 }
 
 function renderKvnVideos(){
@@ -6018,7 +6021,7 @@ function renderHistory(){
     const bingoMeta=g.bingo&&g.bingo.picked
       ?`<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 2px"><span style="font-size:.58rem;padding:2px 6px;border-radius:999px;background:rgba(46,204,113,.15);border:1px solid rgba(46,204,113,.35);color:#7ee8a8;font-weight:700">${g.bingo.won?'BINGO WON':`Bingo ${bDaub}/25`}</span>${g.groupBingo?.code?`<span style="font-size:.58rem;padding:2px 6px;border-radius:999px;background:rgba(155,89,182,.18);border:1px solid rgba(155,89,182,.4);color:#d7b4ff;font-weight:700">Room ${esc(g.groupBingo.code)}</span>`:''}<button onclick="event.stopPropagation();exportHistoryBingoPNG(${gi})" style="font-size:.56rem;padding:2px 7px;border-radius:6px;background:#1e1e32;border:1px solid #353555;color:#cbd5e1;cursor:pointer;font-weight:700">Export Bingo PNG</button></div>`
       :(g.groupBingo?.code?`<div style="margin:4px 0 2px"><span style="font-size:.58rem;padding:2px 6px;border-radius:999px;background:rgba(155,89,182,.18);border:1px solid rgba(155,89,182,.4);color:#d7b4ff;font-weight:700">Room ${esc(g.groupBingo.code)}</span></div>`:'');
-    return`<div class="game-block"><div class="game-header"><span>Game ${games.length-gi} &middot; ${new Date(g.date).toLocaleDateString()} &middot; ${g.rounds.length}r</span><span class="gh-avg">${avgLine}</span></div>${bingoMeta}${g.rounds.map(r=>`<div class="hist-item" onclick="copyText('${esc(r.search).replace(/'/g,"\\'")}')"><div class="hi-search">${esc(r.search)}</div><div class="hi-format">${esc(r.format)} ${metricBars(r.metrics)}</div>${r.link?`<div class="hi-date"><a href="${esc(r.link)}" target="_blank" style="color:#5b7fc7;text-decoration:none" onclick="event.stopPropagation()">${esc(r.link).substring(0,45)}</a></div>`:''}${r.datePosted?`<div class="hi-date" style="color:#e74c3c">Posted: ${esc(r.datePosted)}${r.viewsWhenFound?' · '+esc(r.viewsWhenFound)+' views':''}${r.channelVids?' · '+esc(r.channelVids)+' ch vids':''}</div>`:''}<div class="hi-date">${new Date(r.date).toLocaleString()}</div></div>`).join('')}</div>`}).join('')}
+    return`<div class="game-block"><div class="game-header"><span>Game ${games.length-gi} &middot; ${fmtDateMDY(g.date)} &middot; ${g.rounds.length}r</span><span class="gh-avg">${avgLine}</span></div>${bingoMeta}${g.rounds.map(r=>`<div class="hist-item" onclick="copyText('${esc(r.search).replace(/'/g,"\\'")}')"><div class="hi-search">${esc(r.search)}</div><div class="hi-format">${esc(r.format)} ${metricBars(r.metrics)}</div>${r.link?`<div class="hi-date"><a href="${esc(r.link)}" target="_blank" style="color:#5b7fc7;text-decoration:none" onclick="event.stopPropagation()">${esc(r.link).substring(0,45)}</a></div>`:''}${r.datePosted?`<div class="hi-date" style="color:#e74c3c">Posted: ${esc(fmtShareDate(r.datePosted))}${r.viewsWhenFound?' · '+esc(r.viewsWhenFound)+' views':''}${r.channelVids?' · '+esc(r.channelVids)+' ch vids':''}</div>`:''}<div class="hi-date">${fmtDateTimeMDY24(r.date)}</div></div>`).join('')}</div>`}).join('')}
 function exportHistoryBingoPNG(gi){
   const g=getAllGames()[gi];
   if(!g||!g.bingo||!g.bingo.picked)return showToast('No Bingo card saved on this game','warn');
@@ -6026,7 +6029,7 @@ function exportHistoryBingoPNG(gi){
   const fs=typeof g.bingo.freeSpace==='boolean'?g.bingo.freeSpace:true;
   const st=(g.bingo.state||[]).map((v,i)=>({daubed:!!v,by:v?(i===12&&fs?'FREE':name):''}));
   const cv=renderBingoCanvasPNG(g.bingo.picked,st,{
-    subtitle:`Saved Game · ${new Date(g.date).toLocaleDateString()}${g.bingo.blackout?' · BLACKOUT':''} · ${name}`,
+    subtitle:`Saved Game · ${fmtDateMDY(g.date)}${g.bingo.blackout?' · BLACKOUT':''} · ${name}`,
     winner:g.bingo.won?name:'',
     freeSpace:fs,
     footer:'https://kvnaust.falcontechnix.com/'
@@ -6100,7 +6103,7 @@ function showAchievements(){
   const list=document.getElementById('achievList');
   list.innerHTML=Object.entries(ACHIEVEMENTS).map(([id,a])=>{
     const u=unlocked[id];
-    const dateStr=u?new Date(u).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+    const dateStr=u?fmtDateMDY(u):'';
     return`<div style="background:${u?'linear-gradient(145deg,#1a2a1a,#0a1a0a)':'linear-gradient(145deg,#1a1a1a,#0a0a0a)'};border:1px solid ${u?'rgba(46,204,113,.3)':'#222'};border-radius:10px;padding:10px;text-align:center;transition:all .2s;${u?'box-shadow:0 0 8px rgba(46,204,113,.1)':'opacity:.5'}">
       <div style="font-size:1.6rem;margin-bottom:4px;${u?'':'filter:grayscale(1) brightness(.5)'}">${a.icon}</div>
       <div style="font-size:.72rem;font-weight:700;color:${u?'#2ecc71':'#555'}">${a.name}</div>
@@ -6256,8 +6259,8 @@ async function fetchCommunityRecords(){
     list.innerHTML=data.finds.map((f,i)=>{
       const color=rc[f.rarity]||getRecordColor(new Date(f.date_posted));
       const medal=i===0?'&#x1F947; ':i===1?'&#x1F948; ':i===2?'&#x1F949; ':'';
-      const dateStr=new Date(f.date_posted).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-      const addedStr=f.discovered_at?(()=>{const n=Number(f.discovered_at);const d=isFinite(n)?new Date(n<1e11?n*1000:n):new Date(f.discovered_at);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '})():'';
+      const dateStr=fmtDateMDY(f.date_posted,true);
+      const addedStr=f.discovered_at?(()=>{const n=Number(f.discovered_at);const d=isFinite(n)?new Date(n<1e11?n*1000:n):new Date(f.discovered_at);return isNaN(d)?'':fmtDateMDY(d)+' '})():'';
       return`<div class="rec-entry" style="cursor:pointer" onclick="showFindDetail(${i})"><span style="min-width:20px;font-size:.8rem">${medal}</span><span class="rec-date" style="color:${color}">${dateStr}</span><span class="rec-views" title="Views when found">${f.views_when_found??'?'} views</span><span style="color:${color};font-size:.6rem;font-weight:700;min-width:55px">${esc(f.rarity||'')}</span><span style="color:#fff;font-size:.68rem;font-weight:700;min-width:70px;text-shadow:0 0 6px ${color}">${esc(f.found_by||'?')}</span><span style="color:#444;font-size:.55rem">${addedStr}</span></div>`;
     }).join('')+`<div style="text-align:center;font-size:.6rem;color:#333;margin-top:6px">${data.total} finds &#183; oldest: ${data.oldest_post_date} &#183; newest: ${data.newest_post_date}</div>`;
     // Redraw timeline with community data (updateRecordHolder already ran above, unconditionally)
@@ -6318,7 +6321,7 @@ function showRecordModal(f,type){
   html+=`<span style="color:#888">Found by</span> <strong style="color:#fff;font-size:.85rem;text-shadow:0 0 8px ${color}">${esc(foundBy)}</strong>`;
   if(srcSym)html+=` <span style="color:#555;font-size:.65rem">[${srcSym}]</span>`;
   if(server)html+=` <span style="color:#444;font-size:.62rem">in ${esc(server)}</span>`;
-  if(addedAt){const _n=Number(addedAt);const _d=isFinite(_n)?new Date(_n<1e11?_n*1000:_n):new Date(addedAt);if(!isNaN(_d))html+=`<div style="color:#333;font-size:.58rem;margin-top:2px">Added ${_d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>`;}
+  if(addedAt){const _n=Number(addedAt);const _d=isFinite(_n)?new Date(_n<1e11?_n*1000:_n):new Date(addedAt);if(!isNaN(_d))html+=`<div style="color:#333;font-size:.58rem;margin-top:2px">Added ${fmtDateMDY(_d)}</div>`;}
   html+=`</div></div>`;
   // Buttons
   html+=`<div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center">`;
@@ -6440,7 +6443,7 @@ function exportLeaderboardSVG(finds,n){
   // title
   s+=`<text x="${padL+34}" y="34" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="19" fill="#ffd700" letter-spacing="0.5">KVN AUST</text>`;
   s+=`<text x="${padL+34}" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="300" font-size="9.5" fill="#555" letter-spacing="3.5">COMMUNITY LEADERBOARD</text>`;
-  s+=`<text x="${padL+34}" y="68" font-family="Arial,Helvetica,sans-serif" font-size="8" fill="#383848">${escXml(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))} · oldest zero-view YouTube finds</text>`;
+  s+=`<text x="${padL+34}" y="68" font-family="Arial,Helvetica,sans-serif" font-size="8" fill="#383848">${escXml(fmtDateMDY(new Date()))} · oldest zero-view YouTube finds</text>`;
   // TOP N badge
   const bW=n>=100?54:n>=10?46:40;
   s+=`<rect x="${w-padR-bW}" y="22" width="${bW}" height="26" rx="13" fill="#ffd70015" stroke="#ffd70055" stroke-width="0.8"/>`;
@@ -6494,7 +6497,7 @@ function exportLeaderboardSVG(finds,n){
     s+=`<text x="${cx0+CX.finder}" y="${y+rowH/2+fs/3}" font-family="Arial,sans-serif" font-size="${fs}" fill="#ccc">${escXml(byRaw.length>maxBy?byRaw.substring(0,maxBy-1)+'…':byRaw)}</text>`;
     // added date
     if(f.discovered_at){const _n=Number(f.discovered_at);const _d=isFinite(_n)?new Date(_n<1e11?_n*1000:_n):new Date(f.discovered_at);
-      if(!isNaN(_d))s+=`<text x="${cx0+CX.added}" y="${y+rowH/2+fs/3}" text-anchor="end" font-family="Arial,sans-serif" font-size="${Math.max(fs-1,7)}" fill="#2a2a44">${escXml(_d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'}))}</text>`;}
+      if(!isNaN(_d))s+=`<text x="${cx0+CX.added}" y="${y+rowH/2+fs/3}" text-anchor="end" font-family="Arial,sans-serif" font-size="${Math.max(fs-1,7)}" fill="#2a2a44">${escXml(fmtDateMDY(_d))}</text>`;}
     // row divider
     s+=`<line x1="${c===0?0:cx0}" y1="${y+rowH}" x2="${c===0?w:cx0+colW}" y2="${y+rowH}" stroke="#0f0f1e" stroke-width="0.5"/>`;
   });
@@ -6525,12 +6528,12 @@ function copyLeaderboardDiscord(finds,n){
     const by=pad((f.found_by||'?').substring(0,20),20);
     let added='';
     if(f.discovered_at){const _n=Number(f.discovered_at);const _d=isFinite(_n)?new Date(_n<1e11?_n*1000:_n):new Date(f.discovered_at);
-      if(!isNaN(_d))added=_d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'});}
+      if(!isNaN(_d))added=fmtDateMDY(_d);}
     return`${rank} ${date} ${rar} ${views} ${by} ${added}`;
   });
   const lines=[
     `## 🏆 KVN AUST Community Leaderboard (Top ${n})`,
-    `*${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · ${finds.length} total finds · oldest zero-view YouTube finds*`,
+    `*${fmtDateMDY(new Date())} · ${finds.length} total finds · oldest zero-view YouTube finds*`,
     '',
     '```',
     header,
@@ -6619,12 +6622,15 @@ async function addCurrentToRecords(){
     viewsRaw=document.getElementById('vtViews').value.trim();
   }
   const views=parseInt(viewsRaw)||0;
-  // Parse date — vtDatePosted is DD/MM/YYYY, need ISO for storage
+  // Parse date — vtDatePosted is MM/DD/YYYY (fallback if first part > 12), need ISO for storage
   let isoDate='';
   if(datePosted){
-    const parts=datePosted.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-    if(parts)isoDate=`${parts[3]}-${parts[2]}-${parts[1]}`;
-    else if(/^\d{4}-\d{2}-\d{2}$/.test(datePosted))isoDate=datePosted;
+    const parts=datePosted.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if(parts){
+      const a=parseInt(parts[1],10),b=parseInt(parts[2],10),y=parts[3];
+      const mm=a>12?b:a,dd=a>12?a:b;
+      isoDate=`${y}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+    }else if(/^\d{4}-\d{2}-\d{2}$/.test(datePosted))isoDate=datePosted;
   }
   if(!isoDate){showToast('Could not fetch upload date, enter date manually','warn');return}
   recs.push({date:isoDate,views:views,url:url,lead:chosenFormat?chosenFormat.label:'',added:new Date().toISOString()});
@@ -6668,7 +6674,7 @@ function renderRecords(){
   if(!recs.length){list.innerHTML='<div style="text-align:center;color:#555;font-size:.7rem;padding:8px">No finds yet. Discover the oldest zero-view video you can!</div>';return}
   list.innerHTML=recs.map((r,i)=>{
     const d=new Date(r.date);
-    const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const dateStr=fmtDateMDY(d,true);
     const color=getRecordColor(d);
     const isNew=lastAddedRecordUrl&&r.url&&r.url===lastAddedRecordUrl;
     const highlight=isNew?'border-color:'+color+';box-shadow:0 0 12px '+color+';animation:daubPulse 1.5s ease-in-out 3':'';
@@ -6734,9 +6740,9 @@ function renderRecentStrip(finds){
   if(!recent.length){strip.style.display='none';return}
   const cards=recent.map(f=>{
     const color=rc[f.rarity]||'#888';
-    const dateStr=new Date(f.date_posted).toLocaleDateString('en-US',{month:'short',year:'numeric'});
+    const dateStr=fmtDateMDY(f.date_posted,true);
     const _n=Number(f.discovered_at);const _d=isFinite(_n)?new Date(_n<1e11?_n*1000:_n):new Date(f.discovered_at);
-    const addedStr=!isNaN(_d)?_d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+    const addedStr=!isNaN(_d)?fmtDateMDY(_d):'';
     const fi=finds.indexOf(f);
     return`<div class="rec-recent-card" style="--c:${color};border-color:#1a1a2a"><div style="cursor:pointer" onclick="showFindDetail(${fi})"><div style="font-size:.52rem;color:#444;margin-bottom:1px">${addedStr}</div><div style="font-size:.7rem;font-weight:900;color:${color}">${esc(dateStr)}</div><div style="font-size:.58rem;color:#777;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px">${esc(f.found_by||'?')}</div></div><div style="display:flex;gap:2px;margin-top:4px;justify-content:center"><button class="vt-btn share-svg" style="padding:2px 5px;font-size:.5rem;min-width:auto;line-height:1" onclick="shareFindSVG(${fi})" title="SVG">SVG</button><button class="vt-btn share-discord" style="padding:2px 5px;font-size:.5rem;min-width:auto;line-height:1" onclick="shareFindDiscord(${fi})" title="Discord">D</button><button class="vt-btn" style="padding:2px 5px;font-size:.5rem;min-width:auto;line-height:1;background:linear-gradient(135deg,#5b4fc7,#3d2fa8)" onclick="shareFindBoth(${fi})" title="Both">&#x2605;</button></div></div>`;
   }).join('');
@@ -6752,9 +6758,9 @@ function renderFullListView(finds){
   const rows=finds.map((f,i)=>{
     const color=rc[f.rarity]||'#888';
     const rank=i<3?medals[i]:`<span style="color:#555;font-size:.7rem">#${i+1}</span>`;
-    const dateStr=new Date(f.date_posted).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    const dateStr=fmtDateMDY(f.date_posted,true);
     const _n=Number(f.discovered_at);const _d=isFinite(_n)?new Date(_n<1e11?_n*1000:_n):new Date(f.discovered_at);
-    const addedStr=!isNaN(_d)?_d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'';
+    const addedStr=!isNaN(_d)?fmtDateMDY(_d):'';
     const url=f.video_url||'';const vid=url?getVideoId(url):'';
     const thumb=vid?`https://i.ytimg.com/vi/${vid}/mqdefault.jpg`:'';
     const zeroView=f.views_when_found===0?`<span style="font-size:.58rem;background:#ffd700;color:#000;font-weight:900;padding:1px 7px;border-radius:8px;margin-left:4px">&#11088; ZERO VIEWS</span>`:'';
@@ -6842,7 +6848,7 @@ function updateRecordHolder(){
   if(!best){el.innerHTML='';return}
   const rc={'LEGENDARY':'#ffd700','SUPER RARE':'#e74c3c','VERY RARE':'#e67e22','RARE':'#2ecc71','COMMON':'#3498db'};
   const color=rc[best.rarity]||'#888';
-  const dateStr=new Date(best.date_posted).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const dateStr=fmtDateMDY(best.date_posted,true);
   const viewsTxt=best.views_when_found!==undefined?best.views_when_found+' views':'? views';
   const chTxt=best.channel_videos?best.channel_videos+' ch vids':'';
   const shareRow=bestCommunityIdx>=0?`<span onclick="event.stopPropagation()" style="display:inline-flex;gap:4px;vertical-align:middle;margin-left:8px"><button class="vt-btn share-svg" style="padding:2px 7px;font-size:.55rem;min-width:auto;line-height:1.2" onclick="shareFindSVG(${bestCommunityIdx})" title="Export SVG">SVG</button><button class="vt-btn share-discord" style="padding:2px 7px;font-size:.55rem;min-width:auto;line-height:1.2" onclick="shareFindDiscord(${bestCommunityIdx})" title="Copy Discord">D</button><button class="vt-btn" style="padding:2px 7px;font-size:.55rem;min-width:auto;line-height:1.2;background:linear-gradient(135deg,#5b4fc7,#3d2fa8)" onclick="shareFindBoth(${bestCommunityIdx})" title="Export both">&#x2605;</button></span>`:'';
@@ -7017,7 +7023,7 @@ function drawRecordsTimeline(){
     timelineDotPositions.push({x,y,type:'local',idx:ri,data:r});
 
     // Date label with background
-    const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const dateStr=fmtDateMDY(d,true);
     ctx.font=`bold ${isRare?11:10}px Inter,sans-serif`;ctx.textAlign='center';
     const lblW=ctx.measureText(dateStr).width;
     ctx.fillStyle='rgba(0,0,0,.6)';
@@ -7337,7 +7343,7 @@ function exportSummaryText(){
   svg+=`<rect width="${w}" height="${h}" rx="12" fill="#0d0d14"/>`;
   // Title
   svg+=`<text x="${w/2}" y="${pad+30}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="20" fill="#e74c3c">Game Summary</text>`;
-  svg+=`<text x="${w/2}" y="${pad+45}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#777">${escXml(new Date().toLocaleDateString())} &#183; ${sessionRounds.length} rounds</text>`;
+  svg+=`<text x="${w/2}" y="${pad+45}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#777">${escXml(fmtDateMDY(new Date()))} &#183; ${sessionRounds.length} rounds</text>`;
   let y=pad+hdrH;
   const cardColors=['#1a2535','#1f1a30','#1a2a25','#2a1a1a','#1a1a2a','#251a20','#1a2520','#201a2a'];
   const numColors=['#e74c3c','#f39c12','#2ecc71','#3498db','#9b59b6','#e91e63','#00bcd4','#ff5722'];
@@ -7795,7 +7801,13 @@ function closeFoundIt(){
 function fmtShareDate(s){
   if(!s)return'';
   const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if(iso){const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return`${parseInt(iso[3])} ${M[parseInt(iso[2])-1]} ${iso[1]}`;}
+  if(iso)return`${iso[2]}/${iso[3]}/${iso[1]}`;
+  const sl=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(sl){
+    const a=parseInt(sl[1],10),b=parseInt(sl[2],10),y=sl[3];
+    const mm=a>12?b:a,dd=a>12?a:b;
+    return`${String(mm).padStart(2,'0')}/${String(dd).padStart(2,'0')}/${y}`;
+  }
   return s;
 }
 function yearFromDatePosted(s){
@@ -7909,7 +7921,7 @@ function renderLbHero(finds){
   const color=RARITY_COLORS[f.rarity]||'#888';
   const vid=f.video_url?getVideoId(f.video_url):'';
   const thumb=vid?`https://i.ytimg.com/vi/${vid}/mqdefault.jpg`:'';
-  const dateStr=new Date(f.date_posted).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const dateStr=fmtDateMDY(f.date_posted,true);
   hero.style.borderColor=`${color}30`;
   hero.style.boxShadow=`0 4px 24px ${color}18`;
   hero.innerHTML=`${thumb?`<img class="lb-hero-thumb" src="${esc(thumb)}" alt="">`:''}
