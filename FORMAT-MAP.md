@@ -675,6 +675,20 @@ The deepest layer of the Recycle Bin. These keyphrases surface videos from the f
 | `Minecraft YYYY MM DD` | >2011 | Game Capture (Minecraft) | razvimax (Discord) |
 | `"Sent from my HTC on the Now Network from Sprint!"` | - | Phone | LitoHito (Discord) |
 | `"Neues Video Mittel"` | - | Misc (German) | LitoHito (Discord) |
+| `"You have received a Multimedia Message"` | - | Phone / MMS (2012-2013) | LitoHito (Discord) |
+| `"You have received a Picture Mail from"` | - | Phone / Boost & Sprint MMS (2012-2013) | LitoHito (Discord) |
+| `"@myboostmobile.com"` | - | Phone / Boost Mobile MMS gateway (2012-2013) | LitoHito (Discord) |
+| `"Multimedia message"` | - | Phone / Ancient MMS (`Video000.3gp`, 2006-2010) | LitoHito / Eurrl |
+| `"Fwd: Multimedia message"` | - | Phone / Forwarded MMS (2007-2012) | LitoHito / Eurrl |
+| `"You have received an MMS"` | - | Phone / Ancient MMS (2007) | LitoHito / Eurrl |
+| `"You have received a new message"` | - | Phone / Carrier MMS (2011-2013) | LitoHito / Eurrl |
+| `"@tmomail.net"` | - | Phone / T-Mobile MMS gateway (2006-2011) | LitoHito / Eurrl |
+| `"@vzwpix.com"` | - | Phone / Verizon PIX/FLIX gateway (2009-2013) | LitoHito / Eurrl |
+| `"@mms.att.net"` | - | Phone / AT&T MMS gateway (2008-2015) | LitoHito / Eurrl |
+| `"@mms.mycricket.com"` | - | Phone / Cricket MMS gateway (2008-2012) | LitoHito / Eurrl |
+| `"@mymetropcs.com"` | - | Phone / MetroPCS MMS gateway (2008-2011) | LitoHito / Eurrl |
+| `"Sent from my Verizon Wireless"` | - | Phone / Verizon email-to-YT (2010-2013) | LitoHito / Eurrl |
+| `"Sent from my Sprint"` | - | Phone / Sprint email-to-YT (2009-2014) | LitoHito / Eurrl |
 
 > All 3 Sep-Dec Discord multi-var/single-var leads (`"Clip (X) Clip (X).3gp"`, `NovXX`, `(A-D)E(A-G)0XXX`) are promoted to `## Numbered Formats` above and auto-loaded in the spinner.
 
@@ -690,7 +704,7 @@ The deepest layer of the Recycle Bin. These keyphrases surface videos from the f
   - GitHub: [github.com/kvnaust/YouTube-NonBiasedVideoSearcher](https://github.com/kvnaust/YouTube-NonBiasedVideoSearcher)
 
 ### Community-Made Tools
-- **@Chegnus (`sworrl`) | Sonder**: Free GPL-3.0 tool for KVN AUST's YouTube Recycle Bin. Full Map 5.0 + Discord auto-loaded format spinner, Group & solo bingo with Lose-a-Space penalty and Blackout mode, 30 auto-rotating spinner themes, Deep Dive mode, achievements, video gallery, and community leaderboard.
+- **@Chegnus (`sworrl`) | Sonder**: Free AGPL-3.0 tool for KVN AUST's YouTube Recycle Bin. Full Map 5.0 + Discord auto-loaded format spinner, Group & solo bingo with Lose-a-Space penalty and Blackout mode, 30 auto-rotating spinner themes, Deep Dive mode, achievements, video gallery, and community leaderboard.
   - Live: [kvnaust.falcontechnix.com](https://kvnaust.falcontechnix.com/) | GitHub: [github.com/sworrl/KVN_AUST](https://github.com/sworrl/KVN_AUST)
 - **@juulian97 | Abysstube**: Randomly searches obscure YouTube videos using default file naming conventions to uncover content buried by the algorithm.
   - [youtuube.neocities.org/abysstube](https://youtuube.neocities.org/abysstube) | [youtuube.neocities.org/youtube_abyss](https://youtuube.neocities.org/youtube_abyss)
